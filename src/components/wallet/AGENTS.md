@@ -1,1 +1,2 @@
 - Wallet password fields use the shared PasswordInput with per-field, initially hidden visibility and exact-entry confirmation feedback; never persist visibility or alter password text. Why: typo recovery stays consistent without changing vault security.
+- Combine current/legacy activity through wallet-activity-merge by full txid, prefer token rows and otherwise the main address, and never sum duplicate amounts. Why: one chain payment must not appear twice; balances remain separate network reads.

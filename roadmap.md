@@ -1,4 +1,10 @@
 # Roadmap
+## Repeated TSD activity (Dec 12)
+- [x] Read both screenshots: the same shortened +10 TSD ID appears twice; the full ID and receiving address are still unknown, so the specific network credit cannot be confirmed.
+- [x] Trace the display: current and legacy address histories were concatenated without removing repeated full transaction IDs; balances use separate network reads.
+- [x] Add display-only full-ID de-duplication, retaining distinct IDs and token rows without adding amounts. No payment or balance changes.
+- [x] 372 tests across 46 files pass; build OK. Phone (390×844) and desktop (1280×1800) browser checks with controlled duplicate current/legacy activity show one +10 TSD row. Feature guide v24 and auditor handoff prepared.
+- [ ] Publication waits for independent review. Checking the specific screenshot's network credit still needs the full transaction ID or Receive address; neither screenshot supplies it.
 ## Open USDC address top-ups to everyone (Dec 12)
 - [x] The owner asked to clear the USDC address for every wallet. Auditor condition 1 built: a saved address is confirmed with TSD again at least once a day before it is shown; a different address or a "not receiving" answer pauses the wallet and shows "Don't send funds"; an unanswered check shows no address and changes nothing.
 - [x] Auditor condition 2 built: a matching daily check refreshes minimum, maximum, fee and networks; the address, owner and creation time still cannot change.

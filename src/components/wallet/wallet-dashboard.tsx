@@ -47,6 +47,7 @@ import {
   getBiometricStatus,
 } from "@/lib/native/biometric";
 import { getAddressChainSummary } from "@/lib/chain-public.functions";
+import { mergeWalletActivity } from "@/lib/wallet-activity-merge";
 import {
   getAddressActivity,
   getAddressRewards,
@@ -173,7 +174,7 @@ export function WalletDashboard() {
           },
         })),
       );
-      setTxs(activities.flatMap((a) => a.txs).sort((a, b) => (b.time ?? 0) - (a.time ?? 0)));
+      setTxs(mergeWalletActivity(activities.map((a) => a.txs)));
       setTxLabels(loadTxLabels());
       setRewards(rewardsRes.rewards);
       setRank(rewardsRes.rank.rank);
