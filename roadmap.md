@@ -6,7 +6,8 @@
 - [x] 372 tests across 46 files pass; build OK. Phone (390×844) and desktop (1280×1800) browser checks with controlled duplicate current/legacy activity show one +10 TSD row. Feature guide v24 and auditor handoff prepared.
 - [x] Auditor cleared `a31c329` (review 18) and named the deeper cause; the owner chose to fix attribution before publishing.
 - [x] History credits a simple or type 55 send only to the address Omni credits; a transaction paying both wallet addresses shows the sum. 381 tests across 47 files pass; rule matches 17 real transactions on the public explorer. Commit `bcd003828e0b507eb41ab14995177708037f64b8`, guide v25, auditor file prepared.
-- [ ] Publication waits for the auditor's review of `bcd0038`, including the one-sender-output wording. The screenshot's +10 payment still needs its full transaction ID or Receive address.
+- [x] Auditor cleared `bcd0038` (review 19): the one-sender-output rule matches Omni Core and the TEXITcoin node. Publish requested Dec 12 from `58822ff` (notes only on top of `bcd0038`).
+- [ ] Optional, not started: show a payment whose only output is the sender as a send to self (node parity); needs the owner's yes and a fresh review. The screenshot's +10 payment still needs its full transaction ID or Receive address.
 ## Open USDC address top-ups to everyone (Dec 12)
 - [x] The owner asked to clear the USDC address for every wallet. Auditor condition 1 built: a saved address is confirmed with TSD again at least once a day before it is shown; a different address or a "not receiving" answer pauses the wallet and shows "Don't send funds"; an unanswered check shows no address and changes nothing.
 - [x] Auditor condition 2 built: a matching daily check refreshes minimum, maximum, fee and networks; the address, owner and creation time still cannot change.
