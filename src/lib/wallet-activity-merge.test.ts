@@ -24,8 +24,23 @@ describe("combined wallet activity", () => {
     expect(mergeWalletActivity([[change], [received]])).toEqual([received]);
     expect(mergeWalletActivity([[received], [change]])).toEqual([received]);
   });
-  it("preserves the main-address token perspective rather than summing two shares", () => {
-    expect(mergeWalletActivity([[received], [{ ...received, token: { symbol: "TSD", propertyId: 39, amount: 20 } }]])).toEqual([received]);
+  it("does not add amounts when the rows are not known to be for two different addresses", () => {
+    const twenty = { ...received, token: { symbol: "TSD", propertyId: 39, amount: 20 } };
+    expect(mergeWalletActivity([[received], [twenty]])).toEqual([received]);
+    const same = { ...received, account: "Tmain" };
+    expect(mergeWalletActivity([[same], [{ ...same }]])).toEqual([same]);
+  });
+  it("adds the shares when one transaction really credits both of the wallet's addresses", () => {
+    const main = { ...received, account: "Tmain", token: { symbol: "TSD", propertyId: 39, amount: 9 } };
+    const legacy = { ...received, account: "Tlegacy", token: { symbol: "TSD", propertyId: 39, amount: 1 } };
+    expect(mergeWalletActivity([[main], [legacy]])).toEqual([
+      { ...main, token: { symbol: "TSD", propertyId: 39, amount: 10 } },
+    ]);
+  });
+  it("shows a move between the wallet's own addresses as one receipt, not a sum", () => {
+    const main = { ...received, account: "Tmain" };
+    const legacy = { ...received, account: "Tlegacy", direction: "out" as const };
+    expect(mergeWalletActivity([[main], [legacy]])).toEqual([main]);
   });
   it("orders unique rows newest first and handles empty or undated activity", () => {
     const newer = { ...received, txid: "newer", time: 200 };
