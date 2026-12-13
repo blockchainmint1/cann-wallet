@@ -265,3 +265,11 @@
 - [ ] Owner: open Top up on the published site from a wallet that was never on the list and see an address appear (auditor's one remaining ask).
 - [ ] Questions for TSD Bridge, not conditions: how many orders the 16:32 UTC backfill created beyond the two named; the receipt-based confirmation package.
 - [ ] Still untried: real-phone checks for the Give and password features. Bridge.xyz's written position is moot while Bridge Topup is hidden.
+
+## iPhone home-screen wallet transfer (Dec 13, design only)
+
+- [x] Auditor report 21 reviewed the design: relay (Option A) acceptable in principle with conditions; permanent copy in the icon link (Option B) rejected; key-in-link route discouraged because iOS likely opens the manifest `start_url` and a platform analytics script runs before app code. Auditor recommends a typed one-time pairing code instead. No code exists; nothing cleared.
+- [x] Builder note for the redesign: a key derived from a short typed code adds little protection against the server itself, so the honest claim is "server briefly holds a password-locked copy, as cloud backup already does"; code length and attempt limits must make guessing impractical.
+- [ ] Owner decision: ship the clearer iPhone wording now (auditor says proceed; text only) — waits on Bobby.
+- [ ] Owner decision: build the pairing-code transfer (new design note to auditor before any code) — waits on Bobby.
+- [ ] Still open, not blocking: full id or Receive address for the photographed +10 TSD payment; a never-listed wallet trying Top up on the live site.
