@@ -270,6 +270,8 @@
 
 - [x] Auditor report 21 reviewed the design: relay (Option A) acceptable in principle with conditions; permanent copy in the icon link (Option B) rejected; key-in-link route discouraged because iOS likely opens the manifest `start_url` and a platform analytics script runs before app code. Auditor recommends a typed one-time pairing code instead. No code exists; nothing cleared.
 - [x] Builder note for the redesign: a key derived from a short typed code adds little protection against the server itself, so the honest claim is "server briefly holds a password-locked copy, as cloud backup already does"; code length and attempt limits must make guessing impractical.
-- [ ] Bobby approved (Dec 13): add clearer iPhone wording (text only) — in progress; auditor sees exact words before publish.
-- [ ] Bobby approved (Dec 13): write the typed one-time code design note for the auditor; no code until reviewed.
+- [x] iPhone wording built (`a30e9ed`, two files, text only); preview-checked at phone size with icon state simulated; 381 tests pass; guide v26; handoff `nectargive-iphone-wording-audit-dec13.md`.
+- [ ] Publish the iPhone wording — waits on auditor clearance of `a30e9ed`. Real-iPhone check of the wording and the "Open as Web App" sentence still untried.
+- [x] Typed-code transfer design v2 written (`nectargive-iphone-icon-transfer-design-v2-dec13.md`): 6+6 code, 10-minute single-use relay, password to start, copy/paste alternative raised.
+- [ ] Build the typed-code transfer — waits on auditor review of design v2; no code exists.
 - [ ] Still open, not blocking: full id or Receive address for the photographed +10 TSD payment; a never-listed wallet trying Top up on the live site.
