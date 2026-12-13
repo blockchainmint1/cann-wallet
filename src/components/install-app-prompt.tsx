@@ -80,7 +80,11 @@ function InstallInstructionsDialog({ os, onClose }: { os: "ios" | "android" | "o
             <Button asChild><a href="https://wallet.give.nectar-pay.com" target="_blank" rel="noopener noreferrer">Open NectarGIVE</a></Button>
           </>
         ) : os === "ios" ? (
-          <p className="text-sm leading-relaxed text-muted-foreground">In Safari, tap <Share className="inline h-4 w-4" /> <strong className="text-foreground">Share</strong>, then <strong className="text-foreground">Add to Home Screen</strong> and <strong className="text-foreground">Add</strong>. If you don’t see that option, open this website in Safari first.</p>
+          <>
+            <p className="text-sm leading-relaxed text-muted-foreground">In Safari, tap <Share className="inline h-4 w-4" /> <strong className="text-foreground">Share</strong>, then <strong className="text-foreground">Add to Home Screen</strong> and <strong className="text-foreground">Add</strong>. If you don’t see that option, open this website in Safari first.</p>
+            <p className="rounded-xl border border-border bg-muted p-3 text-sm leading-relaxed text-muted-foreground"><strong className="text-foreground">Good to know on iPhone:</strong> the icon keeps its own copy of your wallet, separate from Safari. It’s easiest to add the icon first and set up your wallet inside it. Already have a wallet here? Open the icon and bring it in once: scan your Cold Storage Coin, type your 12 words, or restore your backup. It’s the same wallet and the same money.</p>
+            <p className="text-xs leading-relaxed text-muted-foreground">On newer iPhones you can instead switch off <strong className="text-foreground">Open as Web App</strong> before tapping Add. The icon then opens in Safari, where your wallet already is, but without the full-screen app look.</p>
+          </>
         ) : os === "android" ? (
           <p className="text-sm leading-relaxed text-muted-foreground">In Chrome, tap the <strong className="text-foreground">⋮ menu</strong>, then <strong className="text-foreground">Add to Home screen</strong> or <strong className="text-foreground">Install app</strong>, and confirm. If the option is missing, open this website directly in Chrome.</p>
         ) : (
@@ -128,6 +132,14 @@ export function InstallHintLine() {
   const i = useInstallation();
   if (!i.available || i.os === "other") return null;
   return <p className="mt-4 text-center text-xs text-muted-foreground">{i.os === "ios" ? <>In Safari, tap <Share className="inline h-3 w-3" /> Share, then Add to Home Screen.</> : <>In Chrome, open the ⋮ menu, then Add to Home screen or Install app.</>}</p>;
+}
+
+/** Setup screen, iPhone home-screen icon only: explains why a wallet made in Safari is not here. Text only. */
+export function IphoneIconNote() {
+  const [show, setShow] = useState(false);
+  useEffect(() => { setShow(!isNative() && platform() === "ios" && isStandalone()); }, []);
+  if (!show) return null;
+  return <p role="note" className="mt-6 rounded-2xl border border-primary/30 bg-primary/10 p-4 text-sm leading-relaxed text-muted-foreground"><strong className="text-foreground">Already set up your wallet in Safari?</strong> On iPhone this icon keeps its own copy, so bring your wallet in once: scan your Cold Storage Coin, type your 12 words, or restore your backup. It’s the same wallet and the same money. Then choose a password for this icon.</p>;
 }
 
 export function InstallAppPrompt({ dismissible = true }: { dismissible?: boolean }) {

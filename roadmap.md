@@ -270,6 +270,6 @@
 
 - [x] Auditor report 21 reviewed the design: relay (Option A) acceptable in principle with conditions; permanent copy in the icon link (Option B) rejected; key-in-link route discouraged because iOS likely opens the manifest `start_url` and a platform analytics script runs before app code. Auditor recommends a typed one-time pairing code instead. No code exists; nothing cleared.
 - [x] Builder note for the redesign: a key derived from a short typed code adds little protection against the server itself, so the honest claim is "server briefly holds a password-locked copy, as cloud backup already does"; code length and attempt limits must make guessing impractical.
-- [ ] Owner decision: ship the clearer iPhone wording now (auditor says proceed; text only) — waits on Bobby.
-- [ ] Owner decision: build the pairing-code transfer (new design note to auditor before any code) — waits on Bobby.
+- [ ] Bobby approved (Dec 13): add clearer iPhone wording (text only) — in progress; auditor sees exact words before publish.
+- [ ] Bobby approved (Dec 13): write the typed one-time code design note for the auditor; no code until reviewed.
 - [ ] Still open, not blocking: full id or Receive address for the photographed +10 TSD payment; a never-listed wallet trying Top up on the live site.
