@@ -1,0 +1,1 @@
+- The new-wallet backup offer is decided by src/lib/wallet/backup-offer.ts; "Not now" is in-memory only, cleared on lock and wallet removal, and never writes the backed-up marker. Why: a skipped offer must not pass for a backup or outlive the visit.
