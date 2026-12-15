@@ -284,7 +284,11 @@
 - [x] Newly generated phrases require the existing backup-strong password rule (12+ characters and three character types); coin and imported-wallet setup keep the 8-character minimum.
 - [x] Immediately offer the existing encrypted Honest Money backup after a new phrase is created. **Not now** is available; the cause prompt waits until the backup prompt is closed, and skipping does not mark the wallet as backed up.
 - [x] Verified at 390×844 and 1280×1800: order, 12-word confirmation, weak-password refusal, creation, backup-first prompt, skip, cause-second prompt, reload/unlock and backup reminder returning. 383 tests across 48 files pass; preview builds are clean.
-- [ ] Independent auditor review before publication. The actual Honest Money approval, saved backup, return journey and restore round trip were not exercised; the browser check stopped before leaving the wallet.
+- [x] Auditor report 23 cleared `ead17b7` to publish (Dec 15), no required changes: seven files, 383 tests, no custody or storage change.
+- [ ] NOT published yet: the current code also carries the Stripe preparation (`1fba795`, `e030feb`, `1a452c7`: new packages, two migrations, a public webhook route, security-header additions), which the auditor has not reviewed. Publishing sends everything, so this waits on the Stripe review or on Bobby's decision.
+- [ ] After publication: one real member completes the Honest Money approval, save, return and restore on a second device before the immediate offer is described as proven.
+- [ ] Auditor notes, not conditions: (1) "Not now" is remembered only until the wallet home is re-opened, so never-backed-up generated wallets see the sheet on every return to the wallet tab; a per-visit skip like the cause prompt's would stop that (code change, needs review). (2) Generated wallets with an 8–11 character password are sent to Settings to change it first. (3) A successful backup lands on Settings, not the wallet home.
+- [ ] Next guide version: remove Part 5 gap 1 (Settings does have a change-password control) and correct A1's wording on when the backup offer returns.
 
 ## Stripe embedded USDC top-up (Dec 15)
 - [x] Bobby supplied Stripe dashboard evidence of live-mode Crypto Onramp approval; hosting domains are already registered.
