@@ -6,6 +6,7 @@ import { MapPin, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { listNectarMerchants } from "@/lib/nectarpay.functions";
+import { hasPin } from "@/lib/merchant-pins";
 import type { NectarMerchant } from "@/lib/nectarpay";
 import { claimAlertSlot, distanceM, NEARBY_RADIUS_M, nearbyEnabled } from "@/lib/nearby-alerts";
 
@@ -48,6 +49,7 @@ export function NearbyAlerts() {
           if (prev && now - prev.t < 60_000 && distanceM(prev.lat, prev.lng, lat, lng) < 50) return;
           last.current = { lat, lng, t: now };
           const near = stores
+            .filter(hasPin)
             .map((s) => ({ s, d: distanceM(lat, lng, s.lat, s.lng) }))
             .filter((x) => x.d <= NEARBY_RADIUS_M)
             .sort((a, b) => a.d - b.d)[0];

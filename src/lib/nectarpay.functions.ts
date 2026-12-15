@@ -155,10 +155,12 @@ let merchantCache: { at: number; list: NectarMerchant[] } | null = null;
  * Stores that accept TSD, read from our own copy of NectarPay's directory
  * (refreshed hourly by the database timer).
  *
- * Only stores a shopper can actually act on are returned: a name plus a map
- * pin. NectarPay's "city pin only" stores carry no name or address, so they
- * stay out of the list — the admin directory page reports how many of them are
- * waiting for their merchant to turn on a full listing.
+ * Only named stores are returned. A store whose map pin has not been added
+ * yet is still listed (by name and city) with a null position; the map,
+ * distance and directions skip it. NectarPay's "city pin only" stores carry
+ * no name or address, so they stay out of the list — the admin directory page
+ * reports how many of them are waiting for their merchant to turn on a full
+ * listing.
  *
  * If our copy is empty (fresh database, or the timer hasn't run yet) we pull
  * the feed once inline rather than showing an empty page.
@@ -177,8 +179,6 @@ export const listNectarMerchants = createServerFn({ method: "GET" }).handler(
           .eq("is_active", true)
           .contains("accepts", ["TSD"])
           .not("name", "is", null)
-          .not("lat", "is", null)
-          .not("lng", "is", null)
           .limit(2000);
         if (error) throw new Error(error.message);
         return data ?? [];
@@ -193,22 +193,25 @@ export const listNectarMerchants = createServerFn({ method: "GET" }).handler(
         rows = await read();
       }
 
+      const { pinFrom } = await import("./merchant-pins");
       const list: NectarMerchant[] = rows
-        .map((r) => ({
+        .filter((r) => String(r.name ?? "").trim().length > 0)
+        .map((r) => ({ r, pin: pinFrom(r.lat, r.lng) }))
+        .map(({ r, pin }) => ({
           id: r.id,
           name: String(r.name ?? "Merchant"),
           category: r.category ?? null,
           city: r.city ?? null,
           country: r.country ?? null,
           address: r.street ?? null,
-          lat: Number(r.lat),
-          lng: Number(r.lng),
+          lat: pin?.lat ?? null,
+          lng: pin?.lng ?? null,
           logoUrl: r.logo_url ?? null,
           website: r.website ?? null,
           online: r.presence === "online",
           giveParticipant: giveIds?.has(r.id) === true,
         }))
-        .filter((m) => m.id && Number.isFinite(m.lat) && Number.isFinite(m.lng));
+        .filter((m) => m.id);
 
       if (giveIds) merchantCache = { at: Date.now(), list };
       return { merchants: list, available: true, giveAvailable: giveIds !== null };

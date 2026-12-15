@@ -10,6 +10,7 @@ import type { NectarMerchant } from "@/lib/nectarpay";
 import { loadGoogleMaps } from "@/lib/google-maps";
 import { Switch } from "@/components/ui/switch";
 import { filterGiveMerchants } from "@/lib/merchant-give";
+import { byDistance, hasPin, withinRadius } from "@/lib/merchant-pins";
 
 export const Route = createFileRoute("/merchants")({
   head: () => ({
@@ -94,14 +95,13 @@ function MerchantsPage() {
   const merchants = useMemo(() => {
     let list = (data?.merchants ?? []).map((m) => ({
       ...m,
-      km: origin ? distanceKm(origin, m) : null,
+      km: origin && hasPin(m) ? distanceKm(origin, m) : null,
     }));
     if (!showOnline) list = list.filter((m) => !m.online);
     list = filterGiveMerchants(list, onlyGive);
     if (category !== "all") list = list.filter((m) => (m.category || "Other") === category);
-    if (radiusMi > 0 && origin)
-      list = list.filter((m) => m.online || (m.km ?? 0) * 0.621 <= radiusMi);
-    if (origin) list.sort((a, b) => (a.km ?? 0) - (b.km ?? 0));
+    if (radiusMi > 0 && origin) list = list.filter((m) => withinRadius(m, radiusMi));
+    if (origin) list.sort(byDistance);
     return list;
   }, [data, origin, showOnline, onlyGive, category, radiusMi]);
   const activeFilters =
@@ -288,15 +288,17 @@ function MerchantsPage() {
                   {m.km != null && !m.online && ` · ${(m.km * 0.621).toFixed(1)} mi`}
                 </p>
               </div>
-              <a
-                href={`https://www.google.com/maps/search/?api=1&query=${m.lat},${m.lng}`}
-                target="_blank"
-                rel="noreferrer"
-                aria-label={`Directions to ${m.name}`}
-                className="rounded-full border border-white/15 p-2 text-muted-foreground hover:text-foreground"
-              >
-                <MapPin className="h-4 w-4" />
-              </a>
+              {hasPin(m) && (
+                <a
+                  href={`https://www.google.com/maps/search/?api=1&query=${m.lat},${m.lng}`}
+                  target="_blank"
+                  rel="noreferrer"
+                  aria-label={`Directions to ${m.name}`}
+                  className="rounded-full border border-white/15 p-2 text-muted-foreground hover:text-foreground"
+                >
+                  <MapPin className="h-4 w-4" />
+                </a>
+              )}
               {m.website && (
                 <a
                   href={m.website}
@@ -327,19 +329,23 @@ function MerchantMap({
 }) {
   const ref = useRef<HTMLDivElement>(null);
   const [err, setErr] = useState(false);
+  // Stores whose pin has not been added yet are in the list only.
+  const pinned = useMemo(() => merchants.filter(hasPin), [merchants]);
+  const first = pinned[0];
 
   useEffect(() => {
+    if (!first) return;
     let cancelled = false;
     loadGoogleMaps()
       .then((g) => {
         if (cancelled || !ref.current) return;
         const map = new g.maps.Map(ref.current, {
-          center: center ?? { lat: merchants[0].lat, lng: merchants[0].lng },
+          center: center ?? { lat: first.lat, lng: first.lng },
           zoom: center ? 11 : 4,
           disableDefaultUI: true,
           zoomControl: true,
         });
-        merchants.forEach((m) => {
+        pinned.forEach((m) => {
           new g.maps.Marker({ position: { lat: m.lat, lng: m.lng }, map, title: m.name });
         });
       })
@@ -347,8 +353,9 @@ function MerchantMap({
     return () => {
       cancelled = true;
     };
-  }, [merchants, center]);
+  }, [pinned, first, center]);
 
+  if (!first) return <p className="rounded-2xl border border-border bg-card p-6 text-center text-sm text-muted-foreground">None of these stores has a map pin yet. Switch to the list to see them.</p>;
   if (err) return <p className="text-sm text-muted-foreground">The map couldn't load — try the list.</p>;
   return <div ref={ref} className="h-[60vh] w-full overflow-hidden rounded-2xl border border-border" />;
 }

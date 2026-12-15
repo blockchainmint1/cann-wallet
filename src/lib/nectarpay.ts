@@ -38,8 +38,9 @@ export type NectarMerchant = {
   city: string | null;
   country: string | null;
   address: string | null;
-  lat: number;
-  lng: number;
+  /** Null until the store has a map pin; it is still listed by name and city. */
+  lat: number | null;
+  lng: number | null;
   logoUrl: string | null;
   website: string | null;
   /** Sells online (no walk-in storefront). */
