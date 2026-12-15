@@ -323,3 +323,9 @@
 - [ ] Starter gift is live but inert: company wallet `TekFHcoeT6K5K8S3gXxEVPLRzMRU525ynS` is empty. Auditor's condition before the sending path is trusted: fund it with a small amount (1 TXC = ten grants), let one real wallet with TSD and no TXC receive the first grant, send the transaction id to the auditor. Until then describe it as "built, unfunded, untested with real coins".
 - [ ] Optional, not built (any change goes back for review): (1) repair rule for a stuck pending grant — discard and rebuild a saved transaction only when one of its inputs is confirmed spent by a different transaction id; until then a stuck row is a manual fix. (2) a global per-minute slot taken before the balance reads, like the USDC route.
 - [ ] Auditor still wants: the publish hash (sent), the Stripe packet when wanted, the +10 TSD payment's full id or Receive address, a never-listed wallet opening Top up live, the iPhone device checks, a member's backup round trip.
+
+### Report 26 (Dec 15) — publish of `b00d05c` confirmed, no required changes
+- Auditor confirmed all three changes are served; starter gift live but unfunded (balance 0, 0 grants).
+- Builder check 17:20 UTC at phone width on the live /merchants page: Kira Gray, Blockchain Mint, Nectar-Pay and Limon Urban Kitchen all listed.
+- Auditor advice: build the stuck-gift repair before the gift is promoted widely, not before the first real grant. Not built; needs Bobby's go-ahead and a review.
+- Still open: fund `TekFHcoeT6K5K8S3gXxEVPLRzMRU525ynS` and one real grant; +10 TSD payment id or Receive address; never-listed wallet Top up; Chad's iPhone checks with iOS version; backup round trip; Stripe packet.
