@@ -28,7 +28,7 @@ export function triviaCategoryLabel(key: string): string {
   return TRIVIA_CATEGORIES.find((c) => c.key === key)?.label ?? "Mixed Bag";
 }
 
-/** Admin-tunable Trivia Night rules (NectarGIVE Web → games.update settings). */
+/** Admin-tunable Trivia Night rules (CannabisCoins Web → games.update settings). */
 export type TriviaRules = {
   fast_pop: number;
   fast_seconds: number;
@@ -175,7 +175,7 @@ export function triviaShareGrid(state: TriviaState): string {
   const row = state.answered
     .map((a) => (a.pick !== a.correct ? "🟥" : a.pop >= state.rules.fast_pop ? "⚡" : "🟩"))
     .join("");
-  return `NectarGIVE Trivia Night ${state.score}/${state.total}\n${row}`;
+  return `CannabisCoins Trivia Night ${state.score}/${state.total}\n${row}`;
 }
 
 // ===== POP Numbers =====

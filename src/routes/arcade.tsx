@@ -38,12 +38,12 @@ export const Route = createFileRoute("/arcade")({
   }),
   head: () => ({
     meta: [
-      { title: "Arcade — Play Daily Games & Just for Fun | NectarGIVE" },
+      { title: "Arcade — Play Daily Games & Just for Fun | CannabisCoins" },
       {
         name: "description",
         content: "Play POPword, Trivia, Tiles, Crossword, Word Hive and POP Numbers every day. Free, just for fun.",
       },
-      { property: "og:title", content: "NectarGIVE Arcade — Daily Games" },
+      { property: "og:title", content: "CannabisCoins Arcade — Daily Games" },
       {
         property: "og:description",
         content: "A new POPword and trivia round every day. Solve it, share your score.",
@@ -330,7 +330,7 @@ function useShare() {
   return async (grid: string) => {
     const growth = qc.getQueryData<{ referrals?: { link?: string | null } }>(["my-growth"]);
     const link = growth?.referrals?.link ?? `${window.location.origin}/arcade`;
-    const text = `${grid}\n\nPlay on NectarGIVE: ${link}`;
+    const text = `${grid}\n\nPlay on CannabisCoins: ${link}`;
     try {
       if (navigator.share) {
         await navigator.share({ text });

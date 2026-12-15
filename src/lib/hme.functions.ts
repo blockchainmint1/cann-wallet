@@ -46,7 +46,7 @@ export const exchangeHmeTicket = createServerFn({ method: "POST" })
       if (createError) {
         const { getRequestHeader } = await import("@tanstack/react-start/server");
         const bearer = getRequestHeader("authorization");
-        if (!bearer?.startsWith("Bearer ")) throw new Error("Sign in to your existing NectarGIVE account before linking Honest Money.");
+        if (!bearer?.startsWith("Bearer ")) throw new Error("Sign in to your existing CannabisCoins account before linking Honest Money.");
         const { data: signedIn, error: signedInError } = await supabaseAdmin.auth.getUser(bearer.slice(7));
         if (signedInError || signedIn.user?.email?.toLowerCase() !== email.toLowerCase())
           throw new Error("Existing account ownership must be confirmed before linking Honest Money.");

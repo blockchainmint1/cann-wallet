@@ -34,13 +34,13 @@ import { openHmeLogin } from "@/lib/hme";
 export const Route = createFileRoute("/leaderboard")({
   head: () => ({
     meta: [
-      { title: "My POP — NectarGIVE Rewards" },
+      { title: "My POP — CannabisCoins Rewards" },
       {
         name: "description",
         content:
           "Your POP rank, points, full point history, and the three ways to earn more: events, shopping, and referrals.",
       },
-      { property: "og:title", content: "My POP — NectarGIVE Rewards" },
+      { property: "og:title", content: "My POP — CannabisCoins Rewards" },
       {
         property: "og:description",
         content: "Rank, points, point history, and ways to earn POP.",

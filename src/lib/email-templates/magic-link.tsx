@@ -20,7 +20,7 @@ export const MagicLinkEmail = ({
   <BrandShell preview={`Your one-tap login link for ${siteName}`}>
     <BrandHeading>One tap, you're in</BrandHeading>
     <BrandBody>
-      Click below to sign in to NectarGIVE. This link expires in a few
+      Click below to sign in to CannabisCoins. This link expires in a few
       minutes, so use it fresh.
     </BrandBody>
     <BrandCta href={confirmationUrl}>Sign me in</BrandCta>

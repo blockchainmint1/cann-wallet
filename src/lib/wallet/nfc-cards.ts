@@ -1,5 +1,5 @@
 // NFC tap-to-pay card pockets.
-// Each card gets its own pocket on NectarGIVE's dedicated branch
+// Each card gets its own pocket on CannabisCoins's dedicated branch
 // m/44'/696969'/1110'/0/N — separate from the main wallet (0') and from
 // HME Wallet's card branch (1107'). The owner identity that signs card
 // settings is m/44'/696969'/1110'/1/0.

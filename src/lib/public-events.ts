@@ -1,4 +1,4 @@
-// Events are owned by the main NectarGIVE website. This wallet no longer stores
+// Events are owned by the main CannabisCoins website. This wallet no longer stores
 // any events locally — it reads them from the main site's public API and links
 // RSVPs back there.
 

@@ -67,61 +67,67 @@
   --color-neon-pink: var(--neon-pink);
   --color-neon-cyan: var(--neon-cyan);
   --color-neon-lime: var(--neon-lime);
+  --color-resin: var(--resin);
   --color-warn: oklch(0.83 0.15 80); /* game "wrong spot" amber */
-  --font-display: "Satoshi", "Fraunces", Georgia, serif;
+  --font-display: "Clash Display", "Satoshi", "Fraunces", Georgia, serif;
   --font-sans: "General Sans", "Inter", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, monospace;
 }
 
 :root {
   --radius: 0.875rem;
-  /* NectarGIVE palette — NectarPay "Navy + Honey" brand kit.
+  /* CannabisCoins Wallet palette — "Midnight Grow Room": near-black forest,
+     leaf green, purple haze and resin gold.
      Legacy neon-* token names are kept so every screen re-themes at once. */
-  --bone: #FAF8F3;
-  --ink: #0D1B33;
-  --neon-purple: #E8880C;  /* deep honey */
-  --neon-pink: #F6A21E;    /* honey — primary accent */
-  --neon-cyan: #F9C33E;    /* light honey */
-  --neon-lime: #1E9E6A;    /* success green */
+  --bone: #F1F6EC;
+  --ink: #06110B;
+  --neon-purple: #B48CF2;  /* purple haze — secondary accent */
+  --neon-pink: #4ADE80;    /* leaf green — primary accent */
+  --neon-cyan: #BEF264;    /* fresh lime */
+  --neon-lime: #22C55E;    /* success green */
+  --resin: #E9B949;        /* resin gold */
   --pop: var(--neon-pink);
-  --pop-foreground: #0D1B33;
+  --pop-foreground: #04240F;
 
   --background: var(--ink);
   --foreground: var(--bone);
-  --card: #132446;
+  --card: #0D2015;
   --card-foreground: var(--bone);
-  --popover: #132446;
+  --popover: #0D2015;
   --popover-foreground: var(--bone);
-  --primary: #F6A21E;
-  --primary-foreground: #0D1B33;
-  --secondary: #2B3242;
+  --primary: #4ADE80;
+  --primary-foreground: #04240F;
+  --secondary: #183222;
   --secondary-foreground: var(--bone);
-  --muted: #1a2942;
-  --muted-foreground: #A3ABBD;
-  --accent: #E8880C;
-  --accent-foreground: #0D1B33;
+  --muted: #11271A;
+  --muted-foreground: #9FB5A6;
+  --accent: #B48CF2;
+  --accent-foreground: #160A2E;
   --destructive: #E5484D;
   --destructive-foreground: var(--bone);
-  --border: rgba(255,255,255,0.10);
-  --input: rgba(255,255,255,0.12);
-  --ring: #F6A21E;
-  --chart-1: #F6A21E;
-  --chart-2: #F9C33E;
-  --chart-3: #1E9E6A;
+  --border: rgba(170,255,200,0.12);
+  --input: rgba(170,255,200,0.16);
+  --ring: #4ADE80;
+  --chart-1: #4ADE80;
+  --chart-2: #BEF264;
+  --chart-3: #B48CF2;
   --chart-4: #E5484D;
-  --chart-5: #C56E08;
-  --sidebar: #0A1628;
+  --chart-5: #E9B949;
+  --sidebar: #050E09;
   --sidebar-foreground: var(--bone);
-  --sidebar-primary: #F6A21E;
-  --sidebar-primary-foreground: #0D1B33;
-  --sidebar-accent: #132446;
+  --sidebar-primary: #4ADE80;
+  --sidebar-primary-foreground: #04240F;
+  --sidebar-accent: #0D2015;
   --sidebar-accent-foreground: var(--bone);
-  --sidebar-border: rgba(255,255,255,0.08);
-  --sidebar-ring: #F6A21E;
+  --sidebar-border: rgba(170,255,200,0.10);
+  --sidebar-ring: #4ADE80;
+  --gradient-leaf: linear-gradient(135deg, #4ADE80, #BEF264);
+  --gradient-haze: radial-gradient(60% 60% at 80% 10%, color-mix(in oklab, var(--neon-purple) 28%, transparent), transparent 70%),
+    radial-gradient(50% 50% at 10% 90%, color-mix(in oklab, var(--primary) 18%, transparent), transparent 70%);
 }
 
 .dark {
-  /* Same Navy + Honey palette as :root (dark-first brand). */
+  /* Same Midnight Grow Room palette as :root (dark-first brand). */
 }
 
 /* Community-first home: the photograph remains visible, with a brand-token
@@ -156,7 +162,7 @@
   }
 }
 
-/* NectarGIVE success celebration animations */
+/* CannabisCoins success celebration animations */
 @keyframes pop-gradient {
   0%, 100% { background-position: 0% 50%; }
   50% { background-position: 100% 50%; }
@@ -467,3 +473,7 @@ html.native [contenteditable="true"] {
   .poptiles-tile,
   .poptiles-tile-selected { animation: none; transition: none; }
 }
+
+/* CannabisCoins home and Get TSD */
+.haze-bg { background-image: var(--gradient-haze); }
+.leaf-text { background-image: var(--gradient-leaf); background-clip: text; color: transparent; }

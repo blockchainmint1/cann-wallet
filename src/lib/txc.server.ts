@@ -6,7 +6,7 @@
 //   - issueManagedProperty({ tokenName, category, subcategory, url, minterWif })
 //
 // If propertyId/minterWif are omitted, mintGrant falls back to env
-// (TXC_TOKEN_ID, MINTER_WIF/TXC_WIF) so the NectarGIVE USA flagship org
+// (TXC_TOKEN_ID, MINTER_WIF/TXC_WIF) so the CannabisCoins USA flagship org
 // keeps working with zero caller changes.
 
 import * as bitcoin from "bitcoinjs-lib";

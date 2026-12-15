@@ -1,5 +1,5 @@
 /**
- * The shared key NectarGIVE uses to sign every call to (and verify every call
+ * The shared key CannabisCoins uses to sign every call to (and verify every call
  * from) NectarPay. A remix must have its own partner key and id; never use
  * the source wallet's legacy fallback or NectarPay's default partner.
  */

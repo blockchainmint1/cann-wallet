@@ -5,7 +5,7 @@
  * `parseScan()` which returns a discriminated intent the UI acts on:
  *
  *  - payment  → merchant/peer request: address + optional amount + asset
- *  - award    → a NectarGIVE code that grants POP (claim/scan tokens)
+ *  - award    → a CannabisCoins code that grants POP (claim/scan tokens)
  *  - pass     → an event pass / check-in QR (handled by the app route)
  *  - address  → a bare wallet address to send to
  *  - words    → a BIP39 recovery phrase (import / cold-storage coin)
@@ -250,7 +250,7 @@ export function parseScan(input: string): ScanIntent {
     }
   }
 
-  // 2. URLs (http/https) — NectarGIVE links, claim codes, passes, pay links
+  // 2. URLs (http/https) — CannabisCoins links, claim codes, passes, pay links
   if (/^https?:\/\//i.test(raw)) {
     try {
       const url = new URL(raw);

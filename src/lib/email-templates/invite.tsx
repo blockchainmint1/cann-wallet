@@ -21,7 +21,7 @@ export const InviteEmail = ({
   <BrandShell preview={`You've been invited to ${siteName}`}>
     <BrandHeading>You're invited</BrandHeading>
     <BrandBody>
-      Someone just dropped you an invite to NectarGIVE — the home for
+      Someone just dropped you an invite to CannabisCoins — the home for
       connect-experience-learn moments in Web3. Claim your spot below.
     </BrandBody>
     <BrandCta href={confirmationUrl}>Accept invite</BrandCta>

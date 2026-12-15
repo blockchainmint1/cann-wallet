@@ -18,7 +18,7 @@ export async function initNativeShell() {
     const { StatusBar, Style } = await import("@capacitor/status-bar");
     await StatusBar.setStyle({ style: Style.Dark });
     if (nativePlatform() === "android") {
-      await StatusBar.setBackgroundColor({ color: "#0D1B33" });
+      await StatusBar.setBackgroundColor({ color: "#06110B" });
     }
   } catch {
     /* plugin unavailable */

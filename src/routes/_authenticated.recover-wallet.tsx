@@ -2,9 +2,9 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { Button } from "@/components/ui/button";
 export const Route = createFileRoute("/_authenticated/recover-wallet")({
   head: () => ({ meta: [
-    { title: "Wallet Recovery — NectarGIVE" },
-    { name: "description", content: "NectarGIVE uses on-device wallets. Server-managed wallet key export has been retired." },
-    { property: "og:title", content: "Wallet Recovery — NectarGIVE" },
+    { title: "Wallet Recovery — CannabisCoins" },
+    { name: "description", content: "CannabisCoins uses on-device wallets. Server-managed wallet key export has been retired." },
+    { property: "og:title", content: "Wallet Recovery — CannabisCoins" },
     { property: "og:description", content: "Your wallet keys remain on your device." },
     { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" },
     { name: "robots", content: "noindex" },

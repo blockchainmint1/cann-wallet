@@ -15,7 +15,7 @@ import {
 } from '@react-email/components'
 import type { TemplateEntry } from './registry'
 
-const SITE_NAME = 'NectarGIVE'
+const SITE_NAME = 'CannabisCoins'
 const SITE_URL = 'https://cryptopop.org'
 
 interface EventConfirmationProps {
@@ -33,7 +33,7 @@ interface EventConfirmationProps {
 const EventConfirmationEmail = ({
   name,
   passId,
-  eventName = 'NectarGIVE Event',
+  eventName = 'CannabisCoins Event',
   eventDate = 'TBA',
   venueName = 'TBA',
   venueAddress = '',
@@ -92,7 +92,7 @@ const EventConfirmationEmail = ({
               src={qrUrl}
               width="240"
               height="240"
-              alt="Your NectarGIVE check-in QR"
+              alt="Your CannabisCoins check-in QR"
               style={qrImg}
             />
             <Text style={qrCaption}>
@@ -116,7 +116,7 @@ const EventConfirmationEmail = ({
           ) : null}
 
           <Heading as="h2" style={h2}>
-            Set up the NectarGIVE app
+            Set up the CannabisCoins app
           </Heading>
           <Text style={text}>
             Sign in with the same email at{' '}
@@ -136,7 +136,7 @@ const EventConfirmationEmail = ({
             What to expect on the day
           </Heading>
           <Text style={text}>
-            • Arrive a few minutes early and look for the NectarGIVE check-in
+            • Arrive a few minutes early and look for the CannabisCoins check-in
             tent at the entrance.
             <br />
             • Pick up bonus POP for activities. Bring a friend? Both of you
@@ -178,12 +178,12 @@ const EventConfirmationEmail = ({
 export const template = {
   component: EventConfirmationEmail,
   subject: (data: Record<string, any>) =>
-    `You're in${data?.name ? `, ${data.name}` : ''} — ${data?.eventName ?? 'NectarGIVE event'} confirmed`,
+    `You're in${data?.name ? `, ${data.name}` : ''} — ${data?.eventName ?? 'CannabisCoins event'} confirmed`,
   displayName: 'Event confirmation',
   previewData: {
     name: 'Jane',
     passId: '00000000-0000-0000-0000-000000000000',
-    eventName: 'NectarGIVE Event',
+    eventName: 'CannabisCoins Event',
     eventDate: 'TBA',
     venueName: 'Venue TBA',
     venueAddress: '',

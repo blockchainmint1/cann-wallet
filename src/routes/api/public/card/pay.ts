@@ -1,4 +1,4 @@
-// NectarPay → NectarGIVE tap-to-pay. Server-to-server only, HMAC-signed.
+// NectarPay → CannabisCoins tap-to-pay. Server-to-server only, HMAC-signed.
 // POST signs the raw body; GET signs the payment id.
 import { createFileRoute } from "@tanstack/react-router";
 import { z } from "zod";

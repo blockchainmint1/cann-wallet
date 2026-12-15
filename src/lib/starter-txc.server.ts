@@ -149,7 +149,7 @@ async function settle(sb: Admin, address: string): Promise<StarterResult> {
     if (before != null && crossedLow(before, before - GRANT_SATS)) {
       try {
         const { sendTelegramMessage, SIGNUPS_CHAT_ID } = await import("./telegram.server");
-        await sendTelegramMessage({ chatId: SIGNUPS_CHAT_ID, text: `NectarGIVE starter TXC wallet is below ${LOW_BALANCE_SATS / 1e8} TXC. Top up ${fund.address} to keep new wallets covered.` });
+        await sendTelegramMessage({ chatId: SIGNUPS_CHAT_ID, text: `CannabisCoins starter TXC wallet is below ${LOW_BALANCE_SATS / 1e8} TXC. Top up ${fund.address} to keep new wallets covered.` });
       } catch { /* an alert never blocks a grant */ }
     }
     return { status: "sent", txid, amountTxc: GRANT_SATS / 1e8 };

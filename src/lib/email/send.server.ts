@@ -3,7 +3,7 @@ import { render } from '@react-email/components'
 import { supabaseAdmin } from '@/integrations/supabase/client.server'
 import { TEMPLATES } from '@/lib/email-templates/registry'
 
-const SITE_NAME = 'NectarGIVE'
+const SITE_NAME = 'CannabisCoins'
 const SENDER_DOMAIN = 'notify.cryptopop.org'
 const FROM_DOMAIN = 'cryptopop.org'
 

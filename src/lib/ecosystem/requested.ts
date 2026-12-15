@@ -144,7 +144,7 @@ export async function submitRequested(args: {
       xpub,
       path: key.path,
       signature: signed.signature,
-      app_name: "NectarGIVE wallet",
+      app_name: "CannabisCoins Wallet",
     }),
   });
   const body = (await res.json().catch(() => null)) as Record<string, unknown> | null;

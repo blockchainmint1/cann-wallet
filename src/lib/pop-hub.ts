@@ -3,7 +3,7 @@
  *
  * The wallet is a thin, non-custodial client. It never holds the QR HMAC
  * secret, the minter seed, or event data. It scans a code, grabs the user's
- * TXC receive address, and asks the hub (the main NectarGIVE site) to verify
+ * TXC receive address, and asks the hub (the main CannabisCoins site) to verify
  * the code and mint the POP reward to that address.
  *
  * Contract: POST {HUB}/api/public/claim  (CORS-enabled, no auth)
@@ -96,7 +96,7 @@ export async function claimAtHub(input: HubClaimInput): Promise<HubClaimResult> 
     return {
       ok: true,
       eventId: String(payload.eventId ?? ""),
-      eventName: String(payload.eventName ?? "NectarGIVE event"),
+      eventName: String(payload.eventName ?? "CannabisCoins event"),
       coverUrl: typeof payload.coverUrl === "string" ? payload.coverUrl : null,
       reward: Number(payload.reward ?? 0),
       newBalance: Number(payload.newBalance ?? 0),

@@ -1,34 +1,30 @@
 import { useEffect } from "react";
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { captureGiveLink } from "@/lib/give/favorites";
-import { ArrowRight, CalendarDays, Wallet, HelpCircle } from "lucide-react";
+import { ArrowRight, Coins, KeyRound, MapPin, ScanLine, Store, Users, Wallet, Zap } from "lucide-react";
 import { installedWalletLaunch } from "@/lib/installed-app-launch";
 import { Button } from "@/components/ui/button";
 import { BottomNav, BottomNavSpacer } from "@/components/bottom-nav";
 import { useWallet } from "@/lib/wallet/wallet-context";
-import logo from "@/assets/cryptopop-logo.png";
-import community from "@/assets/nectargive-community.jpg";
-import shopLocal from "@/assets/nectargive-shop-local.webp.asset.json";
-import sharedPurpose from "@/assets/nectargive-fundraiser-team.webp.asset.json";
-import gatherings from "@/assets/nectargive-gatherings.webp.asset.json";
-import { InstallButton } from "@/components/install-app-prompt";
+import hero from "@/assets/cannabis-hero.jpg.asset.json";
+import { SiteFooter, SiteHeader } from "@/components/site-chrome";
 
 let installedLaunchChecked = false;
 
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "NectarGIVE — People, purpose, community" },
+      { title: "CannabisCoins Wallet — Cash that works for cannabis" },
       {
         name: "description",
         content:
-          "Discover local stores, connect with your community, and choose a cause you care about. Your NectarGIVE wallet is always close by.",
+          "The cannabis wallet for Texas Stable Dollar (TSD). Turn USDC into TSD or buy it from real people, then pay at the counter. Your keys stay on your phone.",
       },
-      { property: "og:title", content: "NectarGIVE — People, purpose, community" },
+      { property: "og:title", content: "CannabisCoins Wallet — Cash that works for cannabis" },
       {
         property: "og:description",
         content:
-          "Local stores. Shared purpose. A cause you care about. Welcome to the NectarGIVE community.",
+          "Get TSD in minutes and pay at the counter. A dollar that stays a dollar, in a wallet only you hold.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -60,58 +56,85 @@ function Home() {
   const walletLabel = status === "locked" ? "Unlock wallet" : status === "none" ? "Set up wallet" : "Open wallet";
   return (
     <div className="min-h-screen bg-background text-foreground">
-      <header className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-5 py-4 sm:px-8">
-        <Link to="/" aria-label="NectarGIVE home" className="flex items-center gap-2.5">
-          <img src={logo} alt="" width={40} height={40} className="h-10 w-10 object-contain" />
-          <span className="font-display text-lg font-bold">Nectar<span className="text-primary">GIVE</span></span>
-        </Link>
-        <div className="flex items-center gap-2">
-          <InstallButton />
-          <Button asChild variant="ghost" size="icon" className="hidden sm:inline-flex"><Link to="/help" aria-label="Help" title="Help"><HelpCircle /></Link></Button>
-          <Button asChild variant="outline" size="sm"><Link to="/wallet"><Wallet /> My wallet</Link></Button>
-        </div>
-      </header>
+      <SiteHeader />
 
       <main>
         <section className="give-home-hero relative isolate flex items-end overflow-hidden">
-          <img src={community} alt="Neighbors sharing fresh food and flowers at a community gathering" width={1600} height={1008} fetchPriority="high" className="absolute inset-0 -z-20 h-full w-full object-cover object-[62%_center]" />
+          <img src={hero.url} alt="Cannabis plants under violet grow lights" width={1600} height={900} fetchPriority="high" className="absolute inset-0 -z-20 h-full w-full object-cover object-[70%_center]" />
           <div className="give-home-shade absolute inset-0 -z-10" />
-          <div className="mx-auto w-full max-w-6xl px-5 pb-10 pt-24 sm:px-8 sm:pb-14">
-            <p className="mb-3 text-xs font-semibold uppercase text-primary">People. Purpose. Community.</p>
-            <h1 className="font-display text-5xl font-bold leading-tight sm:text-7xl">NectarGIVE</h1>
-            <p className="mt-4 max-w-lg text-xl leading-snug sm:text-2xl">Everyday spending.<br />A cause you care about.</p>
-            <p className="mt-3 max-w-md text-sm leading-relaxed text-foreground/85">Local stores, meaningful connections, and a little more generosity in everyday life.</p>
-            <Button asChild size="lg" className="mt-6"><Link to="/merchants">Explore local stores <ArrowRight /></Link></Button>
+          <div className="mx-auto w-full max-w-6xl px-5 pb-10 pt-24 sm:px-8 sm:pb-16">
+            <p className="mb-4 inline-flex items-center gap-2 rounded-full border border-border bg-background/60 px-3 py-1 font-mono text-[11px] uppercase tracking-widest text-primary">
+              <span aria-hidden className="h-1.5 w-1.5 rounded-full bg-primary" /> Dollar for dollar. On chain.
+            </p>
+            <h1 className="max-w-2xl font-display text-5xl font-semibold leading-[1.05] sm:text-7xl">
+              Cash that works for <span className="leaf-text">cannabis.</span>
+            </h1>
+            <p className="mt-5 max-w-lg text-lg leading-relaxed text-foreground/85">
+              CannabisCoins Wallet holds Texas Stable Dollar (TSD): a dollar you can spend at the counter without a card network deciding whether you may.
+            </p>
+            <div className="mt-7 flex flex-wrap gap-3">
+              <Button asChild size="lg"><Link to="/get-tsd">Get TSD <ArrowRight /></Link></Button>
+              <Button asChild size="lg" variant="outline" className="bg-background/50"><Link to="/wallet"><Wallet /> {walletLabel}</Link></Button>
+            </div>
+            <ul className="mt-7 flex flex-wrap gap-x-6 gap-y-2 text-sm text-foreground/85">
+              <li className="flex items-center gap-2"><KeyRound className="h-4 w-4 text-primary" /> Your keys stay on your phone</li>
+              <li className="flex items-center gap-2"><Coins className="h-4 w-4 text-primary" /> 1 USDC in, 1 TSD out</li>
+              <li className="flex items-center gap-2"><Zap className="h-4 w-4 text-primary" /> No card networks</li>
+            </ul>
           </div>
         </section>
 
-        <section className="mx-auto max-w-6xl px-5 py-9 sm:px-8 sm:py-12">
-          <p className="text-xs font-semibold uppercase text-primary">Life together</p>
-          <h2 className="mt-2 text-3xl font-semibold sm:text-4xl">Your community, connected.</h2>
-          <div className="mt-6 grid gap-4 sm:grid-cols-3">
-            <article className="flex flex-col overflow-hidden rounded-lg border border-border bg-card">
-              <img src={shopLocal.url} alt="A neighborhood bakery owner handing fresh bread to a customer" width={960} height={540} loading="lazy" className="h-36 w-full object-cover object-[center_40%]" />
-              <div className="flex flex-1 flex-col p-5"><p className="text-xs font-semibold uppercase text-primary">Shop local</p><h3 className="mt-2 text-2xl font-semibold">Keep it close.</h3><p className="mt-2 flex-1 text-sm leading-relaxed text-muted-foreground">Find NectarPay stores and discover the people behind your everyday purchases.</p><Button asChild variant="link" className="mt-4 justify-start px-0"><Link to="/merchants">Explore the directory <ArrowRight /></Link></Button></div>
-            </article>
-            <article className="flex flex-col overflow-hidden rounded-lg border border-border bg-card">
-              <img src={sharedPurpose.url} alt="A youth baseball team raising money at a bake-sale table" width={960} height={540} loading="lazy" className="h-36 w-full object-cover object-[center_40%]" />
-              <div className="flex flex-1 flex-col p-5"><p className="text-xs font-semibold uppercase text-neon-lime">Shared purpose</p><h3 className="mt-2 text-2xl font-semibold">Find your cause.</h3><p className="mt-2 flex-1 text-sm leading-relaxed text-muted-foreground">Explore churches and nonprofits to support through Give at participating stores.</p><Button asChild variant="link" className="mt-4 justify-start px-0"><Link to="/give">Browse causes <ArrowRight /></Link></Button></div>
-            </article>
-            <article className="flex flex-col overflow-hidden rounded-lg border border-border bg-card">
-              <img src={gatherings.url} alt="Neighbors of different generations enjoying a park gathering" width={960} height={540} loading="lazy" className="h-36 w-full object-cover object-[center_40%]" />
-              <div className="flex flex-1 flex-col p-5"><p className="text-xs font-semibold uppercase text-primary">Gatherings</p><h3 className="mt-2 text-2xl font-semibold">Come together.</h3><p className="mt-2 flex-1 text-sm leading-relaxed text-muted-foreground">Make room for connection. See what’s coming up in the community.</p><Button asChild variant="link" className="mt-4 justify-start px-0"><Link to="/events"><CalendarDays /> Explore events <ArrowRight /></Link></Button></div>
-            </article>
+        <section className="haze-bg">
+          <div className="mx-auto max-w-6xl px-5 py-10 sm:px-8 sm:py-14">
+            <p className="font-mono text-xs uppercase tracking-widest text-primary">Fill your wallet</p>
+            <h2 className="mt-2 font-display text-3xl font-semibold sm:text-4xl">Two ways to get TSD.</h2>
+            <div className="mt-6 grid gap-4 sm:grid-cols-2">
+              <article className="flex flex-col rounded-2xl border border-border bg-card p-6">
+                <span className="flex h-11 w-11 items-center justify-center rounded-full bg-primary/15 text-primary"><Coins className="h-5 w-5" /></span>
+                <h3 className="mt-4 font-display text-2xl font-semibold">Send USDC</h3>
+                <p className="mt-2 flex-1 text-sm leading-relaxed text-muted-foreground">Your wallet gets its own USDC address on Ethereum or Base. Send USDC there from any exchange or app and it lands as TSD.</p>
+                <Button asChild variant="link" className="mt-4 justify-start px-0"><Link to="/get-tsd" hash="usdc">Get my USDC address <ArrowRight /></Link></Button>
+              </article>
+              <article className="flex flex-col rounded-2xl border border-border bg-card p-6">
+                <span className="flex h-11 w-11 items-center justify-center rounded-full bg-accent/15 text-accent"><Users className="h-5 w-5" /></span>
+                <h3 className="mt-4 font-display text-2xl font-semibold">Buy from a person</h3>
+                <p className="mt-2 flex-1 text-sm leading-relaxed text-muted-foreground">See people selling TSD on the Seeds marketplace and pay them with Zelle, Venmo, Cash App, a bank transfer or cash.</p>
+                <Button asChild variant="link" className="mt-4 justify-start px-0"><Link to="/get-tsd" hash="people">See TSD for sale <ArrowRight /></Link></Button>
+              </article>
+            </div>
           </div>
+        </section>
+
+        <section className="mx-auto max-w-6xl px-5 py-10 sm:px-8 sm:py-14">
+          <p className="font-mono text-xs uppercase tracking-widest text-primary">How it works</p>
+          <h2 className="mt-2 font-display text-3xl font-semibold sm:text-4xl">From zero to the counter.</h2>
+          <ol className="mt-6 grid gap-4 sm:grid-cols-3">
+            {[
+              { icon: Wallet, title: "Set up your wallet", body: "Create a new seed phrase and a password. It takes about a minute and nobody else holds your keys." },
+              { icon: Coins, title: "Get TSD", body: "Send USDC to your own address, or buy TSD from a seller on Seeds." },
+              { icon: ScanLine, title: "Scan and pay", body: "Scan the store's code at the counter and approve the payment on your phone." },
+            ].map((step, i) => (
+              <li key={step.title} className="rounded-2xl border border-border bg-card p-6">
+                <div className="flex items-center justify-between">
+                  <step.icon className="h-6 w-6 text-primary" />
+                  <span className="font-mono text-sm text-resin">0{i + 1}</span>
+                </div>
+                <h3 className="mt-4 text-xl font-semibold">{step.title}</h3>
+                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{step.body}</p>
+              </li>
+            ))}
+          </ol>
         </section>
 
         <section className="border-y border-border bg-card">
           <div className="mx-auto flex max-w-6xl flex-col gap-6 px-5 py-8 sm:flex-row sm:items-center sm:justify-between sm:px-8">
-            <div className="flex items-start gap-4"><Wallet className="mt-1 h-7 w-7 shrink-0 text-primary" /><div><p className="text-xs font-semibold uppercase text-primary">Your wallet, when you need it</p><h2 className="mt-2 text-2xl font-semibold">A little generosity. A stronger community.</h2><p className="mt-2 text-sm text-muted-foreground">Your wallet stays yours. Your keys stay on your device.</p></div></div>
-            <Button asChild size="lg" className="shrink-0"><Link to="/wallet">{walletLabel} <ArrowRight /></Link></Button>
+            <div className="flex items-start gap-4"><Store className="mt-1 h-7 w-7 shrink-0 text-primary" /><div><p className="font-mono text-xs uppercase tracking-widest text-primary">Where to spend</p><h2 className="mt-2 text-2xl font-semibold">Find stores that take TSD.</h2><p className="mt-2 text-sm text-muted-foreground">Browse the store list or the map, then pay by scanning at the counter.</p></div></div>
+            <Button asChild size="lg" variant="outline" className="shrink-0"><Link to="/merchants"><MapPin /> Find stores</Link></Button>
           </div>
         </section>
       </main>
 
+      <SiteFooter />
       <BottomNavSpacer />
       <BottomNav />
     </div>

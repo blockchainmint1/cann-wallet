@@ -1,5 +1,5 @@
 /**
- * Biometric unlock for the NectarGIVE wallet.
+ * Biometric unlock for the CannabisCoins Wallet.
  *
  * The vault is always encrypted on disk with the user's password
  * (PBKDF2 + AES-GCM, see src/lib/wallet/vault.ts). When the user opts in to
@@ -87,7 +87,7 @@ export async function enableBiometric(password: string): Promise<void> {
   const plugins = await loadPlugins();
   if (!plugins) throw new Error("Biometric unlock is only available in the mobile app.");
   await plugins.BiometricAuth.authenticate({
-    reason: "Enable Face ID / fingerprint unlock for your NectarGIVE wallet",
+    reason: "Enable Face ID / fingerprint unlock for your CannabisCoins Wallet",
     cancelTitle: "Cancel",
     allowDeviceCredential: false,
     iosFallbackTitle: "Use Passcode",
@@ -124,7 +124,7 @@ export async function unlockWithBiometric(): Promise<string | null> {
   if (!enabled) return null;
   try {
     await plugins.BiometricAuth.authenticate({
-      reason: "Unlock your NectarGIVE wallet",
+      reason: "Unlock your CannabisCoins Wallet",
       cancelTitle: "Use password",
       allowDeviceCredential: false,
       iosFallbackTitle: "Use Passcode",

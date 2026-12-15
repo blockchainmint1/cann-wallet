@@ -78,7 +78,7 @@ type PopActivity = {
 // Master list of ways to earn POP. "Earned" is derived from the user's
 // pop_awards (matched by source) and event check-ins.
 const POP_ACTIVITY_CATALOG: PopActivity[] = [
-  { key: "signup", label: "Joined NectarGIVE", reward: 10, description: "Welcome bonus for signing up." },
+  { key: "signup", label: "Joined CannabisCoins", reward: 10, description: "Welcome bonus for signing up." },
   { key: "check_in", label: "Event check-in", reward: 25, description: "Scan in at the event." },
   { key: "quiz", label: "POP quiz", reward: 10, description: "Answer an on-site quiz." },
   { key: "referral", label: "Brought a friend", reward: 25, description: "Friend signs up using your link." },
@@ -262,7 +262,7 @@ export function WalletHome() {
     })),
   ].sort((a, b) => +new Date(b.created_at) - +new Date(a.created_at));
 
-  // Upcoming events come from the main NectarGIVE website's public feed.
+  // Upcoming events come from the main CannabisCoins website's public feed.
   const { data: publicEvents = [] } = useQuery({
     queryKey: ["public-events"],
     queryFn: () => listPublicEvents(),
@@ -277,7 +277,7 @@ export function WalletHome() {
     <div className="min-h-screen bg-background text-foreground">
       <header className="border-b border-border/50">
         <div className="mx-auto flex max-w-md items-center justify-between px-6 py-4">
-          <span className="font-display text-lg font-semibold tracking-tight">NectarGIVE</span>
+          <span className="font-display text-lg font-semibold tracking-tight">CannabisCoins</span>
           <div className="flex items-center gap-1">
             <Button asChild variant="ghost" size="sm">
               <Link to="/events">Events</Link>

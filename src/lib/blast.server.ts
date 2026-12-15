@@ -76,7 +76,7 @@ export function wrapWithFooter(html: string, unsubscribeUrl: string): string {
   const footer = `
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin-top:24px;border-top:1px solid #2a1f3d;">
   <tr><td style="padding:16px 24px;text-align:center;font-family:Helvetica,Arial,sans-serif;font-size:11px;color:#888;line-height:1.5;">
-    You're receiving this because you signed up to a NectarGIVE event.<br/>
+    You're receiving this because you signed up to a CannabisCoins event.<br/>
     <a href="${unsubscribeUrl}" style="color:#888;text-decoration:underline;">Unsubscribe</a> &middot;
     <a href="${SITE_URL}" style="color:#888;text-decoration:underline;">cryptopop.org</a>
   </td></tr>

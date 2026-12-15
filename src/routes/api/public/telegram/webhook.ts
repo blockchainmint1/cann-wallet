@@ -40,8 +40,8 @@ export const Route = createFileRoute("/api/public/telegram/webhook")({
           await s.tg("sendMessage", {
             chat_id: msg.chat.id,
             text: data?.length
-              ? "You're linked! You'll now get tap alerts and approvals for every card on your NectarGIVE wallet."
-              : "That code didn't match a wallet. Make a new one in NectarGIVE → NFC Cards.",
+              ? "You're linked! You'll now get tap alerts and approvals for every card on your CannabisCoins Wallet."
+              : "That code didn't match a wallet. Make a new one in CannabisCoins → NFC Cards.",
           });
         }
         return Response.json({ ok: true });

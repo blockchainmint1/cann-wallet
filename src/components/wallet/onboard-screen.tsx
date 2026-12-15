@@ -49,7 +49,7 @@ type Step =
 const COIN_RULES = [
   "My Cold Storage Coin is my only backup. If I lose it, this wallet is gone forever.",
   "Anyone who scans my coin can spend my POP. I'll keep it somewhere safe.",
-  "No one from NectarGIVE will ever ask me to scan my coin anywhere else.",
+  "No one from CannabisCoins will ever ask me to scan my coin anywhere else.",
   "This wallet is non-custodial — nobody can recover it or reverse a transaction for me.",
 ];
 
@@ -183,12 +183,12 @@ export function OnboardScreen() {
     <div className="min-h-screen bg-background text-foreground">
       <main className="mx-auto flex min-h-screen w-full max-w-md flex-col px-5 py-10">
         <div className="text-center">
-          <img src={logo} alt="NectarGIVE" className="mx-auto h-14 w-auto" />
+          <img src={logo} alt="CannabisCoins" className="mx-auto h-14 w-auto" />
           <h1 className="mt-6 font-display text-3xl font-bold uppercase tracking-tight">
             Set up your wallet
           </h1>
           <p className="mt-2 text-sm text-muted-foreground">
-            Non-custodial. Your keys stay on this device — nobody at NectarGIVE can touch them.
+            Non-custodial. Your keys stay on this device — nobody at CannabisCoins can touch them.
           </p>
         </div>
 
@@ -461,7 +461,7 @@ export function OnboardScreen() {
           </a>
         </p>
         <Link to="/help" className="mt-4 block text-center text-xs text-muted-foreground underline underline-offset-4">
-          How NectarGIVE works (Help)
+          How CannabisCoins works (Help)
         </Link>
         <InstallHintLine />
       </main>

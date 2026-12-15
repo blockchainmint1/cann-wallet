@@ -4,13 +4,13 @@ import { ArrowLeft } from "lucide-react";
 export const Route = createFileRoute("/manifesto")({
   head: () => ({
     meta: [
-      { title: "Manifesto — NectarGIVE" },
+      { title: "Manifesto — CannabisCoins" },
       {
         name: "description",
         content:
-          "Why NectarGIVE exists: honest money, real-world participation, and rewards that belong to the people who show up.",
+          "Why CannabisCoins exists: honest money, real-world participation, and rewards that belong to the people who show up.",
       },
-      { property: "og:title", content: "Manifesto — NectarGIVE" },
+      { property: "og:title", content: "Manifesto — CannabisCoins" },
       {
         property: "og:description",
         content:
@@ -26,7 +26,7 @@ export const Route = createFileRoute("/manifesto")({
 const PRINCIPLES: { title: string; body: string }[] = [
   {
     title: "Money should be honest",
-    body: "Value you hold should be yours — not a balance someone can freeze, inflate, or quietly rewrite. NectarGIVE is built on open chains and non-custodial keys, because honest money starts with real ownership.",
+    body: "Value you hold should be yours — not a balance someone can freeze, inflate, or quietly rewrite. CannabisCoins is built on open chains and non-custodial keys, because honest money starts with real ownership.",
   },
   {
     title: "Show up, get rewarded",
@@ -66,7 +66,7 @@ function ManifestoPage() {
 
       <main className="mx-auto max-w-3xl px-5 pb-16">
         <p className="mt-4 text-base text-muted-foreground">
-          NectarGIVE is a proof-of-participation wallet for people who leave the house. Connect.
+          CannabisCoins is a proof-of-participation wallet for people who leave the house. Connect.
           Experience. Learn.
         </p>
 

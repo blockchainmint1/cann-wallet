@@ -55,7 +55,7 @@ export function registerOfflineSupport() {
     if (!hadController || notified) return;
     notified = true;
     void import("sonner").then(({ toast }) =>
-      toast("A new version of NectarGIVE is ready", {
+      toast("A new version of CannabisCoins is ready", {
         duration: Infinity,
         action: { label: "Refresh", onClick: () => window.location.reload() },
       }),

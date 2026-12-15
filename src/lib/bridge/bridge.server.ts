@@ -1,5 +1,5 @@
 // Bridge (bridge.xyz) onramp: bank dollars -> USDC delivered to the wallet's own
-// tsd.honest.money deposit address, where TSD mints into the wallet. NectarGIVE
+// tsd.honest.money deposit address, where TSD mints into the wallet. CannabisCoins
 // never holds funds; Bridge holds identity data, we store only ids.
 const API = "https://api.bridge.xyz/v0";
 

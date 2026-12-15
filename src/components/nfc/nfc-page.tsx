@@ -222,14 +222,14 @@ export function NfcPage({ cardId }: { cardId?: string }) {
   async function program(c: CardRow) {
     if (!mnemonic || programming) return;
     if (!(await approvePayment(mnemonic, "Approve programming this card"))) return toast.error(notApprovedMessage("change"));
-    if (!window.confirm(`Replace all web addresses and other stored tag contents on “${c.label}” with its NectarGIVE address? Use only this card throughout. No money or keys will be written.`)) return;
+    if (!window.confirm(`Replace all web addresses and other stored tag contents on “${c.label}” with its CannabisCoins address? Use only this card throughout. No money or keys will be written.`)) return;
     setProgramming(c.id);
     setProgrammed(null);
     try {
       await programCardRouting(c.id, async (uid) => (await checkUid({ data: ownerEnvelope(mnemonic, "list", { id: c.id, uid }) })).matches,
         (stage) => setProgramStage(stage === "read" ? "Hold this card to your phone…" : stage === "write" ? "Keep the same card against your phone…" : "Lift the card, then tap again to verify…"));
       setProgrammed(c.id);
-      toast.success("NectarGIVE card address written and verified");
+      toast.success("CannabisCoins card address written and verified");
     } catch (e) { toast.error(e instanceof Error ? e.message : "Couldn't program this card"); }
     finally { setProgramming(null); setProgramStage(""); }
   }
@@ -270,7 +270,7 @@ export function NfcPage({ cardId }: { cardId?: string }) {
               onSave={(pinAboveUsd, perTapUsd, dailyUsd) => update(c, { pinAboveUsd, perTapUsd, dailyUsd }, "Card settings saved")}
             />
             <div className="space-y-3 border-t border-border pt-3">
-              <p className="text-sm font-semibold">NectarGIVE card address</p>
+              <p className="text-sm font-semibold">CannabisCoins card address</p>
               <p className="break-all font-mono text-xs text-muted-foreground">{cardRoutingUrl(c.id)}</p>
               <div className="flex flex-wrap gap-2">
                 {canProgram ? <Button size="sm" disabled={!!programming} onClick={() => program(c)}>{programming === c.id ? "Programming…" : "Program card"}</Button> : null}

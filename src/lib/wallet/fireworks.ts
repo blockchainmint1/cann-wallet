@@ -2,7 +2,7 @@ import confetti from "canvas-confetti";
 
 /** Brand-colored celebration for POP rewards. */
 export function popFireworks() {
-  const base = { spread: 90, ticks: 220, colors: ["#F6A21E", "#F9C33E", "#E8880C", "#1E9E6A"] };
+  const base = { spread: 90, ticks: 220, colors: ["#4ADE80", "#BEF264", "#B48CF2", "#E9B949"] };
   confetti({ ...base, particleCount: 120, origin: { x: 0.5, y: 0.6 } });
   setTimeout(() => confetti({ ...base, particleCount: 80, angle: 60, origin: { x: 0, y: 0.7 } }), 200);
   setTimeout(() => confetti({ ...base, particleCount: 80, angle: 120, origin: { x: 1, y: 0.7 } }), 350);

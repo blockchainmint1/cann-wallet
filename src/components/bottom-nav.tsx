@@ -1,9 +1,9 @@
 import { Link, useLocation } from "@tanstack/react-router";
-import { CalendarDays, MapPin, Wallet } from "lucide-react";
+import { CirclePlus, MapPin, Wallet } from "lucide-react";
 import coin from "@/assets/cryptopop-coin.png";
 
 /**
- * Sticky footer navigation: Wallet, Directory, Events, POP.
+ * Sticky footer navigation: Wallet, Get TSD, Stores, POP.
  * The active tab is lit in brand pink; the rest stay muted.
  */
 function itemClass(active: boolean) {
@@ -17,7 +17,7 @@ export function BottomNav() {
   const { pathname } = useLocation();
 
   const onDirectory = pathname === "/merchants";
-  const onEvents = pathname === "/events" || pathname.startsWith("/events/");
+  const onGetTsd = pathname === "/get-tsd";
   const onWallet = pathname === "/wallet" || pathname === "/wallet/";
   const onPop = pathname === "/leaderboard";
 
@@ -36,20 +36,20 @@ export function BottomNav() {
           Wallet
         </Link>
         <Link
+          to="/get-tsd"
+          aria-current={onGetTsd ? "page" : undefined}
+          className={itemClass(onGetTsd)}
+        >
+          <CirclePlus className="h-5 w-5" />
+          Get TSD
+        </Link>
+        <Link
           to="/merchants"
           aria-current={onDirectory ? "page" : undefined}
           className={itemClass(onDirectory)}
         >
           <MapPin className="h-5 w-5" />
-          Directory
-        </Link>
-        <Link
-          to="/events"
-          aria-current={onEvents ? "page" : undefined}
-          className={itemClass(onEvents)}
-        >
-          <CalendarDays className="h-5 w-5" />
-          Events
+          Stores
         </Link>
         <Link
           to="/leaderboard"

@@ -1,4 +1,4 @@
-// NectarPay → NectarGIVE: a merchant created/updated their rewards program.
+// NectarPay → CannabisCoins: a merchant created/updated their rewards program.
 // Signed with HMAC-SHA256 (hex) of the raw body using NECTARPAY_REWARDS_SECRET,
 // sent in the `x-nectarpay-signature` header.
 import { createFileRoute } from "@tanstack/react-router";

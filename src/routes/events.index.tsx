@@ -73,17 +73,17 @@ export const Route = createFileRoute("/events/")({
   pendingComponent: EventsPending,
   head: () => ({
     meta: [
-      { title: "Upcoming NectarGIVE Events — RSVP & Earn POP" },
+      { title: "Upcoming CannabisCoins Events — RSVP & Earn POP" },
       {
         name: "description",
         content:
-          "See every upcoming NectarGIVE event. RSVP to earn POP, show up to earn more, and connect with your local community.",
+          "See every upcoming CannabisCoins event. RSVP to earn POP, show up to earn more, and connect with your local community.",
       },
-      { property: "og:title", content: "Upcoming NectarGIVE Events — RSVP & Earn POP" },
+      { property: "og:title", content: "Upcoming CannabisCoins Events — RSVP & Earn POP" },
       {
         property: "og:description",
         content:
-          "See every upcoming NectarGIVE event. RSVP to earn POP, show up to earn more, and connect with your local community.",
+          "See every upcoming CannabisCoins event. RSVP to earn POP, show up to earn more, and connect with your local community.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },

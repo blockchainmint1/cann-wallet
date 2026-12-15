@@ -7,10 +7,10 @@ import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/
 export const Route = createFileRoute("/help")({
   head: () => ({
     meta: [
-      { title: "Help & How-To — NectarGIVE Wallet" },
-      { name: "description", content: "How the NectarGIVE wallet works: setup, paying stores, POP rewards, Give, tap-to-pay cards, and answers for store owners." },
-      { property: "og:title", content: "Help & How-To — NectarGIVE Wallet" },
-      { property: "og:description", content: "Plain-English guides for shoppers, store owners and the NectarGIVE support team." },
+      { title: "Help & How-To — CannabisCoins Wallet" },
+      { name: "description", content: "How the CannabisCoins Wallet works: setup, paying stores, POP rewards, Give, tap-to-pay cards, and answers for store owners." },
+      { property: "og:title", content: "Help & How-To — CannabisCoins Wallet" },
+      { property: "og:description", content: "Plain-English guides for shoppers, store owners and the CannabisCoins support team." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
     ],
@@ -21,9 +21,9 @@ export const Route = createFileRoute("/help")({
 type Topic = { q: string; a: React.ReactNode };
 
 const shoppers: Topic[] = [
-  { q: "What is the NectarGIVE wallet?", a: <>A wallet on your phone for paying NectarPay stores with <b>TSD</b> (Texas Stable Dollar, worth $1 each). Every purchase earns <b>POP</b>, our rewards points. A small amount of <b>TXC</b> covers network fees.</> },
+  { q: "What is the CannabisCoins Wallet?", a: <>A wallet on your phone for paying NectarPay stores with <b>TSD</b> (Texas Stable Dollar, worth $1 each). Every purchase earns <b>POP</b>, our rewards points. A small amount of <b>TXC</b> covers network fees.</> },
   { q: "Setting up your wallet", a: <ol className="list-decimal space-y-1 pl-5"><li>Open the app and choose to create a new wallet.</li><li>Write down your 12-word backup phrase on paper, in order.</li><li>Set your passcode.</li></ol> },
-  { q: "Why the 12-word backup phrase matters", a: <>Your money lives only in your wallet, not with us. The 12 words are the only way to get it back on a new phone. Keep them offline and never share them. Nobody from NectarGIVE will ever ask for them.</> },
+  { q: "Why the 12-word backup phrase matters", a: <>Your money lives only in your wallet, not with us. The 12 words are the only way to get it back on a new phone. Keep them offline and never share them. Nobody from CannabisCoins will ever ask for them.</> },
   { q: "Why the wallet locks itself", a: <>For safety it locks after 10 minutes of no use, after 2 minutes in the background, and whenever you reload the page. Unlock with your passcode.</> },
   { q: "Unlock and pay with Face ID or fingerprint", a: <>In <b>Settings</b>, type your passcode and tap <b>Turn on</b> next to Face ID / fingerprint, then follow your phone's prompt. After that you can unlock with your face or finger, and each payment asks for a quick face or fingerprint check before anything is sent. Linking a card, changing card limits or alerts, and changing your Give choice ask too. If Face ID can't be used for some reason, the app asks for your passcode instead. Your passcode always still works. Works on iPhone with iOS 18 or newer and on Android with Chrome. Changing your passcode switches it off, so turn it on again afterwards.</> },
   { q: "Paying at a store", a: <ol className="list-decimal space-y-1 pl-5"><li>Tap Scan and point at the store's NectarPay code (register screen or counter sticker).</li><li>Check the store name. For a sticker, type the amount.</li><li>Confirm. The payment is signed on your phone and sent.</li><li>Wait a moment for the POP fireworks.</li></ol> },
@@ -38,8 +38,8 @@ const merchants: Topic[] = [
   { q: "How do I get paid?", a: <>Shoppers pay your NectarPay register code or counter sticker straight from their wallet, and TSD arrives in your store wallet. NectarPay marks the sale paid.</> },
   { q: "Register code vs. sticker", a: <>The <b>register code</b> carries the exact amount of one sale. The <b>sticker</b> is permanent: the shopper scans it and types the amount. Both show your store name in the shopper's wallet before they pay.</> },
   { q: "What is Give, and what does it cost me?", a: <>Give stores offer a 10% discount that goes to causes: 8% to the shopper's chosen church or nonprofit and 2% to the Give program. You receive 90%, and NectarPay counts the sale as paid in full. It only happens when the shopper has picked a cause. Otherwise you get 100%.</> },
-  { q: "Do my customers' rewards cost me anything?", a: <>No. POP rewards are paid by NectarGIVE after NectarPay confirms the sale. They never slow down the checkout.</> },
-  { q: "Card taps at my register", a: <>Customers with a NectarGIVE card can tap to pay at NectarPay terminals that support it. The money comes from the card's own pocket balance.</> },
+  { q: "Do my customers' rewards cost me anything?", a: <>No. POP rewards are paid by CannabisCoins after NectarPay confirms the sale. They never slow down the checkout.</> },
+  { q: "Card taps at my register", a: <>Customers with a CannabisCoins card can tap to pay at NectarPay terminals that support it. The money comes from the card's own pocket balance.</> },
 ];
 
 const team: Topic[] = [
@@ -72,12 +72,12 @@ function HelpPage() {
           <Link to="/" className="flex items-center gap-2 font-mono text-xs uppercase tracking-widest text-muted-foreground hover:text-foreground">
             <ArrowLeft className="h-4 w-4" /> Wallet
           </Link>
-          <img src={logo} alt="NectarGIVE" className="h-7 w-auto" />
+          <img src={logo} alt="CannabisCoins" className="h-7 w-auto" />
         </div>
       </header>
       <main className="mx-auto max-w-3xl px-4 py-8">
         <p className="font-mono text-xs uppercase tracking-widest text-muted-foreground">Help center</p>
-        <h1 className="mt-2 font-display text-5xl tracking-wide">How NectarGIVE works</h1>
+        <h1 className="mt-2 font-display text-5xl tracking-wide">How CannabisCoins works</h1>
         <p className="mt-2 text-sm text-muted-foreground">Short guides for paying stores, earning POP, giving, and tap-to-pay cards.</p>
         <Tabs defaultValue="shoppers" className="mt-6">
           <TabsList className="grid w-full grid-cols-3">

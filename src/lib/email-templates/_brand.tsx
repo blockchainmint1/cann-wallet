@@ -13,7 +13,7 @@ import {
 } from '@react-email/components'
 
 /**
- * Shared NectarGIVE-branded shell for auth emails.
+ * Shared CannabisCoins-branded shell for auth emails.
  *
  * Body bg stays #ffffff per email best practice; the inner "card" is dark
  * ink with neon accents so the email reads on-brand without breaking
@@ -89,14 +89,14 @@ export const BrandShell = ({ preview, children }: ShellProps) => (
         </Container>
         <Section style={{ textAlign: 'center', padding: '24px 16px 8px' }}>
           <Text style={footerText}>
-            © {new Date().getFullYear()} NectarGIVE ·{' '}
+            © {new Date().getFullYear()} CannabisCoins ·{' '}
             <Link href="https://cryptopop.org" style={footerLink}>
               cryptopop.org
             </Link>
           </Text>
           <Text style={footerSmall}>
             You're receiving this because someone (hopefully you) used this
-            email on NectarGIVE.
+            email on CannabisCoins.
           </Text>
         </Section>
       </Container>

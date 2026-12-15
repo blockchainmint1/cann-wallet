@@ -389,8 +389,8 @@ export async function submitDelegate(args: {
       message,
       ...(payload ? { payload } : {}),
       xpubs,
-      app_name: "NectarGIVE Wallet",
-      app: { name: "NectarGIVE Wallet" },
+      app_name: "CannabisCoins Wallet",
+      app: { name: "CannabisCoins Wallet" },
     }),
   });
   const body = (await res.json().catch(() => null)) as Record<string, unknown> | null;

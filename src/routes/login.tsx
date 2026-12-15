@@ -15,10 +15,10 @@ export const Route = createFileRoute("/login")({
     redirect: typeof search.redirect === "string" ? safeRedirect(search.redirect) : undefined,
   }),
   head: () => ({ meta: [
-    { title: "Sign in — NectarGIVE" },
-    { name: "description", content: "Sign in to your NectarGIVE account." },
-    { property: "og:title", content: "Sign in — NectarGIVE" },
-    { property: "og:description", content: "Sign in to your NectarGIVE account." },
+    { title: "Sign in — CannabisCoins" },
+    { name: "description", content: "Sign in to your CannabisCoins account." },
+    { property: "og:title", content: "Sign in — CannabisCoins" },
+    { property: "og:description", content: "Sign in to your CannabisCoins account." },
     { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" },
   ] }),
   component: LoginPage,
@@ -138,7 +138,7 @@ function LoginPage() {
       <div className="relative z-10 mx-auto flex min-h-screen max-w-md flex-col px-6 py-8">
         <div className="flex items-center justify-between">
           <Link to="/" className="flex items-center gap-2">
-            <img src={logo} alt="NectarGIVE" className="h-8 w-auto" />
+            <img src={logo} alt="CannabisCoins" className="h-8 w-auto" />
           </Link>
           <Link
             to="/"
@@ -175,7 +175,7 @@ function LoginPage() {
                 <Mail className="h-6 w-6" />
               </div>
               <h1 className="mt-6 font-display text-4xl font-bold uppercase tracking-tight text-white">
-                {sent ? "Check your inbox" : "Sign in to NectarGIVE"}
+                {sent ? "Check your inbox" : "Sign in to CannabisCoins"}
               </h1>
               <p className="mt-3 text-white/75">
                 {sent

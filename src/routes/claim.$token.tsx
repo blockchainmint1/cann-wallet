@@ -13,10 +13,10 @@ import { lookupQrCode, redeemQrCode } from "@/lib/qr-codes.functions";
 export const Route = createFileRoute("/claim/$token")({
   head: () => ({
     meta: [
-      { title: "Claim POP — NectarGIVE" },
-      { name: "description", content: "Claim your NectarGIVE participation reward." },
-      { property: "og:title", content: "Claim POP — NectarGIVE" },
-      { property: "og:description", content: "Claim your NectarGIVE participation reward." },
+      { title: "Claim POP — CannabisCoins" },
+      { name: "description", content: "Claim your CannabisCoins participation reward." },
+      { property: "og:title", content: "Claim POP — CannabisCoins" },
+      { property: "og:description", content: "Claim your CannabisCoins participation reward." },
       { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" },
       { name: "robots", content: "noindex" },
     ],

@@ -12,13 +12,13 @@ export const Route = createFileRoute("/settings")({
   }),
   head: () => ({
     meta: [
-      { title: "Wallet Settings — NectarGIVE" },
+      { title: "Wallet Settings — CannabisCoins" },
       {
         name: "description",
         content:
-          "Manage your NectarGIVE wallet: visible assets, recovery phrase, biometrics, notifications and backups.",
+          "Manage your CannabisCoins Wallet: visible assets, recovery phrase, biometrics, notifications and backups.",
       },
-      { property: "og:title", content: "Wallet Settings — NectarGIVE" },
+      { property: "og:title", content: "Wallet Settings — CannabisCoins" },
       {
         property: "og:description",
         content: "Visible assets, recovery phrase, biometrics, notifications and backups.",

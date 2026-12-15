@@ -1,5 +1,5 @@
 // Resolve an org's TXC minter (property id + WIF) for the mint pipeline.
-// NectarGIVE USA (and any org that hasn't yet stored its own encrypted WIF)
+// CannabisCoins USA (and any org that hasn't yet stored its own encrypted WIF)
 // falls back to env vars (TXC_TOKEN_ID + MINTER_WIF/TXC_WIF) so the flagship
 // flow keeps working unchanged.
 
@@ -58,7 +58,7 @@ export async function writeEncryptedWif(orgId: string, wif: string): Promise<voi
 /**
  * Resolve an org's minter wallet + property id. Order of preference:
  *   1. organization_wallet_secrets row + organizations.txc_property_id
- *   2. env vars (for the legacy NectarGIVE USA flagship row)
+ *   2. env vars (for the legacy CannabisCoins USA flagship row)
  * Throws OrgNotMintedError if neither path yields a usable minter.
  */
 export async function resolveOrgMinter(orgId: string): Promise<OrgMinter> {

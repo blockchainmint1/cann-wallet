@@ -185,7 +185,7 @@ export function TopUpSheet({
               {side !== "buy" && (
                 <ul className="space-y-2 text-sm text-muted-foreground">
                   <li>• Bridge, our licensed partner, handles identity checks and bank transfers.</li>
-                  <li>• NectarGIVE never holds your crypto or your bank credentials.</li>
+                  <li>• CannabisCoins never holds your crypto or your bank credentials.</li>
                   <li>• Bank settlement takes 1–3 business days.</li>
                 </ul>
               )}
@@ -199,6 +199,11 @@ export function TopUpSheet({
                   }}
                 >
                   <Landmark className="h-4 w-4" /> Bridge Topup
+                </Button>
+              )}
+              {side === "buy" && (
+                <Button asChild variant="outline" className="h-12 w-full rounded-full">
+                  <Link to="/get-tsd" hash="people" onClick={() => onOpenChange(false)}>Buy TSD from a person</Link>
                 </Button>
               )}
               {side === "buy" && (

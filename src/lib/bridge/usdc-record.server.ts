@@ -118,7 +118,7 @@ export async function newWalletRefusal(sb: Pick<Db, "rpc">, owner: string, state
   return { reason: !error && data === "busy" ? BUSY : NOT_STARTED, paused: false };
 }
 
-/** Attempts (a nonce plus one registration) NectarGIVE lets through to TSD per
+/** Attempts (a nonce plus one registration) CannabisCoins lets through to TSD per
  *  minute, for all wallets together. TSD's shared allowance is 20 requests a
  *  fixed minute; a late registration can fall into the next minute, so three
  *  times this number must stay under 20. */

@@ -15,17 +15,17 @@ import { useWallet } from "@/lib/wallet/wallet-context";
 export const Route = createFileRoute("/events/$slug")({
   head: () => ({
     meta: [
-      { title: "RSVP — NectarGIVE Event" },
+      { title: "RSVP — CannabisCoins Event" },
       {
         name: "description",
         content:
-          "Reserve your spot for this NectarGIVE event and get your check-in pass in the POP Wallet.",
+          "Reserve your spot for this CannabisCoins event and get your check-in pass in the POP Wallet.",
       },
-      { property: "og:title", content: "RSVP — NectarGIVE Event" },
+      { property: "og:title", content: "RSVP — CannabisCoins Event" },
       {
         property: "og:description",
         content:
-          "Reserve your spot for this NectarGIVE event and get your check-in pass in the POP Wallet.",
+          "Reserve your spot for this CannabisCoins event and get your check-in pass in the POP Wallet.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },

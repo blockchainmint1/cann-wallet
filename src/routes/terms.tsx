@@ -4,16 +4,16 @@ import logo from "@/assets/cryptopop-logo.png";
 export const Route = createFileRoute("/terms")({
   head: () => ({
     meta: [
-      { title: "Terms of Service — NectarGIVE" },
+      { title: "Terms of Service — CannabisCoins" },
       {
         name: "description",
         content:
-          "Terms of Service for NectarGIVE, a proof-of-participation wallet.",
+          "Terms of Service for CannabisCoins, a proof-of-participation wallet.",
       },
-      { property: "og:title", content: "Terms of Service — NectarGIVE" },
+      { property: "og:title", content: "Terms of Service — CannabisCoins" },
       {
         property: "og:description",
-        content: "The terms that govern your use of NectarGIVE.",
+        content: "The terms that govern your use of CannabisCoins.",
       },
       { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" },
     ],
@@ -28,7 +28,7 @@ function TermsPage() {
       <header className="border-b border-border/60">
         <div className="mx-auto flex max-w-4xl items-center justify-between px-6 py-5">
           <Link to="/" className="flex items-center gap-2">
-            <img src={logo} alt="NectarGIVE" className="h-8 w-auto" />
+            <img src={logo} alt="CannabisCoins" className="h-8 w-auto" />
           </Link>
           <nav className="flex items-center gap-4 font-mono text-xs text-muted-foreground">
             <Link to="/privacy" className="hover:text-foreground transition">
@@ -50,25 +50,25 @@ function TermsPage() {
         </h1>
         <p className="mt-4 text-sm text-muted-foreground">Last updated: {updated}</p>
 
-        <Section title="1. About NectarGIVE">
+        <Section title="1. About CannabisCoins">
           <p>
-            NectarGIVE ("we", "us", "our") is a proof-of-participation wallet that lets
+            CannabisCoins ("we", "us", "our") is a proof-of-participation wallet that lets
             you collect POP by attending real-world events around the world. By using
-            NectarGIVE you agree to these Terms.
+            CannabisCoins you agree to these Terms.
           </p>
         </Section>
 
         <Section title="2. Eligibility">
           <p>
             You must be at least 18 years old, or the age of legal majority in your
-            jurisdiction, to use NectarGIVE. By using the service you represent that
+            jurisdiction, to use CannabisCoins. By using the service you represent that
             you can lawfully enter into this agreement.
           </p>
         </Section>
 
         <Section title="3. Your account and wallet">
           <p>
-            NectarGIVE issues you a non-custodial TXC wallet tied to your sign-in.
+            CannabisCoins issues you a non-custodial TXC wallet tied to your sign-in.
             You are responsible for safeguarding access to the email or social account
             you use to sign in. We do not have the ability to recover lost POP
             sent to incorrect addresses or accessed by unauthorised third parties.
@@ -92,7 +92,7 @@ function TermsPage() {
             <li>Use bots, scripts, or multiple accounts to claim a single event reward.</li>
             <li>Resell, repackage, or misrepresent POP as an investment product.</li>
             <li>Interfere with the service, our infrastructure, or the TXC network.</li>
-            <li>Use NectarGIVE for any unlawful purpose under applicable law.</li>
+            <li>Use CannabisCoins for any unlawful purpose under applicable law.</li>
           </ul>
         </Section>
 
@@ -107,7 +107,7 @@ function TermsPage() {
 
         <Section title="7. Service availability">
           <p>
-            NectarGIVE is provided "as is" and "as available". We may modify, suspend,
+            CannabisCoins is provided "as is" and "as available". We may modify, suspend,
             or discontinue any part of the service at any time. On-chain transactions,
             once broadcast, are irreversible.
           </p>
@@ -125,7 +125,7 @@ function TermsPage() {
         <Section title="9. Limitation of liability">
           <p>
             To the maximum extent permitted by law, our total liability arising out
-            of or relating to your use of NectarGIVE will not exceed USD 100. We are
+            of or relating to your use of CannabisCoins will not exceed USD 100. We are
             not liable for indirect, incidental, special, consequential, or punitive
             damages, or for loss of POP, profits, data, or goodwill.
           </p>
@@ -141,7 +141,7 @@ function TermsPage() {
 
         <Section title="11. Governing law">
           <p>
-            These Terms are governed by the laws applicable to where NectarGIVE is
+            These Terms are governed by the laws applicable to where CannabisCoins is
             operated, without regard to conflict-of-laws principles. Any dispute
             shall be resolved by binding arbitration, conducted in English.
           </p>

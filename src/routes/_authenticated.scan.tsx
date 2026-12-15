@@ -17,17 +17,17 @@ export const Route = createFileRoute("/_authenticated/scan")({
     qr: typeof s.qr === "string" ? s.qr : undefined,
   }),
   head: () => ({ meta: [
-    { title: "Scan to Earn — NectarGIVE" },
-    { name: "description", content: "Claim NectarGIVE event participation rewards." },
-    { property: "og:title", content: "Scan to Earn — NectarGIVE" },
-    { property: "og:description", content: "Claim NectarGIVE event participation rewards." },
+    { title: "Scan to Earn — CannabisCoins" },
+    { name: "description", content: "Claim CannabisCoins event participation rewards." },
+    { property: "og:title", content: "Scan to Earn — CannabisCoins" },
+    { property: "og:description", content: "Claim CannabisCoins event participation rewards." },
     { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" },
   ] }),
   component: ScanPage,
 });
 
 const ERROR_COPY: Record<HubClaimError, string> = {
-  invalid_qr: "Not a NectarGIVE QR.",
+  invalid_qr: "Not a CannabisCoins QR.",
   bad_signature: "QR signature invalid — possibly tampered.",
   event_not_found: "This event no longer exists.",
   event_not_started: "This event hasn't started yet.",
@@ -37,8 +37,8 @@ const ERROR_COPY: Record<HubClaimError, string> = {
   already_claimed: "This wallet already claimed POP for this event.",
   no_wallet: "Wallet setup interrupted. Open your wallet, then try again.",
   invalid_address: "Wallet address wasn't accepted. Reopen your wallet and retry.",
-  server_error: "NectarGIVE had a hiccup. Try again in a moment.",
-  hub_unreachable: "Couldn't reach NectarGIVE. Check your connection and retry.",
+  server_error: "CannabisCoins had a hiccup. Try again in a moment.",
+  hub_unreachable: "Couldn't reach CannabisCoins. Check your connection and retry.",
 };
 
 type Success = Extract<HubClaimResult, { ok: true }>;
@@ -85,7 +85,7 @@ function ScanPage() {
       window.location.assign(`/claim/${encodeURIComponent(intent.token)}`);
       return;
     }
-    if (intent.kind !== "checkin") { toast.error("Only NectarGIVE event or verified HME codes are accepted"); return; }
+    if (intent.kind !== "checkin") { toast.error("Only CannabisCoins event or verified HME codes are accepted"); return; }
 
     if (!address) {
       toast.error(walletError ? "Wallet setup failed" : "Setting up your wallet…", {
@@ -308,7 +308,7 @@ function Celebration({ result }: { result: Success }) {
         >
           <img
             src={logo}
-            alt="NectarGIVE"
+            alt="CannabisCoins"
             className="h-32 w-32 drop-shadow-[0_10px_30px_rgba(0,0,0,0.35)]"
           />
         </div>

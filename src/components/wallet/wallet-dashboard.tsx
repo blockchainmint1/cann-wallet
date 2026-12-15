@@ -571,7 +571,7 @@ export function WalletDashboard() {
         onOpenChange={setScanOpen}
         onResult={onScan}
         title="Scan"
-        description="Scan a NectarGIVE code, event pass or address."
+        description="Scan a CannabisCoins code, event pass or address."
         manualLabel="Type or paste the code instead"
         manualPlaceholder="cryptopop://… or an address"
         manualButton="Use this code"

@@ -21,10 +21,10 @@ export const EmailChangeEmail = ({
   newEmail,
   confirmationUrl,
 }: EmailChangeEmailProps) => (
-  <BrandShell preview="Confirm your new NectarGIVE email">
+  <BrandShell preview="Confirm your new CannabisCoins email">
     <BrandHeading>Confirm your new email</BrandHeading>
     <BrandBody>
-      You asked to move your NectarGIVE account from{' '}
+      You asked to move your CannabisCoins account from{' '}
       <strong>{oldEmail}</strong> to <strong>{newEmail}</strong>. Tap below
       to lock it in.
     </BrandBody>

@@ -13,9 +13,9 @@ import { useGive } from "@/lib/give/use-give";
 export const Route = createFileRoute("/give")({
   head: () => ({
     meta: [
-      { title: "Give — Choose a cause | NectarGIVE" },
+      { title: "Give — Choose a cause | CannabisCoins" },
       { name: "description", content: "Pick a church or charity to support. A share of every eGiving purchase goes to them." },
-      { property: "og:title", content: "Give — Choose a cause | NectarGIVE" },
+      { property: "og:title", content: "Give — Choose a cause | CannabisCoins" },
       { property: "og:description", content: "Pick a church or charity to support with your everyday spending." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },

@@ -22,10 +22,10 @@ export const Route = createFileRoute("/my-pass")({
   validateSearch: (s) => searchSchema.parse(s),
   head: () => ({
     meta: [
-      { title: "My Pass — NectarGIVE" },
-      { name: "description", content: "Your NectarGIVE event passes and check-in QR codes." },
-      { property: "og:title", content: "My Pass — NectarGIVE" },
-      { property: "og:description", content: "Your NectarGIVE event passes and check-in QR codes." },
+      { title: "My Pass — CannabisCoins" },
+      { name: "description", content: "Your CannabisCoins event passes and check-in QR codes." },
+      { property: "og:title", content: "My Pass — CannabisCoins" },
+      { property: "og:description", content: "Your CannabisCoins event passes and check-in QR codes." },
       { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" },
       { name: "robots", content: "noindex" },
     ],
@@ -213,7 +213,7 @@ function MyPassPage() {
         ) : memberships.length === 0 ? (
           <EmptyPass
             title="No passes yet"
-            message="Sign up for an event to get your first NectarGIVE pass."
+            message="Sign up for an event to get your first CannabisCoins pass."
           />
         ) : (
           <PassList memberships={memberships} onSelect={setSelectedId} />
@@ -273,7 +273,7 @@ function EventTile({
       ) : (
         <div className="flex items-center justify-between border-b border-border px-4 py-2">
           <span className="font-mono text-[10px] uppercase tracking-widest text-primary">
-            NectarGIVE event
+            CannabisCoins event
           </span>
           <span className="rounded-full bg-primary px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wider text-primary-foreground">
             {checkedIn ? "Checked in" : "Going"}
@@ -282,7 +282,7 @@ function EventTile({
       )}
       <div className="p-4">
         <h3 className="font-display text-lg font-semibold leading-tight">
-          {ev?.name ?? "NectarGIVE event"}
+          {ev?.name ?? "CannabisCoins event"}
         </h3>
         {ev ? (
           <p className="mt-2 flex items-start gap-2 font-mono text-[11px] uppercase tracking-widest text-muted-foreground">
@@ -333,7 +333,7 @@ function PassDetail({
       <div className="text-center">
         <Sparkles className="mx-auto h-10 w-10 text-primary" />
         <h2 className="mt-3 font-display text-3xl font-bold leading-tight">
-          {ev?.name ?? "NectarGIVE event"}
+          {ev?.name ?? "CannabisCoins event"}
         </h2>
         <p className="mt-2 text-sm text-muted-foreground">
           Show this QR at the door to check in.
@@ -364,7 +364,7 @@ function PassDetail({
         <div className="flex items-center justify-between">
           <div>
             <p className="font-mono text-[11px] uppercase tracking-widest text-muted-foreground">
-              NectarGIVE pass
+              CannabisCoins pass
             </p>
             <p className="mt-1 font-display text-xl font-bold">{signup.full_name}</p>
           </div>
@@ -410,7 +410,7 @@ function GuestPass({ id, signup }: { id: string | null; signup: DetailSignup | n
     return (
       <EmptyPass
         title="Sign in to see your passes"
-        message="Sign in on this device to see all your NectarGIVE event passes in one place."
+        message="Sign in on this device to see all your CannabisCoins event passes in one place."
       />
     );
   }
@@ -432,7 +432,7 @@ function GuestPass({ id, signup }: { id: string | null; signup: DetailSignup | n
         <div className="flex items-center justify-between">
           <div>
             <p className="font-mono text-[11px] uppercase tracking-widest text-muted-foreground">
-              NectarGIVE pass
+              CannabisCoins pass
             </p>
             <p className="mt-1 font-display text-xl font-bold">{signup.full_name}</p>
           </div>

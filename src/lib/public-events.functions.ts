@@ -1,4 +1,4 @@
-// Public, read-only listing of events, sourced from the main NectarGIVE website.
+// Public, read-only listing of events, sourced from the main CannabisCoins website.
 import { createServerFn } from "@tanstack/react-start";
 import { MAIN_SITE_EVENTS_API } from "@/lib/public-events";
 
@@ -118,7 +118,7 @@ function nearestMarket(catalog: MarketRow[], lat: number | null, lng: number | n
 export const listPublicEvents = createServerFn({ method: "GET" }).handler(
 
   async (): Promise<PublicEventListItem[]> => {
-    // Events live on the main NectarGIVE website; the wallet is read-only here.
+    // Events live on the main CannabisCoins website; the wallet is read-only here.
     let payload: unknown;
     try {
       const res = await fetch(MAIN_SITE_EVENTS_API, {

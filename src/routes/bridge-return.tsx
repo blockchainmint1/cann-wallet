@@ -6,7 +6,7 @@ import { KYC_CHANNEL } from "@/lib/bridge/bridge-presentation";
 // on this exact origin, then close. Identity check: tell the wallet it finished
 // (it re-reads the real status from Bridge itself) and close or go back.
 export const Route = createFileRoute("/bridge-return")({
-  head: () => ({ meta: [{ title: "Returning to your wallet — NectarGIVE" }, { name: "robots", content: "noindex" }] }),
+  head: () => ({ meta: [{ title: "Returning to your wallet — CannabisCoins" }, { name: "robots", content: "noindex" }] }),
   component: BridgeReturn,
 });
 

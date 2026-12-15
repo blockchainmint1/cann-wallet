@@ -3,7 +3,7 @@ import type { SupabaseClient } from "@supabase/supabase-js";
 /**
  * Audience tags that can be inlined in the recipients textarea on
  * /admin/blast. The tag is replaced with a comma-separated list of
- * unique NectarGIVE contact emails when the blast is validated and sent.
+ * unique CannabisCoins contact emails when the blast is validated and sent.
  */
 export const RECIPIENT_TAGS = {
   "#all": "all",

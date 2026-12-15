@@ -61,7 +61,7 @@ export function parseReceivingReady(status: number, raw: unknown, destination: s
 
 const OFF = "Automatic TSD delivery isn't switched on yet.";
 const REASONS: Record<string, string> = {
-  partner_auth: "TSD Bridge didn't recognise NectarGIVE.",
+  partner_auth: "TSD Bridge didn't recognise CannabisCoins.",
   partner_disabled: OFF,
   bad_signature: "Your wallet's approval didn't check out. Try again.",
   replay: "That approval was already used. Try again.",

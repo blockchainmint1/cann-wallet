@@ -26,7 +26,7 @@ export function quoteOrder(side: OrderSide, usd: number) {
 export const DISCLAIMERS: Array<{ id: string; text: string }> = [
   {
     id: "partner_of_record",
-    text: "My order is fulfilled by VectorPay, the licensed onramp/offramp partner and seller or buyer of record. NectarGIVE is software that starts the order and delivers to a self-custodied address.",
+    text: "My order is fulfilled by VectorPay, the licensed onramp/offramp partner and seller or buyer of record. CannabisCoins is software that starts the order and delivers to a self-custodied address.",
   },
   {
     id: "partner_kyc",
@@ -46,7 +46,7 @@ export const DISCLAIMERS: Array<{ id: string; text: string }> = [
   },
   {
     id: "self_custody",
-    text: "I hold my own keys. NectarGIVE never holds my crypto and cannot restore my wallet without my recovery phrase.",
+    text: "I hold my own keys. CannabisCoins never holds my crypto and cannot restore my wallet without my recovery phrase.",
   },
   {
     id: "no_advice",

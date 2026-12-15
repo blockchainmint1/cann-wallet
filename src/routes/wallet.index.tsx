@@ -11,13 +11,13 @@ import { useWallet } from "@/lib/wallet/wallet-context";
 export const Route = createFileRoute("/wallet/")({
   head: () => ({
     meta: [
-      { title: "NectarGIVE Wallet — Non-custodial POP wallet" },
+      { title: "CannabisCoins Wallet — Non-custodial POP wallet" },
       {
         name: "description",
         content:
-          "The non-custodial NectarGIVE wallet. Create a recovery phrase or scan a Cold Storage Coin — your keys stay on your device.",
+          "The non-custodial CannabisCoins Wallet. Create a recovery phrase or scan a Cold Storage Coin — your keys stay on your device.",
       },
-      { property: "og:title", content: "NectarGIVE Wallet — Non-custodial POP wallet" },
+      { property: "og:title", content: "CannabisCoins Wallet — Non-custodial POP wallet" },
       {
         property: "og:description",
         content:
@@ -52,7 +52,7 @@ function WalletPage() {
 
   return (
     <div className="flex min-h-screen flex-col">
-      <div className="mx-auto w-full max-w-md px-4 pt-4"><Link to="/" className="text-sm text-muted-foreground hover:text-primary">← NectarGIVE home</Link></div>
+      <div className="mx-auto w-full max-w-md px-4 pt-4"><Link to="/" className="text-sm text-muted-foreground hover:text-primary">← CannabisCoins home</Link></div>
       <div className="flex-1">{body}</div>
       {status === "unlocked" ? <BottomNavSpacer /> : null}
     </div>

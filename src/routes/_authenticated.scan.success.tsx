@@ -15,10 +15,10 @@ const searchSchema = z.object({
 export const Route = createFileRoute("/_authenticated/scan/success")({
   validateSearch: searchSchema,
   head: () => ({ meta: [
-    { title: "YOU GOT POP! — NectarGIVE" },
-    { name: "description", content: "Your NectarGIVE reward confirmation." },
-    { property: "og:title", content: "YOU GOT POP! — NectarGIVE" },
-    { property: "og:description", content: "Your NectarGIVE reward confirmation." },
+    { title: "YOU GOT POP! — CannabisCoins" },
+    { name: "description", content: "Your CannabisCoins reward confirmation." },
+    { property: "og:title", content: "YOU GOT POP! — CannabisCoins" },
+    { property: "og:description", content: "Your CannabisCoins reward confirmation." },
     { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" },
   ] }),
   component: ScanSuccess,
@@ -118,7 +118,7 @@ function ScanSuccess() {
         >
           <img
             src={logo}
-            alt="NectarGIVE"
+            alt="CannabisCoins"
             className="h-32 w-32 drop-shadow-[0_10px_30px_rgba(0,0,0,0.35)]"
           />
         </div>

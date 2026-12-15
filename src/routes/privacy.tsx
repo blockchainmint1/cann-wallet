@@ -5,16 +5,16 @@ import privacyBg from "@/assets/privacy-cinematic-bg.jpg";
 export const Route = createFileRoute("/privacy")({
   head: () => ({
     meta: [
-      { title: "Privacy Policy — NectarGIVE" },
+      { title: "Privacy Policy — CannabisCoins" },
       {
         name: "description",
         content:
-          "How NectarGIVE collects, uses, and protects your personal data.",
+          "How CannabisCoins collects, uses, and protects your personal data.",
       },
-      { property: "og:title", content: "Privacy Policy — NectarGIVE" },
+      { property: "og:title", content: "Privacy Policy — CannabisCoins" },
       {
         property: "og:description",
-        content: "How NectarGIVE handles your data.",
+        content: "How CannabisCoins handles your data.",
       },
       { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" },
     ],
@@ -65,7 +65,7 @@ function PrivacyPage() {
         <header className="border-b border-white/10 backdrop-blur-xl bg-black/20">
           <div className="mx-auto flex max-w-4xl items-center justify-between px-6 py-5">
             <Link to="/" className="flex items-center gap-2">
-              <img src={logo} alt="NectarGIVE" className="h-8 w-auto" />
+              <img src={logo} alt="CannabisCoins" className="h-8 w-auto" />
             </Link>
             <nav className="flex items-center gap-4 font-mono text-xs text-white/70">
               <Link to="/terms" className="hover:text-white transition-colors">
@@ -107,8 +107,8 @@ function PrivacyPage() {
               }}
             >
               <p className="leading-relaxed">
-                This policy explains how NectarGIVE collects, uses, and discloses
-                personal data. It applies to the NectarGIVE website, wallet, and
+                This policy explains how CannabisCoins collects, uses, and discloses
+                personal data. It applies to the CannabisCoins website, wallet, and
                 related services, and is intended to align with applicable data
                 protection laws wherever you use the service.
               </p>
@@ -171,7 +171,7 @@ function PrivacyPage() {
             <ul className="ml-5 list-disc space-y-2">
               <li>
                 <strong className="text-white">Service providers</strong> we rely
-                on to run NectarGIVE (authentication, database hosting, error
+                on to run CannabisCoins (authentication, database hosting, error
                 monitoring), bound by confidentiality and processing agreements.
               </li>
               <li>
@@ -252,7 +252,7 @@ function PrivacyPage() {
 
           <Section title="10. Children">
             <p>
-              NectarGIVE is not directed to children under 13 and we do not
+              CannabisCoins is not directed to children under 13 and we do not
               knowingly collect their personal data.
             </p>
           </Section>
@@ -306,7 +306,7 @@ function PrivacyPage() {
               <li>
                 <strong className="text-white">Payments</strong> — ACH bank transfers
                 for buying TSD are processed by VectorPay LLC with Plaid. Your bank
-                credentials go directly to Plaid and are never seen by NectarGIVE.
+                credentials go directly to Plaid and are never seen by CannabisCoins.
               </li>
             </ul>
             <p>We do not use third-party analytics SDKs or advertising identifiers.</p>
@@ -329,7 +329,7 @@ function PrivacyPage() {
 
           <Section title="14. Contact">
             <p>
-              Data Protection Officer · NectarGIVE ·{" "}
+              Data Protection Officer · CannabisCoins ·{" "}
               <BrandLink href="mailto:dpo@cryptopop.org">
                 dpo@cryptopop.org
               </BrandLink>

@@ -1,7 +1,7 @@
 // Server-only Telegram notifier via Lovable connector gateway.
 const GATEWAY_URL = "https://connector-gateway.lovable.dev/telegram";
 
-/** Linked bot key: the NectarGIVE Notifications connection (suffixed when another bot was linked first). */
+/** Linked bot key: the CannabisCoins Notifications connection (suffixed when another bot was linked first). */
 export function telegramConnectionKey(): string | undefined {
   return process.env.TELEGRAM_API_KEY_1 || process.env.TELEGRAM_API_KEY || undefined;
 }
@@ -61,7 +61,7 @@ export async function notifyEventSignup(data: {
   signupId: string;
 }) {
   const lines = [
-    `🎉 <b>New NectarGIVE signup</b>`,
+    `🎉 <b>New CannabisCoins signup</b>`,
     ``,
     `<b>${escapeHtml(data.fullName)}</b>`,
     `📧 ${escapeHtml(data.email)}`,

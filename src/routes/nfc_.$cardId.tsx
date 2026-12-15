@@ -4,9 +4,9 @@ import { NfcPage } from "@/components/nfc/nfc-page";
 export const Route = createFileRoute("/nfc_/$cardId")({
   head: () => ({
     meta: [
-      { title: "Card settings — NectarGIVE Tap to Pay" },
+      { title: "Card settings — CannabisCoins Tap to Pay" },
       { name: "description", content: "Balance, PIN and approval settings for one tap-to-pay card." },
-      { property: "og:title", content: "Card settings — NectarGIVE" },
+      { property: "og:title", content: "Card settings — CannabisCoins" },
       { property: "og:description", content: "Manage one tap-to-pay card." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },

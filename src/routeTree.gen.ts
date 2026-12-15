@@ -13,6 +13,7 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as AuthenticatedRouteImport } from './routes/_authenticated'
 import { Route as ArcadeRouteImport } from './routes/arcade'
 import { Route as BridgeReturnRouteImport } from './routes/bridge-return'
+import { Route as GetTsdRouteImport } from './routes/get-tsd'
 import { Route as GiveRouteImport } from './routes/give'
 import { Route as HelpRouteImport } from './routes/help'
 import { Route as LeaderboardRouteImport } from './routes/leaderboard'
@@ -76,6 +77,11 @@ const ArcadeRoute = ArcadeRouteImport.update({
 const BridgeReturnRoute = BridgeReturnRouteImport.update({
   id: '/bridge-return',
   path: '/bridge-return',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const GetTsdRoute = GetTsdRouteImport.update({
+  id: '/get-tsd',
+  path: '/get-tsd',
   getParentRoute: () => rootRouteImport,
 } as any)
 const GiveRoute = GiveRouteImport.update({
@@ -317,6 +323,7 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/arcade': typeof ArcadeRoute
   '/bridge-return': typeof BridgeReturnRoute
+  '/get-tsd': typeof GetTsdRoute
   '/give': typeof GiveRoute
   '/help': typeof HelpRoute
   '/leaderboard': typeof LeaderboardRoute
@@ -367,6 +374,7 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/arcade': typeof ArcadeRoute
   '/bridge-return': typeof BridgeReturnRoute
+  '/get-tsd': typeof GetTsdRoute
   '/give': typeof GiveRoute
   '/help': typeof HelpRoute
   '/leaderboard': typeof LeaderboardRoute
@@ -419,6 +427,7 @@ export interface FileRoutesById {
   '/_authenticated': typeof AuthenticatedRouteWithChildren
   '/arcade': typeof ArcadeRoute
   '/bridge-return': typeof BridgeReturnRoute
+  '/get-tsd': typeof GetTsdRoute
   '/give': typeof GiveRoute
   '/help': typeof HelpRoute
   '/leaderboard': typeof LeaderboardRoute
@@ -471,6 +480,7 @@ export interface FileRouteTypes {
     | '/'
     | '/arcade'
     | '/bridge-return'
+    | '/get-tsd'
     | '/give'
     | '/help'
     | '/leaderboard'
@@ -521,6 +531,7 @@ export interface FileRouteTypes {
     | '/'
     | '/arcade'
     | '/bridge-return'
+    | '/get-tsd'
     | '/give'
     | '/help'
     | '/leaderboard'
@@ -572,6 +583,7 @@ export interface FileRouteTypes {
     | '/_authenticated'
     | '/arcade'
     | '/bridge-return'
+    | '/get-tsd'
     | '/give'
     | '/help'
     | '/leaderboard'
@@ -624,6 +636,7 @@ export interface RootRouteChildren {
   AuthenticatedRoute: typeof AuthenticatedRouteWithChildren
   ArcadeRoute: typeof ArcadeRoute
   BridgeReturnRoute: typeof BridgeReturnRoute
+  GetTsdRoute: typeof GetTsdRoute
   GiveRoute: typeof GiveRoute
   HelpRoute: typeof HelpRoute
   LeaderboardRoute: typeof LeaderboardRoute
@@ -695,6 +708,13 @@ declare module '@tanstack/react-router' {
       path: '/bridge-return'
       fullPath: '/bridge-return'
       preLoaderRoute: typeof BridgeReturnRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/get-tsd': {
+      id: '/get-tsd'
+      path: '/get-tsd'
+      fullPath: '/get-tsd'
+      preLoaderRoute: typeof GetTsdRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/give': {
@@ -1047,6 +1067,7 @@ const rootRouteChildren: RootRouteChildren = {
   AuthenticatedRoute: AuthenticatedRouteWithChildren,
   ArcadeRoute: ArcadeRoute,
   BridgeReturnRoute: BridgeReturnRoute,
+  GetTsdRoute: GetTsdRoute,
   GiveRoute: GiveRoute,
   HelpRoute: HelpRoute,
   LeaderboardRoute: LeaderboardRoute,

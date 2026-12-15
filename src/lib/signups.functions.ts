@@ -30,7 +30,7 @@ const eventSignupSchema = z.object({
   external_wallet: z.string().trim().min(26).max(48).optional().nullable(),
 });
 
-// Public: RSVP happens in-app, but the NectarGIVE hub owns the signup record.
+// Public: RSVP happens in-app, but the CannabisCoins hub owns the signup record.
 // We relay the form server-to-server (no CORS, partner key stays server-side);
 // the hub enforces capacity, the RSVP window, first-event-only POP, minting to
 // the user's wallet, the confirmation email and the Telegram alert.

@@ -140,12 +140,12 @@ export function BridgeBankPanel({ depositAddress, rail, onConnect, connecting = 
 
   return <section className="space-y-3">
     <div className="flex items-center gap-2"><Landmark className="h-5 w-5 shrink-0 text-primary" /><h3 className="font-display text-lg uppercase">Pay from your bank</h3></div>
-    <p className="text-muted-foreground">Bank transfer through Bridge, our licensed partner. Dollars turn into TSD in this wallet. NectarGIVE never holds your money or your ID.</p>
+    <p className="text-muted-foreground">Bank transfer through Bridge, our licensed partner. Dollars turn into TSD in this wallet. CannabisCoins never holds your money or your ID.</p>
     {err && <p role="alert" className="rounded-lg border border-destructive/50 bg-destructive/10 p-3 text-destructive">{err}</p>}
     {!st && busy && <Loader2 className="h-5 w-5 animate-spin" />}
 
     {st?.stage === "new" && !st.allowed && <div role="status" className="space-y-2 rounded-lg border border-border bg-muted p-3">
-      <p>Bridge Topup is open to approved wallets only for now. To be added, share this wallet code with NectarGIVE:</p>
+      <p>Bridge Topup is open to approved wallets only for now. To be added, share this wallet code with CannabisCoins:</p>
       <p className="break-all font-mono text-xs">{st.pilotCode}</p>
       <Button variant="outline" className="w-full rounded-full" onClick={() => copy(st.pilotCode, "Wallet code")}><Copy className="mr-2 h-4 w-4" />Copy wallet code</Button>
     </div>}

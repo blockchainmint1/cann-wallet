@@ -70,9 +70,9 @@ export function WalletSignIn() {
       <main className="relative z-10 mx-auto flex min-h-screen w-full max-w-md flex-col px-5 py-10">
         <div className="flex flex-1 flex-col justify-center">
           <div className="text-center">
-            <img src={logo} alt="NectarGIVE" className="mx-auto h-14 w-auto" />
+            <img src={logo} alt="CannabisCoins" className="mx-auto h-14 w-auto" />
             <h1 className="mt-6 font-display text-4xl font-bold uppercase tracking-tight">
-              NectarGIVE Wallet
+              CannabisCoins Wallet
             </h1>
             <p className="mt-2 text-sm text-muted-foreground">
               {sent

@@ -4,10 +4,10 @@ import { supabase } from "@/integrations/supabase/client";
 
 export const Route = createFileRoute("/logout")({
   head: () => ({ meta: [
-    { title: "Sign out — NectarGIVE Wallet" },
-    { name: "description", content: "Sign out of your NectarGIVE account." },
-    { property: "og:title", content: "Sign out — NectarGIVE Wallet" },
-    { property: "og:description", content: "Sign out of your NectarGIVE account." },
+    { title: "Sign out — CannabisCoins Wallet" },
+    { name: "description", content: "Sign out of your CannabisCoins account." },
+    { property: "og:title", content: "Sign out — CannabisCoins Wallet" },
+    { property: "og:description", content: "Sign out of your CannabisCoins account." },
     { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" },
   ] }),
   component: LogoutPage,

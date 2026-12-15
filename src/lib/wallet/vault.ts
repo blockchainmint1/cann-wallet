@@ -1,5 +1,5 @@
 /**
- * Non-custodial NectarGIVE wallet vault.
+ * Non-custodial CannabisCoins Wallet vault.
  *
  * A single BIP39 mnemonic is encrypted with the user's device password
  * (PBKDF2-SHA256 → AES-GCM) and stored in localStorage. The plaintext

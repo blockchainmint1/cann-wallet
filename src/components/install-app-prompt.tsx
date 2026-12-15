@@ -71,13 +71,13 @@ function InstallInstructionsDialog({ os, onClose }: { os: "ios" | "android" | "o
       <DialogContent className="max-w-[calc(100%_-_2rem)] rounded-lg bg-card sm:max-w-sm">
         <DialogHeader>
           <Download className="mb-2 h-7 w-7 text-primary" />
-          <DialogTitle className="pr-5 font-display text-xl leading-snug">Install NectarGIVE</DialogTitle>
-          <DialogDescription>Add NectarGIVE to your home screen.</DialogDescription>
+          <DialogTitle className="pr-5 font-display text-xl leading-snug">Install CannabisCoins</DialogTitle>
+          <DialogDescription>Add CannabisCoins to your home screen.</DialogDescription>
         </DialogHeader>
         {embedded ? (
           <>
             <p className="text-sm text-muted-foreground">Open the wallet website in your phone’s browser to install it.</p>
-            <Button asChild><a href="https://wallet.give.nectar-pay.com" target="_blank" rel="noopener noreferrer">Open NectarGIVE</a></Button>
+            <Button asChild><a href="https://wallet.give.nectar-pay.com" target="_blank" rel="noopener noreferrer">Open CannabisCoins</a></Button>
           </>
         ) : os === "ios" ? (
           <>
@@ -88,7 +88,7 @@ function InstallInstructionsDialog({ os, onClose }: { os: "ios" | "android" | "o
         ) : os === "android" ? (
           <p className="text-sm leading-relaxed text-muted-foreground">In Chrome, tap the <strong className="text-foreground">⋮ menu</strong>, then <strong className="text-foreground">Add to Home screen</strong> or <strong className="text-foreground">Install app</strong>, and confirm. If the option is missing, open this website directly in Chrome.</p>
         ) : (
-          <p className="text-sm leading-relaxed text-muted-foreground">In Chrome or Edge, use the install icon beside the address bar or the browser menu’s <strong className="text-foreground">Install NectarGIVE</strong> option. On a phone, open this website in Safari or Chrome and choose <strong className="text-foreground">Add to Home Screen</strong>.</p>
+          <p className="text-sm leading-relaxed text-muted-foreground">In Chrome or Edge, use the install icon beside the address bar or the browser menu’s <strong className="text-foreground">Install CannabisCoins</strong> option. On a phone, open this website in Safari or Chrome and choose <strong className="text-foreground">Add to Home Screen</strong>.</p>
         )}
         <Button variant="outline" onClick={onClose}>Got it</Button>
       </DialogContent>
@@ -154,8 +154,8 @@ export function InstallAppPrompt({ dismissible = true }: { dismissible?: boolean
     {i.show && <InstallInstructionsDialog os={i.os} onClose={() => i.setShow(false)} />}
     <Card className="relative border-primary/30 bg-primary/10 p-4 text-sm">
       {dismissible && <Button variant="ghost" size="icon" aria-label="Hide install suggestion" className="absolute right-1 top-1" onClick={() => { try { localStorage.setItem(DISMISS_KEY, "1"); } catch { /* storage is optional */ } setDismissed(true); }}><X className="h-4 w-4" /></Button>}
-      <p className="flex items-center gap-2 pr-8 font-display text-base"><Download className="h-4 w-4 text-primary" /> Put NectarGIVE on your home screen</p>
-      <Button size="sm" variant="outline" className="mt-3 w-full" disabled={i.busy} onClick={() => void i.install()}><Download /> Install NectarGIVE</Button>
+      <p className="flex items-center gap-2 pr-8 font-display text-base"><Download className="h-4 w-4 text-primary" /> Put CannabisCoins on your home screen</p>
+      <Button size="sm" variant="outline" className="mt-3 w-full" disabled={i.busy} onClick={() => void i.install()}><Download /> Install CannabisCoins</Button>
     </Card>
   </>;
 }
