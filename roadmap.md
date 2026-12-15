@@ -310,3 +310,8 @@
 - [ ] NOT tested: a real grant. The company wallet is empty, so signing, broadcast and the "sent" path have never run. Needs Bobby to fund the company wallet with a small amount, then one real wallet with TSD and no TXC.
 - [ ] Independent auditor review before publication (`nectargive-starter-txc-audit-dec15.md`). The database tables for it are already in the shared live database, unused by the published site.
 - [ ] Known limit for the auditor: someone could pass 1 TSD through many fresh wallets to collect grants; the daily ceiling and the company wallet's balance cap the loss at 10 TXC a day.
+
+## Stores without a map pin (Dec 15)
+- [x] Bobby asked (from the NectarPay chat) to drop the map-pin requirement for a store to show up. Built (`aa77a6ba1b6c3546e10a9e3275745d15a5aca3e0`): named TSD stores are listed by name and city even with no pin; they are left off the map, show no distance or directions button, stay listed under a distance limit and sort after stores with a known distance; nearby alerts skip them. Display only; payments and Give untouched. 400 tests across 51 files; phone and desktop list check passes with all six stores.
+- [x] Limon Urban Kitchen arrived in the wallet's copy of the directory at the routine refresh (15:43 UTC) and already has a pin, so it does not depend on this change. The three stores this change adds today: Kira Gray, Blockchain Mint, Nectar-Pay.
+- [ ] Independent auditor review before publication (`nectargive-no-pin-stores-audit-dec15.md`).
