@@ -56,6 +56,9 @@ import {
 } from "@/lib/wallet-activity.functions";
 import { checkForUpdate, applyUpdate, appVersionLabel } from "@/lib/native/updates";
 import { HmBackupCard } from "./hm-backup-card";
+import { claimStarterTxc } from "@/lib/starter-txc.functions";
+import { shouldAskForStarter } from "@/lib/starter-txc";
+import { markStarterAsked, starterAlreadyAsked, starterTxcEnvelope } from "@/lib/wallet/starter-txc-envelope";
 import { backupOfferSkipped, shouldOfferBackup, skipBackupOffer } from "@/lib/wallet/backup-offer";
 import { useAuth } from "@/hooks/use-auth";
 import { deleteMyAccount } from "@/lib/account.functions";
@@ -196,6 +199,27 @@ export function WalletDashboard() {
   useEffect(() => {
     void refresh();
   }, [refresh]);
+
+  // Starter TXC: once this wallet's own address holds TSD but no TXC for fees,
+  // ask the server for the one-time 0.1 TXC gift. The server checks everything itself.
+  const claimStarter = useServerFn(claimStarterTxc);
+  useEffect(() => {
+    const main = sources.find((s) => s.address === address)?.balances;
+    if (!mnemonic || !address || !main) return;
+    if (!shouldAskForStarter({ tsd: main.tsd, txc: main.txc }) || starterAlreadyAsked(address)) return;
+    markStarterAsked(address);
+    void claimStarter({ data: starterTxcEnvelope(mnemonic) })
+      .then((r) => {
+        if (r.status === "sent") {
+          markStarterAsked(address, true);
+          toast.success("We sent you 0.1 TXC to cover network fees.");
+          window.setTimeout(() => void refresh(), 5000);
+        } else if (r.status === "already") {
+          markStarterAsked(address, true);
+        }
+      })
+      .catch(() => { /* never blocks the wallet */ });
+  }, [sources, address, mnemonic, claimStarter, refresh]);
 
   // Native push: register this device once the wallet address is known.
   const savePushToken = useServerFn(registerPushDevice);

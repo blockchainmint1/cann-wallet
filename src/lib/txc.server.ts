@@ -54,7 +54,7 @@ function envOrThrow(name: string): string {
 
 // ---------- RPC ----------
 
-async function rpc<T = unknown>(method: string, params: unknown[]): Promise<T> {
+export async function rpc<T = unknown>(method: string, params: unknown[]): Promise<T> {
   const url = process.env.TXC_RPC_URL ?? process.env.TXC_RPC_ADDRESS;
   if (!url) throw new Error("TXC_RPC_URL (or TXC_RPC_ADDRESS) not configured");
   const user = envOrThrow("TXC_RPC_USER");
@@ -131,7 +131,7 @@ async function getMempoolChangeUtxos(addr: string): Promise<Utxo[]> {
   }
 }
 
-async function getUtxos(addr: string): Promise<Utxo[]> {
+export async function getUtxos(addr: string): Promise<Utxo[]> {
   const utxoRes = await fetch(`${MEMPOOL_BASE}/address/${addr}/utxo`);
   if (!utxoRes.ok) throw new Error(`utxo fetch http ${utxoRes.status}`);
   const raw = (await utxoRes.json()) as Array<{
@@ -167,7 +167,7 @@ async function getUtxos(addr: string): Promise<Utxo[]> {
   return utxos;
 }
 
-async function getTxHex(txid: string): Promise<string> {
+export async function getTxHex(txid: string): Promise<string> {
   const res = await fetch(`${MEMPOOL_BASE}/tx/${txid}/hex`);
   if (res.ok) {
     const hex = (await res.text()).trim();
@@ -177,7 +177,7 @@ async function getTxHex(txid: string): Promise<string> {
   return rpc<string>("getrawtransaction", [txid]);
 }
 
-async function broadcast(rawHex: string): Promise<string> {
+export async function broadcast(rawHex: string): Promise<string> {
   const res = await fetch(`${MEMPOOL_BASE}/tx`, {
     method: "POST",
     headers: { "content-type": "text/plain" },

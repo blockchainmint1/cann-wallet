@@ -2241,6 +2241,59 @@ export type Database = {
           },
         ]
       }
+      starter_txc_grants: {
+        Row: {
+          address: string
+          amount_sats: number
+          created_at: string
+          day: string
+          raw_tx: string | null
+          status: string
+          txid: string | null
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          address: string
+          amount_sats: number
+          created_at?: string
+          day: string
+          raw_tx?: string | null
+          status?: string
+          txid?: string | null
+          updated_at?: string
+        }
+        Update: {
+          address?: string
+          amount_sats?: number
+          created_at?: string
+          day?: string
+          raw_tx?: string | null
+          status?: string
+          txid?: string | null
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      starter_txc_lock: {
+        Row: {
+          expires_at: string | null
+          holder: string | null
+          id: boolean
+        }
+        ComputedFields: never
+        Insert: {
+          expires_at?: string | null
+          holder?: string | null
+          id?: boolean
+        }
+        Update: {
+          expires_at?: string | null
+          holder?: string | null
+          id?: boolean
+        }
+        Relationships: []
+      }
       stripe_onramp_events: {
         Row: {
           event_created: number
@@ -2560,6 +2613,10 @@ export type Database = {
         Args: { p_holder: string; p_ttl_seconds?: number }
         Returns: boolean
       }
+      acquire_starter_txc_lock: {
+        Args: { p_holder: string; p_ttl_seconds: number }
+        Returns: boolean
+      }
       claim_nectarpay_sync: { Args: { p_minutes?: number }; Returns: boolean }
       claim_pop_award: {
         Args: { p_award_id: string }
@@ -2585,6 +2642,15 @@ export type Database = {
           isOneToOne: false
           isSetofReturn: true
         }
+      }
+      claim_starter_txc_grant: {
+        Args: {
+          p_address: string
+          p_amount: number
+          p_daily: number
+          p_minute: number
+        }
+        Returns: string
       }
       claim_usdc_registration_slot: {
         Args: { p_daily: number; p_minute: number; p_owner: string }
@@ -2723,6 +2789,19 @@ export type Database = {
         Returns: string
       }
       release_pop_mint_lock: { Args: { p_holder: string }; Returns: undefined }
+      release_starter_txc_lock: {
+        Args: { p_holder: string }
+        Returns: undefined
+      }
+      starter_txc_mark_failed: { Args: { p_address: string }; Returns: boolean }
+      starter_txc_mark_sent: {
+        Args: { p_address: string; p_txid: string }
+        Returns: boolean
+      }
+      starter_txc_record_tx: {
+        Args: { p_address: string; p_raw: string; p_txid: string }
+        Returns: boolean
+      }
       upsert_nectarpay_stores: {
         Args: { p_rows: Json; p_touch?: boolean }
         Returns: number
