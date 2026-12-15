@@ -2,7 +2,7 @@ import { expect, it } from "vitest";
 import { setupPasswordError } from "./setup-password";
 
 it("requires a backup-strong password for a newly generated phrase", () => {
-  expect(setupPasswordError("simplepass", "generated")).toBe(
+  expect(setupPasswordError("Password1", "generated")).toBe(
     "Use 12+ characters with at least three: uppercase, lowercase, numbers or symbols.",
   );
   expect(setupPasswordError("NectarGive2026!", "generated")).toBeNull();
