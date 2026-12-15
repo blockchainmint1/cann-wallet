@@ -1,1 +1,0 @@
-INSERT INTO public.nectarpay_sync_state (id, last_status) VALUES (1, 'idle') ON CONFLICT (id) DO NOTHING;

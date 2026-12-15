@@ -1,1 +1,0 @@
-ALTER TABLE public.bridge_customers ADD COLUMN IF NOT EXISTS receiving_destination text;

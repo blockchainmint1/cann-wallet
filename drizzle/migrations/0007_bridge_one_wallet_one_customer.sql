@@ -1,1 +1,0 @@
-CREATE UNIQUE INDEX bridge_customers_receiving_destination_key ON public.bridge_customers (receiving_destination) WHERE receiving_destination IS NOT NULL;
