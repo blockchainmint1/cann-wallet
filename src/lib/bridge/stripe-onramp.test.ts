@@ -85,6 +85,10 @@ describe("Stripe key configuration and status wording", () => {
     expect(parseStripeDisplayStatus("fulfillment_complete")).toBe("fulfillment_complete");
     expect(parseStripeDisplayStatus("something_unexpected")).toBe("needs_review");
   });
+
+  it("does not claim an interrupted setup definitely did not start", () => {
+    expect(stripeStatusPresentation("creation_failed").title).toBe("Start unconfirmed");
+  });
 });
 
 describe("Stripe webhook verification", () => {

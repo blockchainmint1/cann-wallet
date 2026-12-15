@@ -124,7 +124,7 @@ export function stripeStatusPresentation(status: StripeDisplayStatus): {
     case "needs_review":
       return { title: "Being checked", detail: "We're checking this purchase before showing it as delivered.", tone: "bad" };
     case "creation_failed":
-      return { title: "Not started", detail: "Stripe didn't start this purchase.", tone: "bad" };
+      return { title: "Start unconfirmed", detail: "Check recent top ups or Stripe before trying again.", tone: "bad" };
     case "error":
       return { title: "Purchase needs attention", detail: "Stripe reported a problem. Check Stripe before trying again.", tone: "bad" };
     default:

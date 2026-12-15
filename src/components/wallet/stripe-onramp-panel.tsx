@@ -84,6 +84,7 @@ export function StripeOnrampPanel({ address }: { address: string | null }) {
         onSuccess: (result) => {
           if (!result.ok) {
             setNote(result.reason);
+            refreshHistory();
             return;
           }
           setStatus(result.status);
@@ -97,7 +98,10 @@ export function StripeOnrampPanel({ address }: { address: string | null }) {
           });
           refreshHistory();
         },
-        onError: () => setNote("Couldn't start Stripe. Check recent top ups before trying again."),
+        onError: () => {
+          setNote("Couldn't start Stripe. Check recent top ups before trying again.");
+          refreshHistory();
+        },
       },
     );
   }
