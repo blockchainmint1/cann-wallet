@@ -56,6 +56,7 @@ import {
 } from "@/lib/wallet-activity.functions";
 import { checkForUpdate, applyUpdate, appVersionLabel } from "@/lib/native/updates";
 import { HmBackupCard } from "./hm-backup-card";
+import { backupOfferSkipped, shouldOfferBackup, skipBackupOffer } from "@/lib/wallet/backup-offer";
 import { useAuth } from "@/hooks/use-auth";
 import { deleteMyAccount } from "@/lib/account.functions";
 import { registerPushDevice, setPushEnabled } from "@/lib/push.functions";
@@ -104,7 +105,8 @@ export function WalletDashboard() {
   const [txs, setTxs] = useState<WalletTx[]>([]);
   const [rewards, setRewards] = useState<WalletReward[]>([]);
   const [txLabels, setTxLabels] = useState<Record<string, TxLabel>>({});
-  const [backupDismissed, setBackupDismissed] = useState(true);
+  const [backupSaved, setBackupSaved] = useState(true);
+  const [backupSkipped, setBackupSkipped] = useState(false);
   const [backupChecked, setBackupChecked] = useState(false);
 
   const [rank, setRank] = useState<number | null>(null);
@@ -142,7 +144,8 @@ export function WalletDashboard() {
   useEffect(() => setContacts(Object.fromEntries(loadContacts().map((c) => [c.address, c]))), []);
 
   useEffect(() => {
-    setBackupDismissed(isBackedUp());
+    setBackupSaved(isBackedUp());
+    setBackupSkipped(backupOfferSkipped());
     setBackupChecked(true);
   }, []);
 
@@ -213,8 +216,10 @@ export function WalletDashboard() {
   }, [address, savePushToken, navigate]);
 
   const tsdVisible = !hidden.includes("tsd");
-  const backupPromptOpen = backupChecked && origin === "generated" && !backupDismissed;
-  const holdCausePrompt = origin === "generated" && (!backupChecked || !backupDismissed);
+  const backupPromptOpen = shouldOfferBackup({ checked: backupChecked, origin, backedUp: backupSaved, skipped: backupSkipped });
+  const holdCausePrompt = origin === "generated" && (!backupChecked || backupPromptOpen);
+  // "Not now" lasts for this visit only and never marks the wallet as backed up.
+  const skipBackup = () => { skipBackupOffer(); setBackupSkipped(true); };
 
 
   async function copyAddress() {
@@ -551,7 +556,7 @@ export function WalletDashboard() {
       <Sheet
         open={backupPromptOpen}
         onOpenChange={(open) => {
-          if (!open) setBackupDismissed(true);
+          if (!open) skipBackup();
         }}
       >
         <SheetContent side="bottom" className="rounded-t-3xl">
@@ -563,7 +568,7 @@ export function WalletDashboard() {
           </SheetHeader>
           <div className="space-y-3 pb-6">
             <HmBackupCard onboarding />
-            <Button variant="ghost" className="w-full rounded-full" onClick={() => setBackupDismissed(true)}>
+            <Button variant="ghost" className="w-full rounded-full" onClick={skipBackup}>
               Not now
             </Button>
           </div>

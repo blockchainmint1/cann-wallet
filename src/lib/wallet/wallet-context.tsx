@@ -15,6 +15,7 @@ import {
 } from "react";
 import { deriveLegacyTxcAddress, deriveTxcAddress } from "@/lib/wallet";
 import { cancelPasskeyEnroll, unlockWithPasskey } from "./passkey-unlock";
+import { resetBackupOfferSkip } from "./backup-offer";
 import {
   AUTO_LOCK_MS,
   cacheSession,
@@ -105,12 +106,15 @@ export function WalletProvider({ children }: { children: ReactNode }) {
     clearSession();
     // A half-finished Face ID setup holds the password; drop it on lock.
     cancelPasskeyEnroll();
+    // "Not now" on the backup offer lasts only until the wallet locks.
+    resetBackupOfferSkip();
     setPayload(null);
     setStatus(hasVault() ? "locked" : "none");
   }, []);
 
   const forget = useCallback(() => {
     deleteVault();
+    resetBackupOfferSkip();
     setPayload(null);
     setStatus("none");
   }, []);
