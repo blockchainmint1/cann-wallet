@@ -278,3 +278,10 @@
 - [x] Typed-code transfer design v2 written (`nectargive-iphone-icon-transfer-design-v2-dec13.md`): 6+6 code, 10-minute single-use relay, password to start, copy/paste alternative raised.
 - [ ] Build the typed-code transfer — waits on auditor review of design v2; no code exists.
 - [ ] Still open, not blocking: full id or Receive address for the photographed +10 TSD payment; a never-listed wallet trying Top up on the live site.
+
+## Simpler first-install setup and immediate backup (Dec 15)
+- [x] Put **Create a new seed phrase** first and **Scan a Cold Storage Coin** second; keep import and both restore routes available.
+- [x] Newly generated phrases require the existing backup-strong password rule (12+ characters and three character types); coin and imported-wallet setup keep the 8-character minimum.
+- [x] Immediately offer the existing encrypted Honest Money backup after a new phrase is created. **Not now** is available; the cause prompt waits until the backup prompt is closed, and skipping does not mark the wallet as backed up.
+- [x] Verified at 390×844 and 1280×1800: order, 12-word confirmation, weak-password refusal, creation, backup-first prompt, skip, cause-second prompt, reload/unlock and backup reminder returning. 383 tests across 48 files pass; preview builds are clean.
+- [ ] Independent auditor review before publication. The actual Honest Money approval, saved backup, return journey and restore round trip were not exercised; the browser check stopped before leaving the wallet.

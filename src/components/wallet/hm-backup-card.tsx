@@ -15,7 +15,7 @@ import {
 
 const LAST_KEY = "cryptopop.hmbackup.last";
 
-export function HmBackupCard() {
+export function HmBackupCard({ onboarding = false }: { onboarding?: boolean }) {
   const [last, setLast] = useState<string | null>(null);
   const [password, setPassword] = useState("");
   const [busy, setBusy] = useState(false);
@@ -83,11 +83,14 @@ export function HmBackupCard() {
     <div className="space-y-3 rounded-2xl border border-white/12 bg-white/5 p-4">
       <div className="flex items-center gap-2">
         <ShieldCheck className="h-4 w-4 text-primary" />
-        <p className="font-display text-base font-semibold uppercase">Honest Money backup</p>
+        <p className="font-display text-base font-semibold uppercase">
+          {onboarding ? "Encrypted cloud backup" : "Honest Money backup"}
+        </p>
       </div>
       <p className="text-xs text-muted-foreground">
-        Store your locked recovery phrase with your Honest Money account. You approve every save,
-        restore or delete on honest.money. Requires a strong wallet password.
+        {onboarding
+          ? "Save a password-locked copy with your Honest Money account. Only your wallet password can open it; nobody can recover that password for you."
+          : "Store your locked recovery phrase with your Honest Money account. You approve every save, restore or delete on honest.money. Requires a strong wallet password."}
       </p>
       {last && (
         <p className="text-xs text-muted-foreground">
@@ -107,17 +110,19 @@ export function HmBackupCard() {
         ) : (
           <CloudUpload className="mr-1.5 h-4 w-4" />
         )}
-        {last ? "Update Honest Money backup" : "Back up to Honest Money"}
+        {onboarding ? "Back up my new wallet" : last ? "Update Honest Money backup" : "Back up to Honest Money"}
       </Button>
-      <Button
-        variant="ghost"
-        size="sm"
-        className="text-destructive hover:text-destructive"
-        onClick={remove}
-        disabled={busy}
-      >
-        <Trash2 className="mr-1.5 h-4 w-4" /> Delete Honest Money backup
-      </Button>
+      {!onboarding && (
+        <Button
+          variant="ghost"
+          size="sm"
+          className="text-destructive hover:text-destructive"
+          onClick={remove}
+          disabled={busy}
+        >
+          <Trash2 className="mr-1.5 h-4 w-4" /> Delete Honest Money backup
+        </Button>
+      )}
     </div>
   );
 }

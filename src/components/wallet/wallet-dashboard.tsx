@@ -40,7 +40,7 @@ import {
   SheetTitle,
 } from "@/components/ui/sheet";
 import { useWallet } from "@/lib/wallet/wallet-context";
-import { unlockVault, isBackedUp, markBackedUp } from "@/lib/wallet/vault";
+import { unlockVault, isBackedUp } from "@/lib/wallet/vault";
 import {
   disableBiometric,
   enableBiometric,
@@ -55,7 +55,7 @@ import {
   type WalletTx,
 } from "@/lib/wallet-activity.functions";
 import { checkForUpdate, applyUpdate, appVersionLabel } from "@/lib/native/updates";
-import { CloudBackupCard } from "./cloud-backup-card";
+import { HmBackupCard } from "./hm-backup-card";
 import { useAuth } from "@/hooks/use-auth";
 import { deleteMyAccount } from "@/lib/account.functions";
 import { registerPushDevice, setPushEnabled } from "@/lib/push.functions";
@@ -105,6 +105,7 @@ export function WalletDashboard() {
   const [rewards, setRewards] = useState<WalletReward[]>([]);
   const [txLabels, setTxLabels] = useState<Record<string, TxLabel>>({});
   const [backupDismissed, setBackupDismissed] = useState(true);
+  const [backupChecked, setBackupChecked] = useState(false);
 
   const [rank, setRank] = useState<number | null>(null);
   const [loading, setLoading] = useState(true);
@@ -140,7 +141,10 @@ export function WalletDashboard() {
   const [contacts, setContacts] = useState<Record<string, Contact>>({});
   useEffect(() => setContacts(Object.fromEntries(loadContacts().map((c) => [c.address, c]))), []);
 
-  useEffect(() => setBackupDismissed(isBackedUp()), []);
+  useEffect(() => {
+    setBackupDismissed(isBackedUp());
+    setBackupChecked(true);
+  }, []);
 
   const refresh = useCallback(async () => {
     if (!address) return;
@@ -209,6 +213,8 @@ export function WalletDashboard() {
   }, [address, savePushToken, navigate]);
 
   const tsdVisible = !hidden.includes("tsd");
+  const backupPromptOpen = backupChecked && origin === "generated" && !backupDismissed;
+  const holdCausePrompt = origin === "generated" && (!backupChecked || !backupDismissed);
 
 
   async function copyAddress() {
@@ -387,7 +393,7 @@ export function WalletDashboard() {
         </Button>
 
         {/* Favorite causes, with scan to pay beside them */}
-        <GiveFavoritesCard onScan={() => setScanOpen(true)} />
+        <GiveFavoritesCard onScan={() => setScanOpen(true)} holdPrompt={holdCausePrompt} />
 
 
 
@@ -541,6 +547,28 @@ export function WalletDashboard() {
         manualPlaceholder="cryptopop://… or an address"
         manualButton="Use this code"
       />
+
+      <Sheet
+        open={backupPromptOpen}
+        onOpenChange={(open) => {
+          if (!open) setBackupDismissed(true);
+        }}
+      >
+        <SheetContent side="bottom" className="rounded-t-3xl">
+          <SheetHeader className="text-left">
+            <SheetTitle className="font-display uppercase">Back up your new wallet</SheetTitle>
+            <SheetDescription>
+              Your words are written down. Now save an encrypted copy with Honest Money in case this phone is lost or replaced.
+            </SheetDescription>
+          </SheetHeader>
+          <div className="space-y-3 pb-6">
+            <HmBackupCard onboarding />
+            <Button variant="ghost" className="w-full rounded-full" onClick={() => setBackupDismissed(true)}>
+              Not now
+            </Button>
+          </div>
+        </SheetContent>
+      </Sheet>
 
       <Sheet open={receiveOpen} onOpenChange={setReceiveOpen}>
         <SheetContent side="bottom" className="rounded-t-3xl">

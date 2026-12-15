@@ -11,7 +11,7 @@ let skippedThisVisit = false;
 import { useGive } from "@/lib/give/use-give";
 
 /** Wallet-home "Giving" section: favorite causes, the active one, and a cause offered by a link. */
-export function GiveFavoritesCard({ onScan }: { onScan: () => void }) {
+export function GiveFavoritesCard({ onScan, holdPrompt = false }: { onScan: () => void; holdPrompt?: boolean }) {
   const g = useGive();
   const [linkText, setLinkText] = useState<string | null>(null);
   const [skipped, setSkipped] = useState(skippedThisVisit);
@@ -29,7 +29,7 @@ export function GiveFavoritesCard({ onScan }: { onScan: () => void }) {
   const offered = linkText && g.listState === "ready" ? matchCauseFromLink(linkText, g.list) : null;
   const done = () => { clearPendingLink(); setLinkText(null); };
   const active = (code: string) => g.chosen?.toUpperCase() === code.toUpperCase();
-  const ask = shouldAskForCause({ unlocked: g.unlocked, savedKnown: g.savedKnown, chosen: g.chosen, listReady: g.listState === "ready", skipped });
+  const ask = !holdPrompt && shouldAskForCause({ unlocked: g.unlocked, savedKnown: g.savedKnown, chosen: g.chosen, listReady: g.listState === "ready", skipped });
 
   return (
     <Card className="space-y-3 border-white/12 bg-white/5 p-5 backdrop-blur-xl">

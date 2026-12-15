@@ -15,13 +15,13 @@ export const Route = createFileRoute("/wallet/")({
       {
         name: "description",
         content:
-          "The non-custodial NectarGIVE wallet. Scan a Cold Storage Coin or create a recovery phrase — your keys stay on your device.",
+          "The non-custodial NectarGIVE wallet. Create a recovery phrase or scan a Cold Storage Coin — your keys stay on your device.",
       },
       { property: "og:title", content: "NectarGIVE Wallet — Non-custodial POP wallet" },
       {
         property: "og:description",
         content:
-          "Scan a Cold Storage Coin or create a recovery phrase. Your POP, your keys, your device.",
+          "Create a recovery phrase or scan a Cold Storage Coin. Your POP, your keys, your device.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },

@@ -35,6 +35,7 @@ import { deriveTxcAddress } from "@/lib/wallet";
 import logo from "@/assets/cryptopop-logo.png";
 
 import { passwordsMismatch } from "@/lib/wallet/password-confirmation";
+import { setupPasswordError } from "@/lib/wallet/setup-password";
 
 type Step =
   | "choose"
@@ -134,7 +135,8 @@ export function OnboardScreen() {
   }
 
   async function handleCreate() {
-    if (pass1.length < 8) return toast.error("Password must be at least 8 characters");
+    const passwordError = setupPasswordError(pass1, origin);
+    if (passwordError) return toast.error(passwordError);
     if (pass1 !== pass2) return toast.error("Passwords do not match");
     setBusy(true);
     try {
@@ -196,27 +198,26 @@ export function OnboardScreen() {
           {step === "choose" && (
             <div className="space-y-4">
               <button
-                onClick={() => setScanOpen(true)}
+                onClick={startGenerate}
                 className="w-full rounded-2xl border border-primary/40 bg-primary/10 p-5 text-left transition hover:bg-primary/15"
               >
                 <div className="flex items-center gap-2 font-display text-lg font-semibold uppercase">
-                  <ScanLine className="h-5 w-5 text-primary" /> Scan a Cold Storage Coin
+                  <Sparkles className="h-5 w-5 text-primary" /> Create a new seed phrase
                 </div>
                 <p className="mt-1.5 text-sm text-muted-foreground">
-                  Recommended. Your coin is an instant, offline backup — scan it and your wallet is
-                  already safe.
+                  Start fresh with 12 recovery words. We’ll help you back them up.
                 </p>
               </button>
 
               <button
-                onClick={startGenerate}
+                onClick={() => setScanOpen(true)}
                 className="w-full rounded-2xl border border-white/12 bg-white/5 p-5 text-left transition hover:bg-white/10"
               >
                 <div className="flex items-center gap-2 font-display text-lg font-semibold uppercase">
-                  <Sparkles className="h-5 w-5" /> Create a new phrase
+                  <ScanLine className="h-5 w-5" /> Scan a Cold Storage Coin
                 </div>
                 <p className="mt-1.5 text-sm text-muted-foreground">
-                  Classic setup — we generate 12 words for you to write down yourself.
+                  Already have a coin? Scan it for an instant, offline backup.
                 </p>
               </button>
 
@@ -395,8 +396,13 @@ export function OnboardScreen() {
                 This password encrypts your wallet on this phone. It can't recover your funds — only
                 your {origin === "coin" ? "coin" : "recovery phrase"} can do that.
               </p>
+              {origin === "generated" && (
+                <p className="rounded-xl border border-primary/30 bg-primary/10 p-3 text-sm text-muted-foreground">
+                  For encrypted cloud backup, use <strong className="text-foreground">12+ characters</strong> with at least three: uppercase, lowercase, numbers or symbols.
+                </p>
+              )}
               <PasswordInput
-                placeholder="Password (min 8 characters)"
+                placeholder={origin === "generated" ? "Password (12+ characters)" : "Password (min 8 characters)"}
                 value={pass1}
                 onChange={(e) => setPass1(e.target.value)}
                 className="h-12"
