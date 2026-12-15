@@ -2241,6 +2241,86 @@ export type Database = {
           },
         ]
       }
+      stripe_onramp_events: {
+        Row: {
+          event_created: number
+          event_id: string
+          received_at: string
+          session_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          event_created: number
+          event_id: string
+          received_at?: string
+          session_id: string
+        }
+        Update: {
+          event_created?: number
+          event_id?: string
+          received_at?: string
+          session_id?: string
+        }
+        Relationships: []
+      }
+      stripe_onramp_sessions: {
+        Row: {
+          created_at: string
+          deposit_address: string
+          destination_amount: string | null
+          destination_currency: string
+          destination_network: string
+          last_event_created: number
+          livemode: boolean | null
+          owner_address: string
+          reference: string
+          session_id: string | null
+          source_amount: string | null
+          source_currency: string | null
+          status: string
+          stripe_created_at: number | null
+          transaction_id: string | null
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          deposit_address: string
+          destination_amount?: string | null
+          destination_currency: string
+          destination_network: string
+          last_event_created?: number
+          livemode?: boolean | null
+          owner_address: string
+          reference: string
+          session_id?: string | null
+          source_amount?: string | null
+          source_currency?: string | null
+          status?: string
+          stripe_created_at?: number | null
+          transaction_id?: string | null
+          updated_at?: string
+        }
+        Update: {
+          created_at?: string
+          deposit_address?: string
+          destination_amount?: string | null
+          destination_currency?: string
+          destination_network?: string
+          last_event_created?: number
+          livemode?: boolean | null
+          owner_address?: string
+          reference?: string
+          session_id?: string | null
+          source_amount?: string | null
+          source_currency?: string | null
+          status?: string
+          stripe_created_at?: number | null
+          transaction_id?: string | null
+          updated_at?: string
+        }
+        Relationships: []
+      }
       suppressed_emails: {
         Row: {
           created_at: string
@@ -2622,6 +2702,25 @@ export type Database = {
           msg_id: number
           read_ct: number
         }[]
+      }
+      record_stripe_onramp_event: {
+        Args: {
+          p_destination_amount: string
+          p_destination_currency: string
+          p_destination_network: string
+          p_event_created: number
+          p_event_id: string
+          p_livemode: boolean
+          p_reference: string
+          p_session_created: number
+          p_session_id: string
+          p_source_amount: string
+          p_source_currency: string
+          p_status: string
+          p_transaction_id: string
+          p_wallet_address: string
+        }
+        Returns: string
       }
       release_pop_mint_lock: { Args: { p_holder: string }; Returns: undefined }
       upsert_nectarpay_stores: {
