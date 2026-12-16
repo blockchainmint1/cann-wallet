@@ -16,6 +16,7 @@ import {
 import { deriveLegacyTxcAddress, deriveTxcAddress } from "@/lib/wallet";
 import { cancelPasskeyEnroll, unlockWithPasskey } from "./passkey-unlock";
 import { resetBackupOfferSkip } from "./backup-offer";
+import { requestDurableStorage } from "./storage-persist";
 import {
   AUTO_LOCK_MS,
   cacheSession,
@@ -74,11 +75,14 @@ export function WalletProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     refresh();
+    // A saved wallet should not be treated as clearable website data.
+    if (hasVault()) void requestDurableStorage();
   }, [refresh]);
 
   const unlock = useCallback(async (password: string) => {
     const p = await unlockVault(password);
     if (!p) return false;
+    void requestDurableStorage();
     setPayload(p);
     setStatus("unlocked");
     return true;
@@ -87,6 +91,7 @@ export function WalletProvider({ children }: { children: ReactNode }) {
   const unlockPasskey = useCallback(async () => {
     const p = await unlockWithPasskey();
     if (!p) return false;
+    void requestDurableStorage();
     cacheSession(p);
     setPayload(p);
     setStatus("unlocked");
@@ -96,6 +101,7 @@ export function WalletProvider({ children }: { children: ReactNode }) {
   const create = useCallback(
     async (mnemonic: string, password: string, origin: VaultOrigin) => {
       const p = await createVault(mnemonic, password, origin);
+      void requestDurableStorage();
       setPayload(p);
       setStatus("unlocked");
     },

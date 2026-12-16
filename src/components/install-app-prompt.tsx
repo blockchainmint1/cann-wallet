@@ -142,6 +142,19 @@ export function IphoneIconNote() {
   return <p role="note" className="mt-6 rounded-2xl border border-primary/30 bg-primary/10 p-4 text-sm leading-relaxed text-muted-foreground"><strong className="text-foreground">Already set up your wallet in Safari?</strong> On iPhone this icon keeps its own copy, so bring your wallet in once: scan your Cold Storage Coin, type your 12 words, or restore your backup. It’s the same wallet and the same money. Then choose a password for this icon.</p>;
 }
 
+/** Setup screen, iPhone Safari only: add the icon before making a wallet, so the wallet lives where it will be used. */
+export function IphoneInstallFirstNote() {
+  const i = useInstallation();
+  if (!i.available || i.os !== "ios") return null;
+  return <>
+    {i.show && <InstallInstructionsDialog os={i.os} onClose={() => i.setShow(false)} />}
+    <div role="note" className="mt-6 rounded-2xl border border-primary/30 bg-primary/10 p-4 text-sm leading-relaxed text-muted-foreground">
+      <p><strong className="text-foreground">On iPhone, add the icon first.</strong> The home-screen icon keeps its own wallet, separate from Safari. Add CannabisCoins to your home screen, open it from the icon, and set up your wallet there so it stays put.</p>
+      <Button size="sm" variant="outline" className="mt-3 w-full" disabled={i.busy} onClick={() => void i.install()}><Download /> Show me how</Button>
+    </div>
+  </>;
+}
+
 export function InstallAppPrompt({ dismissible = true }: { dismissible?: boolean }) {
   const i = useInstallation();
   const [dismissed, setDismissed] = useState(false);

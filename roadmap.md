@@ -1,4 +1,10 @@
 # Roadmap
+## iPhone install keeps the wallet (Dec 16 2026)
+- [x] Cause read from code and HME Wallet: the wallet is saved in the browser's own storage; an iPhone home-screen icon gets storage separate from Safari, so a wallet made in Safari is not in the icon. HME Wallet handles this with the same explanation, not a transfer.
+- [x] Ask the browser to keep the saved wallet (durable storage request on load with a wallet, on unlock and on create); iPhone Safari setup now says "add the icon first" with install steps. 427 tests pass; checked as an iPhone at 393×852. Preview only, awaits auditor.
+- [ ] Bobby to say when it starts over (first open, every open, or after re-adding the icon); not testable here without a real iPhone.
+- [ ] Optional, needs auditor design first: a one-tap "move my wallet into the icon" transfer.
+
 ## TSD-only Send and repeat payments (Dec 16 2026)
 - [x] Bobby reports real P2P, TSD sending, Bridge delivery/USDC deposits, and live balance updates working. These are owner-reported tests, not independently repeated here. Rewards and starter coin gift remain for Bobby to test; real card acceptance and NectarPay timestamp remain open.
 - [x] Remove the TXC payment choice; reject TXC requests instead of converting them to TSD. TXC still covers fees.

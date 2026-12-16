@@ -19,7 +19,7 @@ import { Input } from "@/components/ui/input";
 import { PasswordInput } from "@/components/ui/password-input";
 import { Textarea } from "@/components/ui/textarea";
 import { QrScanDialog } from "./qr-scan-dialog";
-import { InstallHintLine, IphoneIconNote } from "@/components/install-app-prompt";
+import { InstallHintLine, IphoneIconNote, IphoneInstallFirstNote } from "@/components/install-app-prompt";
 import { CloudRestorePanel } from "./cloud-restore-panel";
 import { RESTORE_INTENT_KEY } from "@/lib/wallet/cloud-account";
 import { HmRestorePanel } from "./hm-restore-panel";
@@ -193,6 +193,7 @@ export function OnboardScreen() {
         </div>
 
         {step === "choose" && <IphoneIconNote />}
+        {step === "choose" && <IphoneInstallFirstNote />}
 
         <div className="mt-8 space-y-4 rounded-3xl border border-white/12 bg-white/5 p-6 backdrop-blur-xl">
           {step === "choose" && (
