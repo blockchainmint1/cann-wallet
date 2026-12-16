@@ -393,3 +393,7 @@
 - [ ] Waits on the auditor, then publish.
 - [ ] Waits on Honest Money: forward `?to=https://cannabiscoins.com/` (currently lands on the hub); allow site `cann` to look up a member's code (currently 401).
 - [ ] Then: one real member link end to end; view the Refer card with an unlocked wallet.
+
+## Bridge check (Dec 16 2026, 03:18 UTC)
+- [x] Signed check for `cannabiscoins` now answers `partner_disabled` (503) instead of `partner_auth`; an unknown name still gets `partner_auth`. TSD Bridge recognises the partner and signature, but receiving is still off.
+- [ ] Waits on TSD Bridge: enable permanent receiving for `cannabiscoins`.
