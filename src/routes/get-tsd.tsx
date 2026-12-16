@@ -2,14 +2,15 @@ import { useEffect, useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
 import { useQuery } from "@tanstack/react-query";
-import { ArrowRight, Coins, ExternalLink, Loader2, ShieldCheck, Users } from "lucide-react";
+import { ArrowRight, Coins, ExternalLink, Loader2, ShieldCheck, Users, Wallet } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { BottomNav, BottomNavSpacer } from "@/components/bottom-nav";
 import { SiteFooter, SiteHeader } from "@/components/site-chrome";
 import { TopUpSheet } from "@/components/wallet/topup-sheet";
 import { useWallet } from "@/lib/wallet/wallet-context";
 import { listSeedsTsdOffers } from "@/lib/seeds-offers.functions";
-import { SEEDS_MARKET_URL, type SeedsOffer } from "@/lib/seeds-offers";
+import { type SeedsOffer } from "@/lib/seeds-offers";
+import { seedsBuyUrl } from "@/lib/seeds-buy-link";
 
 const title = "Get TSD — CannabisCoins Wallet";
 const description =
@@ -92,7 +93,8 @@ function GetTsd() {
                 </p>
               </div>
             </div>
-            <SeedsSellers />
+            <SeedsDestination status={status} address={address} />
+            <SeedsSellers receiveAddress={status === "unlocked" ? address : null} />
             <p className="mt-4 flex items-start gap-2 text-xs text-muted-foreground">
               <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-primary" />
               Only pay a seller inside the Seeds trade room. CannabisCoins Wallet never asks you to pay anyone.
@@ -108,13 +110,41 @@ function GetTsd() {
   );
 }
 
-function SeedsSellers() {
+type WalletStatus = ReturnType<typeof useWallet>["status"];
+
+/** Says, before anything is tapped, which address Seeds will be given. */
+function SeedsDestination({ status, address }: { status: WalletStatus; address: string | null }) {
+  if (status === "loading") return null;
+  if (status === "unlocked" && address) {
+    return (
+      <div className="mt-5 rounded-xl border border-primary/40 bg-primary/10 p-4">
+        <p className="font-mono text-[11px] uppercase tracking-widest text-primary">Your TSD address</p>
+        <p data-testid="seeds-receive-address" className="mt-1 break-all font-mono text-sm">{address}</p>
+        <p className="mt-2 text-xs leading-relaxed text-muted-foreground">
+          Tapping a Seeds button below shares this address with Seeds, so the seller's TSD can come straight to this wallet. Before you pay, check that the Seeds trade page shows "Coins go to" this same address.
+        </p>
+      </div>
+    );
+  }
+  return (
+    <div className="mt-5 space-y-3 rounded-xl border border-border bg-muted p-4">
+      <p className="text-sm">
+        {status === "locked" ? "Unlock your wallet" : "Set up your wallet"} first, so Seeds knows where to send your TSD.
+      </p>
+      <Button asChild className="h-11 w-full sm:w-auto">
+        <Link to="/wallet"><Wallet /> {status === "locked" ? "Unlock wallet" : "Set up wallet"}</Link>
+      </Button>
+    </div>
+  );
+}
+
+function SeedsSellers({ receiveAddress }: { receiveAddress: string | null }) {
   const fetchOffers = useServerFn(listSeedsTsdOffers);
   const offers = useQuery({ queryKey: ["seeds-tsd-offers"], queryFn: () => fetchOffers(), staleTime: 60_000 });
 
   const openSeeds = (
     <Button asChild variant="outline" className="w-full sm:w-auto">
-      <a href={SEEDS_MARKET_URL} target="_blank" rel="noopener noreferrer">Open the Seeds marketplace <ExternalLink /></a>
+      <a href={seedsBuyUrl({ receiveAddress })} target="_blank" rel="noopener noreferrer">Open the Seeds marketplace <ExternalLink /></a>
     </Button>
   );
 
@@ -140,14 +170,14 @@ function SeedsSellers() {
   return (
     <div className="mt-5 space-y-3">
       <ul className="space-y-3">
-        {offers.data.offers.map((o) => <SellerRow key={o.id} offer={o} />)}
+        {offers.data.offers.map((o) => <SellerRow key={o.id} offer={o} receiveAddress={receiveAddress} />)}
       </ul>
       {openSeeds}
     </div>
   );
 }
 
-function SellerRow({ offer }: { offer: SeedsOffer }) {
+function SellerRow({ offer, receiveAddress }: { offer: SeedsOffer; receiveAddress: string | null }) {
   return (
     <li className="rounded-xl border border-border bg-background/60 p-4">
       <div className="grid grid-cols-[minmax(0,1fr)_auto] items-start gap-3">
@@ -165,9 +195,11 @@ function SellerRow({ offer }: { offer: SeedsOffer }) {
       <p className="mt-2 text-sm text-muted-foreground">
         {money(offer.minFiat)} to {money(offer.maxFiat)}{offer.feePct > 0 ? ` · ${offer.feePct}% fee` : ""}{offer.methods.length ? ` · ${offer.methods.join(", ")}` : ""}
       </p>
-      <Button asChild size="sm" className="mt-3">
-        <a href={offer.sellerUrl} target="_blank" rel="noopener noreferrer">Buy on Seeds <ExternalLink /></a>
-      </Button>
+      {receiveAddress ? (
+        <Button asChild className="mt-3 h-11 w-full sm:w-auto">
+          <a href={seedsBuyUrl({ offerId: offer.id, receiveAddress })} target="_blank" rel="noopener noreferrer">Buy on Seeds <ExternalLink /></a>
+        </Button>
+      ) : null}
     </li>
   );
 }

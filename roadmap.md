@@ -344,3 +344,9 @@
 - Builder check 17:20 UTC at phone width on the live /merchants page: Kira Gray, Blockchain Mint, Nectar-Pay and Limon Urban Kitchen all listed.
 - Auditor advice: build the stuck-gift repair before the gift is promoted widely, not before the first real grant. Not built; needs Bobby's go-ahead and a review.
 - Still open: fund `TekFHcoeT6K5K8S3gXxEVPLRzMRU525ynS` and one real grant; +10 TSD payment id or Receive address; never-listed wallet Top up; Chad's iPhone checks with iOS version; backup round trip; Stripe packet.
+
+## Seeds hand-off with the wallet's TSD address (Dec 16 2026)
+- [x] Seeds buttons carry the unlocked wallet's TSD receive address (`seedsBuyUrl`), shown on /get-tsd before the tap. In preview only.
+- [ ] Waits on Seeds: accept `to` on its buy screen, show it, pass it as `buyerAddress` (request in Files). Do not publish our side's wording until Seeds honours it.
+- [ ] Waits on Seeds' auditor: public seller list (Seeds commit `165aa0a`) published.
+- [ ] After both: one small real purchase, confirm "Coins go to" shows the wallet address and TSD arrives; check the unlocked view on a phone.
