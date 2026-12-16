@@ -45,6 +45,29 @@ describe("NFC card service", () => {
     expect((await s.hashPin("1234", a.salt)).hash).not.toBe(a.hash);
   });
 
+  it("a stored PIN cannot be checked without the server's secret", async () => {
+    const a = await s.hashPin("4321");
+    vi.stubEnv("CARD_KEY_ENC", "a-different-server-secret");
+    expect((await s.hashPin("4321", a.salt)).hash).not.toBe(a.hash);
+  });
+
+  it("requests sent at the same moment share one PIN try, and the fifth wrong try locks", async () => {
+    // Stand-in for the database: the update lands only if the counter still holds the value read.
+    const row = { id: "c1", pin_fails: 4 };
+    const sb = { from: () => ({ update: (patch: { pin_fails: number }) => ({ eq: (_c: string, id: string) => ({ eq: (_c2: string, was: number) => ({
+      select: async () => {
+        if (id !== row.id || row.pin_fails !== was) return { data: [], error: null };
+        row.pin_fails = patch.pin_fails;
+        return { data: [{ id }], error: null };
+      } }) }) }) }) } as never;
+    const read = { ...row };
+    const results = await Promise.all([s.claimPinTry(sb, read), s.claimPinTry(sb, read), s.claimPinTry(sb, read)]);
+    expect(results.filter((r) => r === "claimed")).toHaveLength(1);
+    expect(results.filter((r) => r === "busy")).toHaveLength(2);
+    expect(row.pin_fails).toBe(5);
+    expect(await s.claimPinTry(sb, { ...row })).toBe("locked");
+  });
+
   it("encrypted card key round-trips only through the service", async () => {
     const k = pocketKeyHex(m, 2);
     const blob = await s.encryptKey(k);

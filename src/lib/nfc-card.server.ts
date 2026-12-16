@@ -84,7 +84,21 @@ export async function hashPin(pin: string, saltB64?: string): Promise<{ hash: st
   const salt = saltB64 ? base64.decode(saltB64) : crypto.getRandomValues(new Uint8Array(16));
   const k = await crypto.subtle.importKey("raw", enc.encode(pin), "PBKDF2", false, ["deriveBits"]);
   const bits = await crypto.subtle.deriveBits({ name: "PBKDF2", hash: "SHA-256", salt: new Uint8Array(salt), iterations: 100_000 }, k, 256);
-  return { hash: base64.encode(new Uint8Array(bits)), salt: base64.encode(salt) };
+  // Mixed with a server-held secret, so a copy of the database alone cannot be
+  // used to work out a short PIN by trying every combination.
+  const hash = await hmacHex(cardSecret(), `card-pin-v2|${base64.encode(new Uint8Array(bits))}`);
+  return { hash, salt: base64.encode(salt) };
+}
+
+export const PIN_MAX_TRIES = 5;
+/** Take one of the card's PIN tries before the PIN is checked. The update only
+ *  lands if the counter still holds the value we read, so requests sent at the
+ *  same moment cannot each get a guess: one proceeds, the rest are turned away. */
+export async function claimPinTry(sb: Admin, card: { id: string; pin_fails: number }): Promise<"claimed" | "locked" | "busy"> {
+  if (card.pin_fails >= PIN_MAX_TRIES) return "locked";
+  const { data, error } = await sb.from("nfc_cards").update({ pin_fails: card.pin_fails + 1 })
+    .eq("id", card.id).eq("pin_fails", card.pin_fails).select("id");
+  return !error && data?.length === 1 ? "claimed" : "busy";
 }
 
 /** Owner envelope: TXC message signature over `cp-card|action|ts|body`. */

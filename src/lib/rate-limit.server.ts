@@ -63,10 +63,7 @@ export function rateLimitForPath(pathname: string, headers: Headers): Response |
   let rule: RateLimitRule | null = null;
   let scope = pathname;
 
-  if (pathname === "/api/public/apk") {
-    // Streams a multi-megabyte file from IPFS — keep this tight.
-    rule = { limit: 10, windowMs: 60_000 };
-  } else if (pathname.startsWith("/api/nectar/link")) {
+  if (pathname.startsWith("/api/nectar/link")) {
     // Proxies external fetches — stricter than ordinary reads.
     rule = { limit: 30, windowMs: 60_000 };
   } else if (pathname.startsWith("/api/public/")) {

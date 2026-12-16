@@ -56,7 +56,7 @@ if (target === "android") {
                 <action android:name="android.intent.action.VIEW" />
                 <category android:name="android.intent.category.DEFAULT" />
                 <category android:name="android.intent.category.BROWSABLE" />
-                <data android:scheme="https" android:host="app.cryptopop.org" />
+                <data android:scheme="https" android:host="cannabiscoins.com" />
             </intent-filter>
 `;
       out = out.replace("</activity>", `${intents}        </activity>`);
@@ -77,7 +77,7 @@ if (target === "android") {
     ];
     let out = plist;
     if (!out.includes("WKAppBoundDomains")) {
-      out = out.replace("</dict>\n</plist>", "\t<key>WKAppBoundDomains</key>\n\t<array><string>app.cryptopop.org</string><string>wallet.cryptopop.org</string></array>\n</dict>\n</plist>");
+      out = out.replace("</dict>\n</plist>", "\t<key>WKAppBoundDomains</key>\n\t<array><string>cannabiscoins.com</string></array>\n</dict>\n</plist>");
     }
     for (const [key, value] of entries) {
       if (out.includes(`<key>${key}</key>`)) continue;
@@ -96,7 +96,7 @@ if (target === "android") {
     if (!out.includes("CFBundleURLTypes")) {
       out = out.replace(
         "</dict>\n</plist>",
-        "\t<key>CFBundleURLTypes</key>\n\t<array>\n\t\t<dict>\n\t\t\t<key>CFBundleURLName</key>\n\t\t\t<string>org.cryptopop.wallet</string>\n\t\t\t<key>CFBundleURLSchemes</key>\n\t\t\t<array>\n\t\t\t\t<string>cryptopop</string>\n\t\t\t</array>\n\t\t</dict>\n\t</array>\n</dict>\n</plist>",
+        "\t<key>CFBundleURLTypes</key>\n\t<array>\n\t\t<dict>\n\t\t\t<key>CFBundleURLName</key>\n\t\t\t<string>com.cannabiscoins.wallet</string>\n\t\t\t<key>CFBundleURLSchemes</key>\n\t\t\t<array>\n\t\t\t\t<string>cryptopop</string>\n\t\t\t</array>\n\t\t</dict>\n\t</array>\n</dict>\n</plist>",
       );
     }
 

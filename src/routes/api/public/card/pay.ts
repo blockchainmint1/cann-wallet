@@ -44,18 +44,22 @@ export const Route = createFileRoute("/api/public/card/pay")({
                 method: "POST", body: JSON.stringify({ option: "txc:TSD" }),
               }), before);
         } catch (e) {
-          return json({ status: "declined", reason: (e as Error).message || "Invoice unavailable" });
+          console.error("[card/pay] invoice read failed:", (e as Error).message);
+          return json({ status: "declined", reason: "Invoice unavailable" });
         }
         // PIN only above the owner's per-card amount (0 = every tap).
         if (!(Number(inv.fiatAmount) <= Number(card.pin_above_usd ?? 0))) {
           if (!input.pin) return json({ status: "pin_required" });
+          // One try is used up before the PIN is checked; a correct PIN gives them all back.
+          const claim = await s.claimPinTry(sb, card);
+          if (claim === "locked") return json({ status: "declined", reason: "Card locked after wrong PINs — owner must unlock" });
+          if (claim === "busy") return json({ status: "declined", reason: "Card is busy — tap again" });
           const { hash } = await s.hashPin(input.pin, card.pin_salt);
-          const ok = s.safeEqual(hash, card.pin_hash);
-          const { data: fails } = await sb.rpc("nfc_record_pin", { p_card: card.id, p_ok: ok });
-          if (!ok) {
-            if ((fails ?? 0) >= 5) await s.notify(await chatP, `🔒 ${card.label} locked after 5 wrong PINs.`);
+          if (!s.safeEqual(hash, card.pin_hash)) {
+            if (card.pin_fails + 1 >= s.PIN_MAX_TRIES) await s.notify(await chatP, `🔒 ${card.label} locked after 5 wrong PINs.`);
             return json({ status: "pin_required", reason: "Wrong PIN" });
           }
+          await sb.rpc("nfc_record_pin", { p_card: card.id, p_ok: true });
         }
         const ownerChat = await chatP;
         if (inv.status !== "pending") return json({ status: "declined", reason: `Invoice is ${inv.status}` });

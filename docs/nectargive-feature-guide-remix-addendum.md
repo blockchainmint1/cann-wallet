@@ -140,3 +140,11 @@ December 16, 2026. This addendum supersedes the source wallet's LIVE labels and 
 - Wording was carried over from the earlier site with the CAN coin replaced by TSD. Removed because they are not true of this wallet or not confirmed: redeeming to USDC, "no mint fee", whole-dollar payments, and loading with USDT, PYUSD, DAI or BNB Chain (the wallet's address takes USDC on Ethereum or Base only).
 - Not yet confirmed with NectarPay, so do not promote beyond the page until they are: "pennies per transfer", no monthly minimums or reserve holds, the one-hour staff training, and that app.nectar-pay.com is the right place for a new merchant to start.
 - Content only: no payment, signing, Give or database change.
+
+## December 16 — outside security audit fixes (not published)
+
+- **Signed requests are single-use by content.** Card settings, Give choice, USDC address, bank top-up and starter-gift requests are recorded by who sent them, what they asked, when and the request body, so a re-spelled copy of the same signature is refused.
+- **Card PIN:** a try is used up before the PIN is checked, so requests sent at the same moment cannot each get a guess; stored PINs are mixed with a server-held secret. No cards existed when this changed. Support note: "Card is busy — tap again" means two taps arrived together.
+- **No phone-app build:** the Android and iOS build recipes, the app download address and the app-link files are removed. The wallet is an installable website only.
+- **Tidy-ups:** `bitcoinjs-lib` 7.0.5; online backups must use the wallet's full 600,000-round key stretching; card and send errors show plain messages instead of internal details.
+- Verification: **411 tests across 54 files passed**; build clean.

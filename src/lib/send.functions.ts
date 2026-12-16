@@ -59,7 +59,10 @@ export const broadcastSignedTx = createServerFn({ method: "POST" })
       if (e instanceof CoinsSpentError) return { ok: false as const, spent: e.outpoints, error: e.message };
       const msg = e instanceof Error ? e.message : String(e);
       const conflict = /conflict|missingorspent|just used/i.test(msg);
-      return { ok: false as const, spent: conflict ? null : undefined, error: msg };
+      // Keep the wallet's own plain-language messages; never pass node or network internals to the screen.
+      const internal = /^rpc |http \d|not configured|fetch failed|ECONN|timeout/i.test(msg);
+      if (internal) console.error("[send] broadcast failed:", msg);
+      return { ok: false as const, spent: conflict ? null : undefined, error: internal ? "Couldn't send that payment. Please try again." : msg };
     }
   });
 

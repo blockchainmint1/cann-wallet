@@ -1,3 +1,5 @@
+import { sha256 } from "@noble/hashes/sha256";
+import { hex } from "@scure/base";
 // Bridge (bridge.xyz) onramp: bank dollars -> USDC delivered to the wallet's own
 // tsd.honest.money deposit address, where TSD mints into the wallet. CannabisCoins
 // never holds funds; Bridge holds identity data, we store only ids.
@@ -103,12 +105,17 @@ export function underDailyCap(createdLast24h: number | null): boolean {
 }
 
 type Env = { owner: string; ts: number; action: string; body: string; sig: string };
+/** What "used" means for a signed request: the request itself (who, what, when, body),
+ *  never the signature text, which has more than one valid spelling. */
+export function envelopeKey(e: Pick<Env, "owner" | "ts" | "action" | "body">): string {
+  return `env1:${hex.encode(sha256(new TextEncoder().encode(JSON.stringify([e.owner, e.action, e.ts, e.body]))))}`;
+}
 /** Verify the owner's signed request and burn it: each one works exactly once. */
 export async function openEnvelope(data: Env, action: string) {
   const s = await import("@/lib/nfc-card.server");
   s.verifyOwner(data, action);
   const sb = await s.admin();
-  const { error } = await sb.from("bridge_used_envelopes").insert({ sig: data.sig });
+  const { error } = await sb.from("bridge_used_envelopes").insert({ sig: envelopeKey(data) });
   if (error) throw new Error(error.code === "23505" ? "That request was already used. Please try again." : "Couldn't check that request. Please try again.");
   if (Math.random() < 0.05) await sb.from("bridge_used_envelopes").delete().lt("used_at", new Date(Date.now() - 15 * 60_000).toISOString());
   return sb;

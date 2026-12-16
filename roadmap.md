@@ -4,6 +4,9 @@
 - [x] Get TSD page (/get-tsd) and menu tab: USDC address entry plus Seeds TSD sellers list (display only, falls back to a link to Seeds). 404 tests across 52 files pass; phone and desktop checked.
 - [ ] Seeds list is not connected: Seeds has no public for-sale list (404 on Dec 15). Request written for the Seeds project: cannabiscoins-seeds-tsd-list-request.md. Waits on the owner asking in the Seeds chat.
 - [ ] USDC address for this wallet: code now signs to TSD Bridge as `cannabiscoins` (Bobby, Dec 16) with its own credential. Still open: TSD Bridge written limits for this partner and its answer on wallets shared with NectarGIVE; auditor review; one real address request and a small test deposit.
+- [x] Outside audit (Dec 16): replay gap closed (envelopeKey), card PIN tries claimed before checking and PINs mixed with the server secret, native build pieces removed, tidy-ups done. 411 tests pass. Awaiting auditor review before publish.
+- [ ] Auditor: send the database rules (reward ledger trigger, card and starter functions) so finding 1 (rewards double-spend) can be closed as already covered.
+- [ ] NectarPay: add a timestamp to the signed rewards-program notice so an old notice cannot be replayed; then enforce it here.
 - [x] Web address confirmed by Bobby: https://cannabiscoins.com responds. Preview code now uses it for the wallet origin, card and affiliate links, install link, Bridge and checkout returns, exact-host cause scanning, sitemap/robots and email website links. 405 tests pass; phone homepage/sitemap/robots checked.
 - [x] Honest Money site code is lowercase `cann` (Honest Money matches the code exactly; `CANN` was refused with 401). Read-only signed trusted-site request now accepted and signature verified. Old np-give tickets are rejected.
 - [ ] Real Honest Money member sign-in, backup and affiliate round trips on cannabiscoins.com are still untested.

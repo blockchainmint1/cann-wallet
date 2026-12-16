@@ -12,13 +12,6 @@ export const APP_VERSION = "1.0.6";
 /** Public IPFS gateway used for pinned builds. */
 export const IPFS_GATEWAY = "https://txc.mypinata.cloud/ipfs/";
 
-/**
- * Download through our own endpoint, never the raw CDN/gateway asset: those
- * serve a generic binary type and Chrome saves the APK as ".zip", which breaks
- * tap-to-install. /api/public/apk streams it with the Android MIME type.
- */
-export const APK_URL = "https://app.cryptopop.org/api/public/apk";
-
 export type ReleasePlatform = "android" | "ios" | "web";
 
 declare const __BUILD_ID__: string;
@@ -117,17 +110,6 @@ export function compareVersions(a: string, b: string): number {
     if (na !== nb) return na > nb ? 1 : -1;
   }
   return 0;
-}
-
-/**
- * Where to send the user. Always our own APK endpoint so the phone gets the
- * right MIME type; the endpoint resolves the pinned IPFS copy server-side.
- */
-export function releaseDownloadUrl(_r: AppRelease | null): string {
-  if (typeof window !== "undefined" && window.location.origin.startsWith("http")) {
-    return `${window.location.origin}/api/public/apk`;
-  }
-  return APK_URL;
 }
 
 /** Direct IPFS link for a release, when it has been pinned. */

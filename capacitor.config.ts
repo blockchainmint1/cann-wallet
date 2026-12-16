@@ -1,7 +1,8 @@
 import type { CapacitorConfig } from "@capacitor/cli";
 
 /**
- * POP Wallet — native shell (Android + iOS).
+ * CannabisCoins — native shell. Not shipped: this wallet is an installable website.
+ * Kept only so the web code that imports Capacitor keeps building.
  *
  * The web app is server-rendered (TanStack Start on Cloudflare), so the native
  * shell does NOT bundle a static build. It loads the live site, which means
@@ -10,11 +11,11 @@ import type { CapacitorConfig } from "@capacitor/cli";
  * Point CAP_SERVER_URL at the preview URL while testing:
  *   CAP_SERVER_URL=https://id-preview--b8b9779f-344d-4518-a3e5-793851a03a68.lovable.app
  */
-const serverUrl = process.env.CAP_SERVER_URL || "https://app.cryptopop.org";
+const serverUrl = process.env.CAP_SERVER_URL || "https://cannabiscoins.com";
 
 const config: CapacitorConfig = {
-  appId: "org.cryptopop.wallet",
-  appName: "POP Wallet",
+  appId: "com.cannabiscoins.wallet",
+  appName: "CannabisCoins",
   // Unused (remote server mode) but required by the CLI.
   webDir: "native/webdir",
   server: {
@@ -23,7 +24,7 @@ const config: CapacitorConfig = {
     androidScheme: "https",
     iosScheme: "https",
     // Anything outside these hosts opens in the system browser.
-    allowNavigation: ["app.cryptopop.org", "wallet.cryptopop.org"],
+    allowNavigation: ["cannabiscoins.com"],
   },
   android: {
     allowMixedContent: false,

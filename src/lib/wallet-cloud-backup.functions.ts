@@ -14,7 +14,7 @@ const blobSchema = z.object({
   salt: z.string().min(8).max(256),
   iv: z.string().min(8).max(256),
   ct: z.string().min(8).max(8192),
-  it: z.number().int().min(100_000).max(2_000_000),
+  it: z.number().int().min(600_000).max(2_000_000),
 });
 
 const saveSchema = z.object({

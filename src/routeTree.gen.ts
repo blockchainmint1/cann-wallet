@@ -44,7 +44,6 @@ import { Route as TxTxidRouteImport } from './routes/tx.$txid'
 import { Route as WalletIndexRouteImport } from './routes/wallet.index'
 import { Route as AuthenticatedScanSuccessRouteImport } from './routes/_authenticated.scan.success'
 import { Route as ApiNectarLinkRouteImport } from './routes/api/nectar.link'
-import { Route as ApiPublicApkRouteImport } from './routes/api/public/apk'
 import { Route as ApiPublicBuildIdRouteImport } from './routes/api/public/build-id'
 import { Route as ApiPublicLatestReleaseRouteImport } from './routes/api/public/latest-release'
 import { Route as ApiPublicNectarpaySyncRouteImport } from './routes/api/public/nectarpay-sync'
@@ -239,11 +238,6 @@ const ApiNectarLinkRoute = ApiNectarLinkRouteImport.update({
   path: '/api/nectar/link',
   getParentRoute: () => rootRouteImport,
 } as any)
-const ApiPublicApkRoute = ApiPublicApkRouteImport.update({
-  id: '/api/public/apk',
-  path: '/api/public/apk',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const ApiPublicBuildIdRoute = ApiPublicBuildIdRouteImport.update({
   id: '/api/public/build-id',
   path: '/api/public/build-id',
@@ -372,7 +366,6 @@ export interface FileRoutesByFullPath {
   '/wallet/': typeof WalletIndexRoute
   '/scan/success': typeof AuthenticatedScanSuccessRoute
   '/api/nectar/link': typeof ApiNectarLinkRoute
-  '/api/public/apk': typeof ApiPublicApkRoute
   '/api/public/build-id': typeof ApiPublicBuildIdRoute
   '/api/public/latest-release': typeof ApiPublicLatestReleaseRoute
   '/api/public/nectarpay-sync': typeof ApiPublicNectarpaySyncRoute
@@ -426,7 +419,6 @@ export interface FileRoutesByTo {
   '/wallet': typeof WalletIndexRoute
   '/scan/success': typeof AuthenticatedScanSuccessRoute
   '/api/nectar/link': typeof ApiNectarLinkRoute
-  '/api/public/apk': typeof ApiPublicApkRoute
   '/api/public/build-id': typeof ApiPublicBuildIdRoute
   '/api/public/latest-release': typeof ApiPublicLatestReleaseRoute
   '/api/public/nectarpay-sync': typeof ApiPublicNectarpaySyncRoute
@@ -482,7 +474,6 @@ export interface FileRoutesById {
   '/wallet/': typeof WalletIndexRoute
   '/_authenticated/scan/success': typeof AuthenticatedScanSuccessRoute
   '/api/nectar/link': typeof ApiNectarLinkRoute
-  '/api/public/apk': typeof ApiPublicApkRoute
   '/api/public/build-id': typeof ApiPublicBuildIdRoute
   '/api/public/latest-release': typeof ApiPublicLatestReleaseRoute
   '/api/public/nectarpay-sync': typeof ApiPublicNectarpaySyncRoute
@@ -538,7 +529,6 @@ export interface FileRouteTypes {
     | '/wallet/'
     | '/scan/success'
     | '/api/nectar/link'
-    | '/api/public/apk'
     | '/api/public/build-id'
     | '/api/public/latest-release'
     | '/api/public/nectarpay-sync'
@@ -592,7 +582,6 @@ export interface FileRouteTypes {
     | '/wallet'
     | '/scan/success'
     | '/api/nectar/link'
-    | '/api/public/apk'
     | '/api/public/build-id'
     | '/api/public/latest-release'
     | '/api/public/nectarpay-sync'
@@ -647,7 +636,6 @@ export interface FileRouteTypes {
     | '/wallet/'
     | '/_authenticated/scan/success'
     | '/api/nectar/link'
-    | '/api/public/apk'
     | '/api/public/build-id'
     | '/api/public/latest-release'
     | '/api/public/nectarpay-sync'
@@ -699,7 +687,6 @@ export interface RootRouteChildren {
   EventsIndexRoute: typeof EventsIndexRoute
   WalletIndexRoute: typeof WalletIndexRoute
   ApiNectarLinkRoute: typeof ApiNectarLinkRoute
-  ApiPublicApkRoute: typeof ApiPublicApkRoute
   ApiPublicBuildIdRoute: typeof ApiPublicBuildIdRoute
   ApiPublicLatestReleaseRoute: typeof ApiPublicLatestReleaseRoute
   ApiPublicNectarpaySyncRoute: typeof ApiPublicNectarpaySyncRoute
@@ -966,13 +953,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiNectarLinkRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/api/public/apk': {
-      id: '/api/public/apk'
-      path: '/api/public/apk'
-      fullPath: '/api/public/apk'
-      preLoaderRoute: typeof ApiPublicApkRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/api/public/build-id': {
       id: '/api/public/build-id'
       path: '/api/public/build-id'
@@ -1154,7 +1134,6 @@ const rootRouteChildren: RootRouteChildren = {
   EventsIndexRoute: EventsIndexRoute,
   WalletIndexRoute: WalletIndexRoute,
   ApiNectarLinkRoute: ApiNectarLinkRoute,
-  ApiPublicApkRoute: ApiPublicApkRoute,
   ApiPublicBuildIdRoute: ApiPublicBuildIdRoute,
   ApiPublicLatestReleaseRoute: ApiPublicLatestReleaseRoute,
   ApiPublicNectarpaySyncRoute: ApiPublicNectarpaySyncRoute,
