@@ -28,7 +28,7 @@ it("looks up the verified member ID and returns only public affiliate links", as
   expect(fetch.mock.calls[0]?.[0]?.searchParams.get("miner_id")).toBe(member);
   expect(fetch.mock.calls[0]?.[0]?.searchParams.has("email")).toBe(false);
   expect(fetch.mock.calls[0]?.[1]?.redirect).toBe("manual");
-  expect(new Headers(fetch.mock.calls[0]?.[1]?.headers).get("X-HME-Site")).toBe("CANN");
+  expect(new Headers(fetch.mock.calls[0]?.[1]?.headers).get("X-HME-Site")).toBe("cann");
 });
 it("never uses another member's affiliate code", async () => {
   vi.stubEnv("HME_ECOSYSTEM", "test-only-key");

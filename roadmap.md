@@ -5,12 +5,13 @@
 - [ ] Seeds list is not connected: Seeds has no public for-sale list (404 on Dec 15). Request written for the Seeds project: cannabiscoins-seeds-tsd-list-request.md. Waits on the owner asking in the Seeds chat.
 - [ ] USDC address for this wallet: needs TSD Bridge to issue this wallet its own partner name and credential (code still signs as `np-give`), and to agree first-time-wallet and per-minute limits for it. Not tested in this remix.
 - [x] Web address confirmed by Bobby: https://cannabiscoins.com responds. Preview code now uses it for the wallet origin, card and affiliate links, install link, Bridge and checkout returns, exact-host cause scanning, sitemap/robots and email website links. 405 tests pass; phone homepage/sitemap/robots checked.
-- [ ] Honest Money site code changed to CANN and old np-give tickets are rejected. A real read-only registry request returns 401: Honest Money must confirm the saved HME_ECOSYSTEM value is CANN's own active key and enable its permissions; real member SSO remains untested.
+- [x] Honest Money site code is lowercase `cann` (Honest Money matches the code exactly; `CANN` was refused with 401). Read-only signed trusted-site request now accepted and signature verified. Old np-give tickets are rejected.
+- [ ] Real Honest Money member sign-in, backup and affiliate round trips on cannabiscoins.com are still untested.
 - [ ] Honest Money registry entry for cannabiscoins.com, including delegate for Seeds pockets if approved, still needs confirmation.
 - [ ] Owner decision: rework giving into a "preferred shopper" route (merchants pay for promotion and we take a cut) or a give-back-to-community requirement. Plumbing untouched until chosen; any split change needs the auditor first.
 - [ ] Still to rename: README, terms/privacy/manifesto wording about giving and events, llms.txt, Google site verification tag, Telegram bot wording; Maps, Search Console and Telegram connections were declined at remix.
 - [ ] Starter TXC gift: this remix has its own new company wallet key; unfunded and untested here.
-- [ ] Independent auditor review before publishing this round. cannabiscoins.com already serves the previous release; these domain/CANN edits are preview-only until cleared.
+- [ ] Independent auditor review before publishing this round. cannabiscoins.com already serves the previous release; these domain/site-code edits are preview-only until cleared.
 ## Repeated TSD activity (Dec 12)
 - [x] Read both screenshots: the same shortened +10 TSD ID appears twice; the full ID and receiving address are still unknown, so the specific network credit cannot be confirmed.
 - [x] Trace the display: current and legacy address histories were concatenated without removing repeated full transaction IDs; balances use separate network reads.
