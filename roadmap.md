@@ -374,3 +374,8 @@
 - [ ] Then: re-run the check, one real address request, one declared small deposit.
 - [x] Removed `pop-perks-passport.lovable.app` (another project's address) from identity-check return origins and scanned cause-code hosts; tests refuse it. TSD Bridge requires this published before it switches receiving on.
 - [ ] Publish this correction (after our auditor), then tell TSD Bridge.
+
+## Seeds went live (Dec 16 2026, 02:35 UTC)
+- [x] Seeds' public TSD seller list answers live (one seller) and our reader accepts it; Seeds' buy screen now reads `to` and `app` (Seeds commit `36ff95c`, read only).
+- [x] Found: live cannabiscoins.com (`55906e6`) still shows "list can't be shown" while the preview shows the seller. Likely cause: the server read used `redirect: "error"`, which the published runtime refuses. Changed to `"manual"` and added a warning log. Not confirmed until published.
+- [ ] After publish: confirm the seller shows on live /get-tsd; then one small real purchase with an unlocked wallet, confirming "Coins go to" shows the wallet's address.
