@@ -83,8 +83,13 @@ export function loadVault(): StoredVault | null {
   }
 }
 
+/**
+ * True when anything is saved in the wallet slot, readable or not. A damaged
+ * entry still counts: the phone must never offer fresh setup over it.
+ */
 export function hasVault(): boolean {
-  return loadVault() !== null;
+  if (typeof window === "undefined") return false;
+  return localStorage.getItem(VAULT_KEY) !== null;
 }
 
 export function vaultMeta(): VaultMeta | null {
@@ -147,8 +152,12 @@ export async function createVault(
   mnemonic: string,
   password: string,
   origin: VaultOrigin,
-  opts: { approval?: "passkey" } = {},
+  opts: { approval?: "passkey"; replace?: boolean } = {},
 ): Promise<VaultPayload> {
+  // Setup and restore may only fill an empty slot; removing a wallet is its own confirmed step.
+  if (!opts.replace && hasVault()) {
+    throw new Error("A wallet is already saved on this phone. Unlock it, or remove it first.");
+  }
   const normalized = normalizeMnemonic(mnemonic);
   if (!isValidMnemonic(normalized)) throw new Error("That recovery phrase isn't valid.");
   if (password.length < 8) throw new Error("Password must be at least 8 characters.");
@@ -222,7 +231,7 @@ export async function changeVaultPassword(current: string, next: string): Promis
   const payload = await unlockVault(current);
   if (!payload) throw new Error("Current password is wrong.");
   const keep = payload.approval === "passkey";
-  await createVault(payload.mnemonic, next, payload.origin, keep ? { approval: "passkey" } : {});
+  await createVault(payload.mnemonic, next, payload.origin, keep ? { approval: "passkey", replace: true } : { replace: true });
   return { faceIdNeedsSetup: keep };
 }
 

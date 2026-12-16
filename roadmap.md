@@ -2,6 +2,7 @@
 ## iPhone install keeps the wallet (Dec 16 2026)
 - [x] Cause read from code and HME Wallet: the wallet is saved in the browser's own storage; an iPhone home-screen icon gets storage separate from Safari, so a wallet made in Safari is not in the icon. HME Wallet handles this with the same explanation, not a transfer.
 - [x] Ask the browser to keep the saved wallet (durable storage request on load with a wallet, on unlock and on create); iPhone Safari setup now says "add the icon first" with install steps. 427 tests pass; checked as an iPhone at 393×852. Preview only, awaits auditor.
+- [x] Wider check of every place a saved wallet could be lost: setup and restore now refuse to write over a wallet already saved (password change excepted), and a damaged saved wallet shows the unlock screen instead of fresh setup. Read and found fine: wallet page, homepage button, Settings, POP, Get TSD, Tap to Pay pages, both confirmed "remove wallet" actions, the update-reload step and the offline page. 430 tests across 57 files pass.
 - [ ] Bobby to say when it starts over (first open, every open, or after re-adding the icon); not testable here without a real iPhone.
 - [ ] Optional, needs auditor design first: a one-tap "move my wallet into the icon" transfer.
 
