@@ -1,5 +1,5 @@
 // Server-only client for TSD Bridge's receiving-only registration. Inert until
-// TSD_PARTNER_SECRET (the np-give credential) is set and the bridge answers
+// TSD_PARTNER_SECRET (the cannabiscoins partner credential) is set and the bridge answers
 // "ready"; every other reply fails closed and the popup fallback stays in use.
 import { TSD_RECEIVING_ORIGIN, TSD_RECEIVING_PARTNER } from "./tsd-receiving";
 

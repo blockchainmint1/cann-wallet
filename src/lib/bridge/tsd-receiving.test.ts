@@ -12,12 +12,12 @@ const ok = { status: "ready", destination: dest, depositAddress: dep, networks: 
 describe("TSD receiving-only registration", () => {
   it("builds the exact canonical message", () => {
     expect(receivingMessage(dest, "abc12345", "2026-12-09T01:00:00.000Z")).toBe(
-      "Texas Stable Dollar — permanent receiving-only registration\nProtocol: tsd-partner-deposit-v1\nBridge: https://tsd.honest.money\nPartner: np-give\n" +
+      "Texas Stable Dollar — permanent receiving-only registration\nProtocol: tsd-partner-deposit-v1\nBridge: https://tsd.honest.money\nPartner: cannabiscoins\n" +
       `Destination: ${dest}\nNonce: abc12345\nIssued: 2026-12-09T01:00:00.000Z`);
   });
-  it("signs timestamp.rawBody as np-give", async () => {
+  it("signs timestamp.rawBody as cannabiscoins", async () => {
     const h = await receivingHeaders("s3cret", '{"a":1}', 1_700_000_000_000);
-    expect(h["X-Partner"]).toBe("np-give");
+    expect(h["X-Partner"]).toBe("cannabiscoins");
     expect(h["X-Timestamp"]).toBe("1700000000");
     expect(h["X-Signature"]).toBe(createHmac("sha256", "s3cret").update('1700000000.{"a":1}').digest("hex"));
   });

@@ -6,7 +6,7 @@ December 16, 2026. This addendum supersedes the source wallet's LIVE labels and 
 
 - Bobby confirmed **https://cannabiscoins.com** as the public address; it responds with the previous published release. The new domain edits in preview use that address for the wallet, newly programmed NFC cards, affiliate invitations, installation fallback, Bridge and older checkout returns, shared cause codes, sitemap/robots and website links inside emails. Exact-host and look-alike-site refusals remain in force. Existing email sender-domain settings were not changed because a CannabisCoins sender domain has not been verified.
 - Honest Money now uses site code **cann** (lowercase, exactly as Honest Money stores it); tickets for **np-give** are rejected. The read-only signed trusted-site request is accepted and its signature verifies. Real member sign-in, backup and affiliate round trips have not been tested.
-- The TSD Bridge partner remains **np-give** deliberately until TSD issues the separate CannabisCoins partner and credential. No payment, signing, Give-split, schema or secret values changed.
+- The wallet now names itself to TSD Bridge as **cannabiscoins** (Bobby, Dec 16), with its own credential. A real USDC address request and a small test deposit are still to be run after auditor review.
 - Verification: **405 tests across 52 files passed**; the platform build is clean. A 390×844 browser check rendered the homepage without runtime or console errors, and the running sitemap and robots file both use cannabiscoins.com. No physical card was programmed and no real member sign-in was performed.
 - These edits are not published. Independent auditor review is required before release.
 

@@ -1,7 +1,7 @@
 // Receiving-only registration with TSD Bridge (protocol tsd-partner-deposit-v1).
 // Client-safe: the wallet signs this exact text on-device; the server rebuilds it.
 export const TSD_RECEIVING_ORIGIN = "https://tsd.honest.money";
-export const TSD_RECEIVING_PARTNER = "np-give";
+export const TSD_RECEIVING_PARTNER = "cannabiscoins";
 
 /** Canonical message, UTF-8, no trailing newline. */
 export function receivingMessage(destination: string, nonce: string, issuedAt: string): string {
