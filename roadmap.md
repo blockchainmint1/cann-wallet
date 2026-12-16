@@ -360,3 +360,9 @@
 - [ ] Owner: check GitHub Actions run history for "Generate Android Keystore" in the CryptoPOP source repo (file existed Aug 1 – Oct 27 2026). Not visible from here.
 - [x] Written schema reference delivered (`cannabiscoins-live-database-schema-reference-dec16.md`): read-only live catalog snapshot at code `da4cbab`, covering 63 tables, 583 columns, 171 constraints, 150 indexes, 84 policies, 27 triggers, 39 functions, 4 enums, extensions and effective role privileges. No application rows or secrets queried. Auditor to compare it with recovered migrations.
 - [ ] Waits on NectarPay: timestamp on the rewards notice.
+
+## Auditor review of the schema reference (Dec 16 2026)
+- [x] Live counts for the auditor: admins, gatekeepers, organisation members, organisations, sign-in accounts, email wallets, award rows and organisation keys were all 0.
+- [x] Applied (migration `0000_lock_org_awards_and_wallet_secrets`): dropped `Org admins manage pop_awards`; dropped all four policies on `organization_wallet_secrets` (server-only now).
+- [x] Email sign-up auto-confirm set explicitly off.
+- [ ] Waits on the auditor: proposed SQL narrowing organisation policies to signed-in users and replacing the `user_owns_email` policy call (in `cannabiscoins-database-tidy-ups-dec16.md`). Written, not run.

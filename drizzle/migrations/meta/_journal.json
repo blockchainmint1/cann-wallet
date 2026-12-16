@@ -1,5 +1,13 @@
 {
   "version": "7",
   "dialect": "postgresql",
-  "entries": []
+  "entries": [
+    {
+      "idx": 0,
+      "version": "7",
+      "when": 1797387468725,
+      "tag": "0000_lock_org_awards_and_wallet_secrets",
+      "breakpoints": true
+    }
+  ]
 }
