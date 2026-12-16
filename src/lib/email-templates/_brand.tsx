@@ -33,7 +33,7 @@ export const BRAND = {
 }
 
 const LOGO_URL =
-  'https://cryptopop.org/cryptopop-logo.png' // best-effort; falls back to wordmark text
+  'https://cannabiscoins.com/cryptopop-logo.png' // best-effort; falls back to wordmark text
 
 interface ShellProps {
   preview: string
@@ -82,7 +82,7 @@ export const BrandShell = ({ preview, children }: ShellProps) => (
         <Container style={card}>
           {/* Wordmark */}
           <Section style={{ textAlign: 'center', padding: '8px 0 24px' }}>
-            <Text style={wordmark}>NECTARGIVE</Text>
+            <Text style={wordmark}>CANNABISCOINS</Text>
             <Text style={tagline}>Connect · Experience · Learn</Text>
           </Section>
           {children}
@@ -90,8 +90,8 @@ export const BrandShell = ({ preview, children }: ShellProps) => (
         <Section style={{ textAlign: 'center', padding: '24px 16px 8px' }}>
           <Text style={footerText}>
             © {new Date().getFullYear()} CannabisCoins ·{' '}
-            <Link href="https://cryptopop.org" style={footerLink}>
-              cryptopop.org
+            <Link href="https://cannabiscoins.com" style={footerLink}>
+              cannabiscoins.com
             </Link>
           </Text>
           <Text style={footerSmall}>

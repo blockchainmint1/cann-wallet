@@ -1,6 +1,7 @@
 /** Top up / cash out RPCs — thin wrappers around the VectorPay relay. */
 import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
+import { WALLET_ORIGIN } from "./hme-config";
 
 const startSchema = z.object({
   side: z.enum(["buy", "sell"]),
@@ -57,11 +58,8 @@ export const startHandoffOrder = createServerFn({ method: "POST" })
         ? Math.round((data.usd + feeUsd) * 100) / 100
         : Math.round(data.usd * 100) / 100;
 
-    const ALLOWED_ORIGINS = ["https://app.cryptopop.org", "https://wallet.cryptopop.org", "https://cryptopop-wallet.lovable.app"];
-    const requested = data.origin?.replace(/\/$/, "");
     // Security audit M2: never let the caller choose where checkout returns to.
-    const origin = requested && ALLOWED_ORIGINS.includes(requested) ? requested : ALLOWED_ORIGINS[0];
-    const returnUrl = origin ? `${origin}/wallet/order/${orderId}` : undefined;
+    const returnUrl = `${WALLET_ORIGIN}/wallet/order/${orderId}`;
 
     const relay = await postOrder({
       side: data.side,

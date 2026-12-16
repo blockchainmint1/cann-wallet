@@ -32,9 +32,9 @@ const EMAIL_TEMPLATES: Record<string, React.ComponentType<any>> = {
 }
 
 // Configuration
-const SITE_NAME = "cryptopop"
+const SITE_NAME = "CannabisCoins"
 const SENDER_DOMAIN = "notify.cryptopop.org"
-const ROOT_DOMAIN = "cryptopop.org"
+const ROOT_DOMAIN = "cannabiscoins.com"
 const FROM_DOMAIN = "cryptopop.org"
 
 function redactEmail(email: string | null | undefined): string {

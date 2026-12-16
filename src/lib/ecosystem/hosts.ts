@@ -7,7 +7,7 @@
  * strict validation in src/lib/ecosystem/link.ts. Hosts are classified into
  * tiers only so the UI can decide how loud the confirmation should be:
  *
- *   first-party — our own honest.money / cryptopop.org properties
+ *   first-party — our own honest.money / CannabisCoins / legacy CryptoPOP properties
  *   partner     — known partner sites, shown with a friendly name
  *   unknown     — anything else: blocked
  *
@@ -38,7 +38,7 @@ const PARTNER_NAMES: Record<string, string> = {
 
 export const TRUSTED_LOGIN_HOSTS: ReadonlySet<string> = new Set(Object.keys(PARTNER_NAMES));
 
-const FIRST_PARTY_APEXES = ["honest.money", "cryptopop.org", "app.cryptopop.org", "wallet.cryptopop.org"];
+const FIRST_PARTY_APEXES = ["honest.money", "cannabiscoins.com", "cryptopop.org", "app.cryptopop.org", "wallet.cryptopop.org"];
 
 function isFirstParty(hostname: string): boolean {
   return FIRST_PARTY_APEXES.some(

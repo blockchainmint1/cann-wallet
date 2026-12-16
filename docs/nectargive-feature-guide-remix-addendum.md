@@ -1,6 +1,14 @@
-# NectarGIVE feature guide — remix readiness addendum
+# CannabisCoins feature guide — remix readiness addendum
 
-November 25, 2026. This addendum supersedes the source wallet's LIVE labels and hostnames for this remix's sign-in, card, payment and reward readiness. Other source-guide statuses are historical, not verified NectarGIVE launch claims.
+December 16, 2026. This addendum supersedes the source wallet's LIVE labels and hostnames for this remix's sign-in, card, payment and reward readiness. Earlier NectarGIVE statuses below are historical, not verified CannabisCoins launch claims.
+
+## December 16 — public address and Honest Money site code
+
+- Bobby confirmed **https://cannabiscoins.com** as the public address; it responds with the previous published release. The new domain edits in preview use that address for the wallet, newly programmed NFC cards, affiliate invitations, installation fallback, Bridge and older checkout returns, shared cause codes, sitemap/robots and website links inside emails. Exact-host and look-alike-site refusals remain in force. Existing email sender-domain settings were not changed because a CannabisCoins sender domain has not been verified.
+- Honest Money now uses site code **CANN** exactly; tickets for **np-give** are rejected. The `HME_ECOSYSTEM` secret is present, but a real read-only trusted-site registry request returned **401**. Honest Money still needs to confirm that the saved value is CANN's own active key and enable the required permissions. Real member sign-in, backup and affiliate round trips have not been tested.
+- The TSD Bridge partner remains **np-give** deliberately until TSD issues the separate CannabisCoins partner and credential. No payment, signing, Give-split, schema or secret values changed.
+- Verification: **405 tests across 52 files passed**; the platform build is clean. A 390×844 browser check rendered the homepage without runtime or console errors, and the running sitemap and robots file both use cannabiscoins.com. No physical card was programmed and no real member sign-in was performed.
+- These edits are not published. Independent auditor review is required before release.
 
 ## December 9 — homepage tile images
 
@@ -53,15 +61,15 @@ November 25, 2026. This addendum supersedes the source wallet's LIVE labels and 
 - **My wallet** opens `/wallet`, retaining the existing setup, password/biometric unlock and wallet dashboard. Coming back home does not unlock or expose balances. Wallet return links from cards, settings, POP and receipts still open the wallet.
 - Homepage imagery and editorial content are not proof of live Give settlement, reward delivery, or a listed organization's participation. Existing remix payment blockers below still apply.
 
-- **NectarGIVE** is an installable website at **https://wallet.give.nectar-pay.com**, not an APK or app-store download.
+- **CannabisCoins** is an installable website at **https://cannabiscoins.com**, not an APK or app-store download.
 - Users' main-wallet phrases stay on their devices. Only the approved per-card pocket key is encrypted on the server. Reloading locks the main wallet.
 - Card linking/settings are working in the preview: an unfunded card was linked, its daily approval setting changed and read back, then it was shut down and its encrypted key removed.
 - New cards default to PIN every tap, approval over **$100 per tap** or **$500 in 24 hours**. Owners can adjust the existing settings. No limits were changed in this request.
 - The Telegram connection is **NectarGIVE Notifications**, bot **@nectar_give_bot**. Its protected receiving address is registered; owners still need to connect their Telegram chat through the wallet. Real reply-button approvals are not yet verified.
-- Honest Money calls use **np-give**. Its live signed trusted list verified **47 sites**. Member sign-in, backups, affiliate permissions and approved-origin round trips still need a real member test.
+- Honest Money calls now use **CANN**. The current read-only signed-list request returns **401**, so key ownership and permissions still need correction. Member sign-in, backups, affiliate permissions and approved-origin round trips still need a real member test.
 - The owner chose to retain **POP**, existing managed property **#37**. POP is participation points, not spendable money. NectarPay computes rewards at **1 POP per $1 of full confirmed sale, rounded up**, with the wallet's existing **1,000 POP/day** cap. Separate merchant-dollar rewards are not the same thing.
 - NectarPay's partner UUID, shared partner key and dedicated reward issuer secret are saved. A harmless signed lookup on November 25 returned **401 / Invalid partner signature**: NectarPay still needs to verify this wallet's active partner entry and matching credentials. Saving the UUID alone did not prove authorization.
-- Card details now offer **Program card** in Android Chrome with Web NFC, or **Copy card address** on other browsers. Programming explicitly overwrites the tag's stored contents with its canonical NectarGIVE URL, checks the UID against the owner's linked card before writing, and verifies the UID and URL on a second tap. It writes no money or private keys and does not lock the tag. Physical-phone acceptance remains unverified.
+- Card details now offer **Program card** in Android Chrome with Web NFC, or **Copy card address** on other browsers. Programming explicitly overwrites the tag's stored contents with its canonical CannabisCoins URL, checks the UID against the owner's linked card before writing, and verifies the UID and URL on a second tap. It writes no money or private keys and does not lock the tag. Physical-phone acceptance remains unverified.
 
 ## Tests already completed
 

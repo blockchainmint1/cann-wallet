@@ -6,7 +6,7 @@
 
 **A non-custodial wallet for paying local NectarPay merchants in Texas Stable Dollars, earning POP rewards, and giving to good causes as you go.**
 
-[Open the wallet](https://wallet.give.nectar-pay.com) · [Help center](https://wallet.give.nectar-pay.com/help) · [Manifesto](https://wallet.give.nectar-pay.com/manifesto) · Part of the [honest.money](https://honest.money) ecosystem
+[Open the wallet](https://cannabiscoins.com) · [Help center](https://cannabiscoins.com/help) · [Manifesto](https://cannabiscoins.com/manifesto) · Part of the [honest.money](https://honest.money) ecosystem
 
 ![Web app](https://img.shields.io/badge/ships_as-installable_web_app-F6A21E?style=flat-square&labelColor=0D1B33)
 ![Non-custodial](https://img.shields.io/badge/keys-stay_on_your_device-F9C33E?style=flat-square&labelColor=0D1B33)
@@ -186,7 +186,7 @@ The suite covers what matters most: transaction signing policy, split-payment ch
 
 ## Releases
 
-The live wallet is at **https://wallet.give.nectar-pay.com**. Work lands on `main` as it is written, so `main` can be ahead of the live site. Every release gets a third-party security review before it goes live.
+The live wallet is at **https://cannabiscoins.com**. Work lands on `main` as it is written, so `main` can be ahead of the live site. Every release gets a third-party security review before it goes live.
 
 Found a security problem? Please report it privately to the maintainers rather than opening a public issue.
 
@@ -220,9 +220,9 @@ The family of tools this wallet works with:
 <div align="center">
 
 Part of the [honest.money](https://honest.money) ecosystem ·
-[Terms](https://wallet.give.nectar-pay.com/terms) ·
-[Privacy](https://wallet.give.nectar-pay.com/privacy) ·
-[Manifesto](https://wallet.give.nectar-pay.com/manifesto)
+[Terms](https://cannabiscoins.com/terms) ·
+[Privacy](https://cannabiscoins.com/privacy) ·
+[Manifesto](https://cannabiscoins.com/manifesto)
 
 <sub>Built with care for real communities. Never financial advice. POP is a reward and not an investment.</sub>
 

@@ -2,7 +2,7 @@ import { describe, expect, it, vi } from "vitest";
 import { cardRoutingUrl, programCardRouting } from "./nfc-routing";
 
 const ID = "11111111-2222-4333-8444-555555555555";
-const URL = "https://wallet.give.nectar-pay.com/nfc/11111111-2222-4333-8444-555555555555";
+const URL = "https://cannabiscoins.com/nfc/11111111-2222-4333-8444-555555555555";
 
 function fakeReaders(uid = "04:A1:B2:C3", verifiedUrl = URL, secondUid = uid) {
   let scans = 0;
@@ -22,7 +22,7 @@ function fakeReaders(uid = "04:A1:B2:C3", verifiedUrl = URL, secondUid = uid) {
   return { FakeReader, write };
 }
 
-describe("NectarGIVE card routing", () => {
+describe("CannabisCoins card routing", () => {
   it("writes only the canonical receiving URL, never a preview or source-wallet host", () => {
     expect(cardRoutingUrl(ID)).toBe(URL);
     expect(() => cardRoutingUrl("https://other.example")).toThrow();

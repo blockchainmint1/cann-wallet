@@ -77,7 +77,7 @@ function InstallInstructionsDialog({ os, onClose }: { os: "ios" | "android" | "o
         {embedded ? (
           <>
             <p className="text-sm text-muted-foreground">Open the wallet website in your phone’s browser to install it.</p>
-            <Button asChild><a href="https://wallet.give.nectar-pay.com" target="_blank" rel="noopener noreferrer">Open CannabisCoins</a></Button>
+            <Button asChild><a href="https://cannabiscoins.com" target="_blank" rel="noopener noreferrer">Open CannabisCoins</a></Button>
           </>
         ) : os === "ios" ? (
           <>

@@ -16,7 +16,7 @@ import {
 import type { TemplateEntry } from './registry'
 
 const SITE_NAME = 'CannabisCoins'
-const SITE_URL = 'https://cryptopop.org'
+const SITE_URL = 'https://cannabiscoins.com'
 
 interface EventConfirmationProps {
   name?: string
@@ -55,7 +55,7 @@ const EventConfirmationEmail = ({
       <Body style={main}>
         <Container style={container}>
           <Section style={brandBar}>
-            <Text style={brandText}>NECTARGIVE</Text>
+            <Text style={brandText}>CANNABISCOINS</Text>
             <Text style={brandTag}>Connect · Experience · Learn</Text>
           </Section>
 
@@ -121,7 +121,7 @@ const EventConfirmationEmail = ({
           <Text style={text}>
             Sign in with the same email at{' '}
             <Link href={`${SITE_URL}/login`} style={link}>
-              cryptopop.org/login
+              cannabiscoins.com/login
             </Link>{' '}
             — it's magic-link, no password. Inside you'll see all your events,
             your live POP balance, and your check-in QR on the go. Your sandbox
@@ -161,7 +161,7 @@ const EventConfirmationEmail = ({
             </Link>
             <Text style={socialDot}>·</Text>
             <Link href={SITE_URL} style={socialLink}>
-              cryptopop.org
+              cannabiscoins.com
             </Link>
           </Section>
 

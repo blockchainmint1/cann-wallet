@@ -58,13 +58,13 @@ describe("choosing a cause at the start", () => {
 });
 describe("scanning a cause's code", () => {
   it("reads the cause from this wallet's own link", () => {
-    expect(parseScan("https://wallet.give.nectar-pay.com/#monsonchurch")).toMatchObject({ kind: "give_cause", text: "monsonchurch" });
-    expect(causeTextFromScan("https://wallet.give.nectar-pay.com/wallet#canyon-church")).toBe("canyon-church");
+    expect(parseScan("https://cannabiscoins.com/#monsonchurch")).toMatchObject({ kind: "give_cause", text: "monsonchurch" });
+    expect(causeTextFromScan("https://cannabiscoins.com/wallet#canyon-church")).toBe("canyon-church");
   });
   it("ignores look-alike sites, other pages and non-https codes", () => {
-    expect(causeTextFromScan("https://wallet.give.nectar-pay.com.evil.com/#monsonchurch")).toBeNull();
-    expect(causeTextFromScan("http://wallet.give.nectar-pay.com/#monsonchurch")).toBeNull();
-    expect(causeTextFromScan("https://wallet.give.nectar-pay.com/settings#monsonchurch")).toBeNull();
+    expect(causeTextFromScan("https://cannabiscoins.com.evil.com/#monsonchurch")).toBeNull();
+    expect(causeTextFromScan("http://cannabiscoins.com/#monsonchurch")).toBeNull();
+    expect(causeTextFromScan("https://cannabiscoins.com/settings#monsonchurch")).toBeNull();
     expect(parseScan("https://attacker.com/#monsonchurch").kind).toBe("unknown");
   });
 });

@@ -47,8 +47,8 @@ export function toInstructions(i: Record<string, unknown> | undefined): DepositI
 
 // Our own addresses only. Any other *.lovable.app site is someone else's.
 const RETURN_ORIGINS = [
-  "https://wallet.give.nectar-pay.com", "https://nectar-give-wallet.lovable.app",
-  "https://id-preview--c7bb009f-8558-4091-867b-65807fa0748b.lovable.app", "http://localhost:8080",
+  "https://cannabiscoins.com", "https://pop-perks-passport.lovable.app",
+  "https://id-preview--1bbff9b0-9fcd-4b46-8211-734c1738bc17.lovable.app", "http://localhost:8080",
 ];
 
 /** Only our own /bridge-return page may be used as a return address. */

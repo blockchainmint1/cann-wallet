@@ -11,7 +11,7 @@ describe("Bridge deposit instructions", () => {
 });
 
 describe("Bridge identity-check return address", () => {
-  const back = "https://wallet.give.nectar-pay.com/bridge-return?kyc=1";
+  const back = "https://cannabiscoins.com/bridge-return?kyc=1";
   it("asks Bridge for the return address and leaves its link untouched", () => {
     expect(kycLinkPath("cust 1", back)).toBe(`/customers/cust%201/kyc_link?redirect_uri=${encodeURIComponent(back)}`);
     expect(kycLinkPath("c", undefined)).toBe("/customers/c/kyc_link");
@@ -20,13 +20,13 @@ describe("Bridge identity-check return address", () => {
   });
   it("refuses a return address on another site or page", () => {
     expect(() => allowedReturnUrl("https://evil.example/bridge-return")).toThrow();
-    expect(() => allowedReturnUrl("https://wallet.give.nectar-pay.com/wallet")).toThrow();
-    expect(() => allowedReturnUrl("https://wallet.give.nectar-pay.com.evil.example/bridge-return")).toThrow();
+    expect(() => allowedReturnUrl("https://cannabiscoins.com/wallet")).toThrow();
+    expect(() => allowedReturnUrl("https://cannabiscoins.com.evil.example/bridge-return")).toThrow();
     expect(() => kycLinkPath("c", "https://evil.example/bridge-return")).toThrow();
   });
   it("accepts only our own lovable.app addresses, not anyone's", () => {
     expect(() => allowedReturnUrl("https://someone-else.lovable.app/bridge-return")).toThrow();
-    expect(allowedReturnUrl("https://id-preview--c7bb009f-8558-4091-867b-65807fa0748b.lovable.app/bridge-return")).toContain("/bridge-return");
+    expect(allowedReturnUrl("https://id-preview--1bbff9b0-9fcd-4b46-8211-734c1738bc17.lovable.app/bridge-return")).toContain("/bridge-return");
   });
   it("refuses links that are not Bridge's", () => {
     expect(() => checkedKycLink("https://withpersona.com.evil.example/verify")).toThrow();
