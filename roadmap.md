@@ -1,9 +1,11 @@
 # Roadmap
 ## iPhone install keeps the wallet (Dec 16 2026)
-- [x] Cause read from code and HME Wallet: the wallet is saved in the browser's own storage; an iPhone home-screen icon gets storage separate from Safari, so a wallet made in Safari is not in the icon. HME Wallet handles this with the same explanation, not a transfer.
+- [x] Read code and HME Wallet: saved wallets use origin-local browser storage. Safari-to-icon separation explains first-install setup, but does NOT establish the cause of Bobby's repeated-reopening report.
 - [x] Ask the browser to keep the saved wallet (durable storage request on load with a wallet, on unlock and on create); iPhone Safari setup now says "add the icon first" with install steps. 427 tests pass; checked as an iPhone at 393×852. Preview only, awaits auditor.
 - [x] Wider check of every place a saved wallet could be lost: setup and restore now refuse to write over a wallet already saved (password change excepted), and a damaged saved wallet shows the unlock screen instead of fresh setup. Read and found fine: wallet page, homepage button, Settings, POP, Get TSD, Tap to Pay pages, both confirmed "remove wallet" actions, the update-reload step and the offline page. 430 tests across 57 files pass.
-- [ ] Bobby to say when it starts over (first open, every open, or after re-adding the icon); not testable here without a real iPhone.
+- [x] Bobby confirmed it starts over every time he opens the icon, not just the first installation.
+- [x] Three page-close/reopen cycles retained a disposable encrypted vault and showed Unlock in Chromium with iPhone user agent and standalone flag. This does not test actual iOS storage or phone process termination.
+- [ ] Identify the actual reopened screen (fresh setup, unlock, or homepage); question sent to Bobby. Repeated data loss remains unresolved; do not claim the earlier durability request fixes it.
 - [ ] Optional, needs auditor design first: a one-tap "move my wallet into the icon" transfer.
 
 ## TSD-only Send and repeat payments (Dec 16 2026)
