@@ -397,3 +397,7 @@
 ## Bridge check (Dec 16 2026, 03:18 UTC)
 - [x] Signed check for `cannabiscoins` now answers `partner_disabled` (503) instead of `partner_auth`; an unknown name still gets `partner_auth`. TSD Bridge recognises the partner and signature, but receiving is still off.
 - [ ] Waits on TSD Bridge: enable permanent receiving for `cannabiscoins`.
+
+## Unified page header (Dec 16 2026, 03:22 UTC)
+- [x] One shared header (round back button + title) on POP, Spend TSD, Give, Settings, Help, Tap to Pay, card, transaction, order, My Pass, Events, RSVP and Arcade; back buttons that pointed at the public home now go to the wallet.
+- [ ] Not viewed with an unlocked wallet: Tap to Pay, card, transaction and order pages. Left alone: set-up screens, the in-game Arcade header, the event scanner, Manifesto/Terms/Privacy.

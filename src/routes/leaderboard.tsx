@@ -1,9 +1,9 @@
+import { PageHeader } from "@/components/page-header";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { useServerFn } from "@tanstack/react-start";
 import { useQuery } from "@tanstack/react-query";
 import {
-  ArrowLeft,
   CalendarDays,
   Check,
   ChevronLeft,
@@ -93,21 +93,6 @@ function sectionTitle(text: string) {
   );
 }
 
-function PageHeader() {
-  return (
-    <header className="flex items-center gap-2 border-b border-border px-4 py-4">
-      <Link
-        to="/wallet"
-        aria-label="Back to wallet"
-        className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-white/15 bg-white/5 text-muted-foreground transition hover:text-foreground"
-      >
-        <ArrowLeft className="h-4 w-4" />
-      </Link>
-      <h1 className="font-display text-2xl font-bold tracking-tight">POP</h1>
-    </header>
-  );
-}
-
 function PopPage() {
   const { address, status } = useWallet();
   const { user, loading: authLoading } = useAuth();
@@ -192,7 +177,7 @@ function PopPage() {
   if (status === "none") {
     return (
       <div className="min-h-screen bg-background text-foreground">
-        <PageHeader />
+        <PageHeader title="POP" />
         <main className="mx-auto w-full max-w-md space-y-6 px-4 py-6">
           <Card className="border-white/12 bg-white/5 p-6 text-center">
             <p className="font-display text-2xl font-bold uppercase tracking-tight">
@@ -215,7 +200,7 @@ function PopPage() {
 
   return (
     <div className="min-h-screen bg-background text-foreground">
-      <PageHeader />
+      <PageHeader title="POP" />
 
       <main className="mx-auto w-full max-w-md space-y-6 px-4 py-6">
         {/* Points lead; rank stays secondary in a compact, unframed header. */}

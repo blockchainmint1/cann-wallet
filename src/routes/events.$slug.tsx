@@ -1,9 +1,10 @@
+import { PageHeader } from "@/components/page-header";
 import { useEffect, useState } from "react";
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
 import { useQuery } from "@tanstack/react-query";
 import { toast } from "sonner";
-import { ArrowLeft, CalendarDays, Coins, Minus, Plus, Users, Wallet } from "lucide-react";
+import { CalendarDays, Coins, Minus, Plus, Users, Wallet } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -140,16 +141,7 @@ function EventRsvpPage() {
 
   return (
     <div className="min-h-screen bg-background text-foreground">
-      <header className="flex items-center gap-2 border-b border-border px-4 py-4">
-        <Link
-          to="/events"
-          aria-label="Back to events"
-          className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-white/15 bg-white/5 text-muted-foreground transition hover:text-foreground"
-        >
-          <ArrowLeft className="h-4 w-4" />
-        </Link>
-        <h1 className="font-display text-2xl font-bold tracking-tight">RSVP</h1>
-      </header>
+      <PageHeader title="RSVP" to="/events" />
 
       <main className="mx-auto max-w-xl px-4 py-6 sm:px-6">
         {isLoading ? (

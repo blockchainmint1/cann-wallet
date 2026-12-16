@@ -1,3 +1,4 @@
+import { PageHeader } from "@/components/page-header";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useMemo, useState } from "react";
 import { useServerFn } from "@tanstack/react-start";
@@ -184,16 +185,7 @@ function MyPassPage() {
 
   return (
     <div className="min-h-screen bg-background text-foreground">
-      <header className="flex items-center gap-2 border-b border-border px-4 py-4">
-        <Link
-          to="/"
-          aria-label="Back to wallet"
-          className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-white/15 bg-white/5 text-muted-foreground transition hover:text-foreground"
-        >
-          <ArrowLeft className="h-4 w-4" />
-        </Link>
-        <h1 className="font-display text-2xl font-bold tracking-tight">My Pass</h1>
-      </header>
+      <PageHeader title="My Pass" />
 
       <main className="mx-auto w-full max-w-md space-y-6 px-4 py-6">
         {loading ? (

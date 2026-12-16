@@ -1,0 +1,1 @@
+- Wallet pages use `PageHeader` from src/components/page-header.tsx for the back button and title; do not hand-roll one. Why: headers drifted apart page by page.

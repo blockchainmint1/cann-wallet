@@ -1,6 +1,7 @@
-import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
+import { PageHeader } from "@/components/page-header";
+import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useEffect, useMemo, useState } from "react";
-import { ArrowLeft, Check, Heart, Search, Star } from "lucide-react";
+import { Check, Heart, Search, Star } from "lucide-react";
 import { toast } from "sonner";
 import { BottomNav, BottomNavSpacer } from "@/components/bottom-nav";
 import { Card } from "@/components/ui/card";
@@ -53,13 +54,8 @@ function GivePage() {
 
   return (
     <div className="min-h-screen bg-background text-foreground">
+      <PageHeader title="Give" />
       <main className="mx-auto max-w-md space-y-6 px-4 pb-6 pt-5">
-        <div className="flex items-center gap-3">
-          <Link to="/wallet" aria-label="Back to wallet" className="rounded-full p-2 hover:bg-white/10">
-            <ArrowLeft className="h-5 w-5" />
-          </Link>
-          <h1 className="font-display text-3xl uppercase tracking-wide">Give</h1>
-        </div>
 
         <Card className="border-white/12 bg-white/5 p-4">
           <p className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground">You're supporting</p>

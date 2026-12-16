@@ -1,5 +1,5 @@
+import { PageHeader } from "@/components/page-header";
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowLeft } from "lucide-react";
 import logo from "@/assets/cryptopop-logo.png";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
@@ -67,17 +67,12 @@ function TopicList({ items }: { items: Topic[] }) {
 function HelpPage() {
   return (
     <div className="min-h-screen bg-background text-foreground">
-      <header className="border-b border-border/60">
-        <div className="mx-auto flex max-w-3xl items-center justify-between px-4 py-4">
-          <Link to="/" className="flex items-center gap-2 font-mono text-xs uppercase tracking-widest text-muted-foreground hover:text-foreground">
-            <ArrowLeft className="h-4 w-4" /> Wallet
-          </Link>
-          <img src={logo} alt="CannabisCoins" className="h-7 w-auto" />
-        </div>
-      </header>
+      <PageHeader title="Help">
+        <img src={logo} alt="CannabisCoins" className="h-7 w-auto shrink-0" />
+      </PageHeader>
       <main className="mx-auto max-w-3xl px-4 py-8">
         <p className="font-mono text-xs uppercase tracking-widest text-muted-foreground">Help center</p>
-        <h1 className="mt-2 font-display text-4xl tracking-wide sm:text-5xl">How CannabisCoins works</h1>
+        <h2 className="mt-2 font-display text-4xl tracking-wide sm:text-5xl">How CannabisCoins works</h2>
         <p className="mt-2 text-sm text-muted-foreground">Short guides for paying stores, earning POP, giving, and tap-to-pay cards.</p>
         <Tabs defaultValue="shoppers" className="mt-6">
           <TabsList className="grid w-full grid-cols-3">

@@ -1,8 +1,9 @@
+import { PageHeader } from "@/components/page-header";
 import { useEffect, useMemo, useRef, useState } from "react";
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
 import { useQuery } from "@tanstack/react-query";
-import { ArrowLeft, Globe, SlidersHorizontal, List, Map as MapIcon, MapPin, Store } from "lucide-react";
+import { Globe, SlidersHorizontal, List, Map as MapIcon, MapPin, Store } from "lucide-react";
 import { BottomNav, BottomNavSpacer } from "@/components/bottom-nav";
 import { listNectarMerchants } from "@/lib/nectarpay.functions";
 import { geocodeZip } from "@/lib/public-events.functions";
@@ -109,15 +110,7 @@ function MerchantsPage() {
 
   return (
     <div className="min-h-screen bg-background text-foreground">
-      <header className="flex items-center gap-2 border-b border-border px-4 py-4">
-        <Link
-          to="/"
-          aria-label="Back to wallet"
-          className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-white/15 bg-white/5 text-muted-foreground transition hover:text-foreground"
-        >
-          <ArrowLeft className="h-4 w-4" />
-        </Link>
-        <h1 className="flex-1 font-display text-2xl font-bold tracking-tight">SPEND TSD</h1>
+      <PageHeader title="Spend TSD">
         <div className="flex rounded-full border border-white/15 bg-white/5 p-0.5">
           {(["list", "map"] as const).map((v) => (
             <button
@@ -131,7 +124,7 @@ function MerchantsPage() {
             </button>
           ))}
         </div>
-      </header>
+      </PageHeader>
 
       <main className="mx-auto max-w-xl space-y-3 px-4 py-5">
         <p className="text-sm text-muted-foreground">

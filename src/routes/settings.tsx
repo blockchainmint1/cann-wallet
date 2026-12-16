@@ -1,6 +1,7 @@
-import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
+import { PageHeader } from "@/components/page-header";
+import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
-import { ArrowLeft, Loader2 } from "lucide-react";
+import { Loader2 } from "lucide-react";
 import { WalletSettings } from "@/components/wallet/wallet-settings";
 import { useWallet } from "@/lib/wallet/wallet-context";
 import { loadHiddenChains, toggleHiddenChain } from "@/lib/wallet/hidden-chains";
@@ -44,18 +45,9 @@ function SettingsPage() {
 
   return (
     <div className="min-h-screen bg-background text-foreground">
-      <header className="mx-auto flex w-full max-w-md items-center gap-3 px-4 pb-2 pt-6">
-        <Link
-          to="/wallet"
-          aria-label="Back"
-          className="flex h-10 w-10 items-center justify-center rounded-full border border-white/10 bg-white/5 transition hover:bg-white/10"
-        >
-          <ArrowLeft className="h-5 w-5" />
-        </Link>
-        <h1 className="font-display text-3xl uppercase tracking-wide">Settings</h1>
-      </header>
+      <PageHeader title="Settings" />
 
-      <main className="mx-auto w-full max-w-md px-4 pb-16 pt-2">
+      <main className="mx-auto w-full max-w-md px-4 pb-16 pt-5">
         {status === "loading" ? (
           <div className="flex justify-center py-16">
             <Loader2 className="h-5 w-5 animate-spin text-muted-foreground" />

@@ -1,9 +1,9 @@
+import { PageHeader } from "@/components/page-header";
 import { useMemo, useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useSuspenseQuery, queryOptions } from "@tanstack/react-query";
 import { toast } from "sonner";
 import {
-  ArrowLeft,
   ArrowRight,
   CalendarDays,
   Globe,
@@ -105,12 +105,7 @@ export const Route = createFileRoute("/events/")({
 function EventsPending() {
   return (
     <div className="min-h-screen bg-background text-foreground">
-      <header className="flex items-center gap-2 border-b border-border px-4 py-4">
-        <span className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-white/15 bg-white/5 text-muted-foreground">
-          <ArrowLeft className="h-4 w-4" />
-        </span>
-        <h1 className="font-display text-2xl font-bold tracking-tight">Events</h1>
-      </header>
+      <PageHeader title="Events" />
       <div className="mx-auto max-w-6xl space-y-4 px-4 py-6 sm:px-6" aria-busy="true" aria-label="Loading events">
         <div className="h-4 w-2/3 animate-pulse rounded bg-muted" />
         <div className="h-64 w-full animate-pulse rounded-2xl bg-muted" />
@@ -234,16 +229,7 @@ function EventsPage() {
 
   return (
     <div className="min-h-screen bg-background text-foreground">
-      <header className="flex items-center gap-2 border-b border-border px-4 py-4">
-        <Link
-          to="/"
-          aria-label="Back to wallet"
-          className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-white/15 bg-white/5 text-muted-foreground transition hover:text-foreground"
-        >
-          <ArrowLeft className="h-4 w-4" />
-        </Link>
-        <h1 className="font-display text-2xl font-bold tracking-tight">Events</h1>
-      </header>
+      <PageHeader title="Events" />
 
       <section className="border-b border-border">
         <div className="mx-auto max-w-6xl px-4 py-5 sm:px-6">

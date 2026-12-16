@@ -1,3 +1,4 @@
+import { PageHeader } from "@/components/page-header";
 import coinIcon from "@/assets/cryptopop-coin.png";
 import { Skeleton } from "@/components/ui/skeleton";
 import { useEffect, useRef, useState } from "react";
@@ -111,18 +112,7 @@ function ArcadePage() {
 
   return (
     <div className="min-h-dvh bg-background pb-28 text-foreground">
-      <header className="sticky top-0 z-30 flex items-center gap-2 border-b border-border bg-background/85 px-4 py-3 backdrop-blur-md">
-        <Link
-          to="/leaderboard"
-          aria-label="Back to pts"
-          className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-border text-muted-foreground hover:text-foreground"
-        >
-          <ArrowLeft className="h-4 w-4" />
-        </Link>
-        <h1 className="font-display text-2xl uppercase tracking-wide">
-          POP <span className="text-neon-lime">Arcade</span>
-        </h1>
-      </header>
+      <PageHeader sticky to="/leaderboard" title={<>POP <span className="text-neon-lime">Arcade</span></>} />
 
       <main className="mx-auto max-w-md space-y-4 px-4 py-5">
         <p className="text-xs text-muted-foreground">

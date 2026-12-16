@@ -1,6 +1,7 @@
+import { PageHeader } from "@/components/page-header";
 import { useEffect, useState } from "react";
 import { Link, createFileRoute } from "@tanstack/react-router";
-import { ArrowLeft, CheckCircle2 } from "lucide-react";
+import { CheckCircle2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { findOrder, type LocalOrder } from "@/lib/handoff";
@@ -37,17 +38,9 @@ function OrderPage() {
   }, [id]);
 
   return (
-    <main className="mx-auto min-h-screen w-full max-w-md space-y-5 px-5 pb-16 pt-6">
-      <div className="flex items-center gap-3">
-        <Link
-          to="/wallet"
-          aria-label="Back to wallet"
-          className="flex h-9 w-9 items-center justify-center rounded-full border border-white/15"
-        >
-          <ArrowLeft className="h-4 w-4" />
-        </Link>
-        <h1 className="font-display text-3xl uppercase">Order</h1>
-      </div>
+    <div className="min-h-screen">
+    <PageHeader title="Order" />
+    <main className="mx-auto w-full max-w-md space-y-5 px-5 pb-16 pt-6">
 
       <Card className="space-y-3 border-white/12 bg-white/5 p-5">
         <p className="font-mono text-xs uppercase tracking-widest text-muted-foreground">
@@ -95,6 +88,7 @@ function OrderPage() {
         <Link to="/wallet">Back to wallet</Link>
       </Button>
     </main>
+    </div>
   );
 }
 

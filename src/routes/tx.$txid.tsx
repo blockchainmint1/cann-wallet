@@ -1,6 +1,7 @@
+import { PageHeader } from "@/components/page-header";
 import { useEffect, useState } from "react";
-import { Link, createFileRoute } from "@tanstack/react-router";
-import { ArrowLeft, ExternalLink, Copy, BookUser } from "lucide-react";
+import { createFileRoute } from "@tanstack/react-router";
+import { ExternalLink, Copy, BookUser } from "lucide-react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
@@ -69,10 +70,9 @@ function TxPage() {
     : "Transaction";
 
   return (
-    <main className="mx-auto min-h-screen w-full max-w-md space-y-4 px-4 py-6">
-      <Link to="/wallet" className="inline-flex items-center gap-2 text-sm text-muted-foreground">
-        <ArrowLeft className="h-4 w-4" /> Back
-      </Link>
+    <div className="min-h-screen">
+    <PageHeader title="Transaction" />
+    <main className="mx-auto w-full max-w-md space-y-4 px-4 py-6">
 
       <Card className="space-y-2 border-white/12 bg-white/5 p-5">
         <p className="font-mono text-xs uppercase tracking-widest text-muted-foreground">{title}</p>
@@ -170,5 +170,6 @@ function TxPage() {
         </Card>
       )}
     </main>
+    </div>
   );
 }

@@ -1,6 +1,7 @@
+import { PageHeader } from "@/components/page-header";
 import { useCallback, useEffect, useState } from "react";
 import { Link } from "@tanstack/react-router";
-import { ArrowLeft, Camera, ChevronRight, CreditCard } from "lucide-react";
+import { Camera, ChevronRight, CreditCard } from "lucide-react";
 import { QrScanDialog } from "@/components/wallet/qr-scan-dialog";
 import { useServerFn } from "@tanstack/react-start";
 import { QRCodeSVG } from "qrcode.react";
@@ -350,27 +351,23 @@ export function NfcPage({ cardId }: { cardId?: string }) {
   const shown = cardId ? (data?.cards ?? []).filter((c) => c.id === cardId) : [];
   if (cardId)
     return (
+      <>
+      <PageHeader title="Card" to="/nfc" />
       <div className="mx-auto max-w-md space-y-4 p-4 pb-28">
-        <Link to="/nfc" className="inline-flex items-center gap-1 text-sm text-muted-foreground">
-          <ArrowLeft className="h-4 w-4" /> All cards
-        </Link>
         {data && shown.length === 0 && <p className="text-center text-sm text-muted-foreground">Card not found.</p>}
         {!data && <p className="text-center text-sm text-muted-foreground">Loading card…</p>}
         {renderCards(shown)}
       </div>
+      </>
     );
 
   return (
+    <>
+    <PageHeader title="Tap to Pay" />
     <div className="mx-auto max-w-md space-y-4 p-4 pb-28">
-      <Link to="/wallet" className="inline-flex items-center gap-1 text-sm text-muted-foreground">
-        <ArrowLeft className="h-4 w-4" /> Wallet
-      </Link>
-      <div>
-        <h1 className="font-display text-4xl">Tap to Pay</h1>
-        <p className="text-sm text-muted-foreground">
-          Each card has its own TSD pocket. Tap a card to change its PIN and approval amounts.
-        </p>
-      </div>
+      <p className="text-sm text-muted-foreground">
+        Each card has its own TSD pocket. Tap a card to change its PIN and approval amounts.
+      </p>
 
       <Card className="space-y-3 p-4">
         <h2 className="font-display text-2xl">Link a card</h2>
@@ -469,6 +466,7 @@ export function NfcPage({ cardId }: { cardId?: string }) {
         );
       })}
     </div>
+    </>
   );
 }
 
