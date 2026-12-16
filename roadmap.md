@@ -366,3 +366,9 @@
 - [x] Applied (migration `0000_lock_org_awards_and_wallet_secrets`): dropped `Org admins manage pop_awards`; dropped all four policies on `organization_wallet_secrets` (server-only now).
 - [x] Email sign-up auto-confirm set explicitly off.
 - [ ] Waits on the auditor: proposed SQL narrowing organisation policies to signed-in users and replacing the `user_owns_email` policy call (in `cannabiscoins-database-tidy-ups-dec16.md`). Written, not run.
+
+## USDC switch-on status (Dec 16 2026, 02:30 UTC)
+- [x] cannabiscoins.com is live at `55906e6` (partner name `cannabiscoins`, site code `cann`, audit fixes).
+- [x] Revised draft terms (`_1`) accepted: no receiving fee, 24-hour re-check window approved.
+- [ ] Waits on TSD Bridge: switch `cannabiscoins` on. Signed nonce check still answers `partner_auth`, same as an unknown name.
+- [ ] Then: re-run the check, one real address request, one declared small deposit.
