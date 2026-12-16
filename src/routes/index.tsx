@@ -132,6 +132,23 @@ function Home() {
             <Button asChild size="lg" variant="outline" className="shrink-0"><Link to="/merchants"><MapPin /> Find stores</Link></Button>
           </div>
         </section>
+        <section className="mx-auto max-w-6xl px-5 py-10 sm:px-8 sm:py-14">
+          <p className="font-mono text-xs uppercase tracking-widest text-primary">Who it's for</p>
+          <h2 className="mt-2 font-display text-3xl font-semibold sm:text-4xl">Both sides of the counter.</h2>
+          <div className="mt-6 grid gap-4 sm:grid-cols-3">
+            {([
+              { to: "/shoppers", title: "Shoppers", body: "Pay at the counter without the ATM detour, and earn POP as you spend.", cta: "How shopping works" },
+              { to: "/for-merchants", title: "Merchants", body: "Take TSD at the register: predictable cost, no chargebacks, less cash on site.", cta: "Accept TSD" },
+              { to: "/about", title: "Our history", body: "From the original 2014 CannabisCoin to a wallet on a stable dollar.", cta: "Read the story" },
+            ] as const).map((c) => (
+              <article key={c.to} className="flex flex-col rounded-2xl border border-border bg-card p-6">
+                <h3 className="font-display text-2xl font-semibold">{c.title}</h3>
+                <p className="mt-2 flex-1 text-sm leading-relaxed text-muted-foreground">{c.body}</p>
+                <Button asChild variant="link" className="mt-4 justify-start px-0"><Link to={c.to}>{c.cta} <ArrowRight /></Link></Button>
+              </article>
+            ))}
+          </div>
+        </section>
       </main>
 
       <SiteFooter />

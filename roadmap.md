@@ -11,6 +11,8 @@
 - [ ] Owner decision: rework giving into a "preferred shopper" route (merchants pay for promotion and we take a cut) or a give-back-to-community requirement. Plumbing untouched until chosen; any split change needs the auditor first.
 - [ ] Still to rename: README, terms/privacy/manifesto wording about giving and events, llms.txt, Google site verification tag, Telegram bot wording; Maps, Search Console and Telegram connections were declined at remix.
 - [ ] Starter TXC gift: this remix has its own new company wallet key; unfunded and untested here.
+- [x] Recovered shopper, merchant and history content from the earlier site as /shoppers, /for-merchants and /about (CAN replaced by TSD; unconfirmed redemption and coin claims removed).
+- [ ] Owner to confirm the NectarPay merchant claims and sign-up link on /for-merchants.
 - [ ] Independent auditor review before publishing this round. cannabiscoins.com already serves the previous release; these domain/site-code edits are preview-only until cleared.
 ## Repeated TSD activity (Dec 12)
 - [x] Read both screenshots: the same shortened +10 TSD ID appears twice; the full ID and receiving address are still unknown, so the specific network credit cannot be confirmed.

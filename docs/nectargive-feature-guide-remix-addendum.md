@@ -132,3 +132,11 @@ December 16, 2026. This addendum supersedes the source wallet's LIVE labels and 
 - Setup and password change show an inline mismatch message as soon as a nonempty confirmation differs; correcting either field clears it. Exact case and spaces still matter. The existing minimums, encryption, approval and lock rules are unchanged.
 - Support check: enter different setup passwords, check the message, reveal each separately, correct confirmation, create an unfunded test wallet, reload to lock it, then reveal/hide and unlock using its password. Never record real passwords or recovery phrases in screenshots.
 - Institution email-link/Honest Money sign-in is untouched. This is a wallet-entry improvement, not password recovery. Independent audit remains required before publication.
+
+
+## December 16 — story pages recovered from the earlier cannabiscoins.com site
+
+- New public pages: **/shoppers**, **/for-merchants** and **/about**, linked from the homepage and the footer. The wallet's store list stays at /merchants.
+- Wording was carried over from the earlier site with the CAN coin replaced by TSD. Removed because they are not true of this wallet or not confirmed: redeeming to USDC, "no mint fee", whole-dollar payments, and loading with USDT, PYUSD, DAI or BNB Chain (the wallet's address takes USDC on Ethereum or Base only).
+- Not yet confirmed with NectarPay, so do not promote beyond the page until they are: "pennies per transfer", no monthly minimums or reserve holds, the one-hour staff training, and that app.nectar-pay.com is the right place for a new merchant to start.
+- Content only: no payment, signing, Give or database change.

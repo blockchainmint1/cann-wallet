@@ -11,8 +11,10 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AuthenticatedRouteImport } from './routes/_authenticated'
+import { Route as AboutRouteImport } from './routes/about'
 import { Route as ArcadeRouteImport } from './routes/arcade'
 import { Route as BridgeReturnRouteImport } from './routes/bridge-return'
+import { Route as ForMerchantsRouteImport } from './routes/for-merchants'
 import { Route as GetTsdRouteImport } from './routes/get-tsd'
 import { Route as GiveRouteImport } from './routes/give'
 import { Route as HelpRouteImport } from './routes/help'
@@ -26,6 +28,7 @@ import { Route as MyPopRouteImport } from './routes/my-pop'
 import { Route as NfcRouteImport } from './routes/nfc'
 import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as SettingsRouteImport } from './routes/settings'
+import { Route as ShoppersRouteImport } from './routes/shoppers'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as SsoRouteImport } from './routes/sso'
 import { Route as TermsRouteImport } from './routes/terms'
@@ -69,6 +72,11 @@ const AuthenticatedRoute = AuthenticatedRouteImport.update({
   id: '/_authenticated',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AboutRoute = AboutRouteImport.update({
+  id: '/about',
+  path: '/about',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ArcadeRoute = ArcadeRouteImport.update({
   id: '/arcade',
   path: '/arcade',
@@ -77,6 +85,11 @@ const ArcadeRoute = ArcadeRouteImport.update({
 const BridgeReturnRoute = BridgeReturnRouteImport.update({
   id: '/bridge-return',
   path: '/bridge-return',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ForMerchantsRoute = ForMerchantsRouteImport.update({
+  id: '/for-merchants',
+  path: '/for-merchants',
   getParentRoute: () => rootRouteImport,
 } as any)
 const GetTsdRoute = GetTsdRouteImport.update({
@@ -142,6 +155,11 @@ const PrivacyRoute = PrivacyRouteImport.update({
 const SettingsRoute = SettingsRouteImport.update({
   id: '/settings',
   path: '/settings',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ShoppersRoute = ShoppersRouteImport.update({
+  id: '/shoppers',
+  path: '/shoppers',
   getParentRoute: () => rootRouteImport,
 } as any)
 const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
@@ -321,8 +339,10 @@ const LovableEmailTransactionalSendRoute =
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/about': typeof AboutRoute
   '/arcade': typeof ArcadeRoute
   '/bridge-return': typeof BridgeReturnRoute
+  '/for-merchants': typeof ForMerchantsRoute
   '/get-tsd': typeof GetTsdRoute
   '/give': typeof GiveRoute
   '/help': typeof HelpRoute
@@ -336,6 +356,7 @@ export interface FileRoutesByFullPath {
   '/nfc': typeof NfcRoute
   '/privacy': typeof PrivacyRoute
   '/settings': typeof SettingsRoute
+  '/shoppers': typeof ShoppersRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/sso': typeof SsoRoute
   '/terms': typeof TermsRoute
@@ -372,8 +393,10 @@ export interface FileRoutesByFullPath {
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/about': typeof AboutRoute
   '/arcade': typeof ArcadeRoute
   '/bridge-return': typeof BridgeReturnRoute
+  '/for-merchants': typeof ForMerchantsRoute
   '/get-tsd': typeof GetTsdRoute
   '/give': typeof GiveRoute
   '/help': typeof HelpRoute
@@ -387,6 +410,7 @@ export interface FileRoutesByTo {
   '/nfc': typeof NfcRoute
   '/privacy': typeof PrivacyRoute
   '/settings': typeof SettingsRoute
+  '/shoppers': typeof ShoppersRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/sso': typeof SsoRoute
   '/terms': typeof TermsRoute
@@ -425,8 +449,10 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/_authenticated': typeof AuthenticatedRouteWithChildren
+  '/about': typeof AboutRoute
   '/arcade': typeof ArcadeRoute
   '/bridge-return': typeof BridgeReturnRoute
+  '/for-merchants': typeof ForMerchantsRoute
   '/get-tsd': typeof GetTsdRoute
   '/give': typeof GiveRoute
   '/help': typeof HelpRoute
@@ -440,6 +466,7 @@ export interface FileRoutesById {
   '/nfc': typeof NfcRoute
   '/privacy': typeof PrivacyRoute
   '/settings': typeof SettingsRoute
+  '/shoppers': typeof ShoppersRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/sso': typeof SsoRoute
   '/terms': typeof TermsRoute
@@ -478,8 +505,10 @@ export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/about'
     | '/arcade'
     | '/bridge-return'
+    | '/for-merchants'
     | '/get-tsd'
     | '/give'
     | '/help'
@@ -493,6 +522,7 @@ export interface FileRouteTypes {
     | '/nfc'
     | '/privacy'
     | '/settings'
+    | '/shoppers'
     | '/sitemap.xml'
     | '/sso'
     | '/terms'
@@ -529,8 +559,10 @@ export interface FileRouteTypes {
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/about'
     | '/arcade'
     | '/bridge-return'
+    | '/for-merchants'
     | '/get-tsd'
     | '/give'
     | '/help'
@@ -544,6 +576,7 @@ export interface FileRouteTypes {
     | '/nfc'
     | '/privacy'
     | '/settings'
+    | '/shoppers'
     | '/sitemap.xml'
     | '/sso'
     | '/terms'
@@ -581,8 +614,10 @@ export interface FileRouteTypes {
     | '__root__'
     | '/'
     | '/_authenticated'
+    | '/about'
     | '/arcade'
     | '/bridge-return'
+    | '/for-merchants'
     | '/get-tsd'
     | '/give'
     | '/help'
@@ -596,6 +631,7 @@ export interface FileRouteTypes {
     | '/nfc'
     | '/privacy'
     | '/settings'
+    | '/shoppers'
     | '/sitemap.xml'
     | '/sso'
     | '/terms'
@@ -634,8 +670,10 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AuthenticatedRoute: typeof AuthenticatedRouteWithChildren
+  AboutRoute: typeof AboutRoute
   ArcadeRoute: typeof ArcadeRoute
   BridgeReturnRoute: typeof BridgeReturnRoute
+  ForMerchantsRoute: typeof ForMerchantsRoute
   GetTsdRoute: typeof GetTsdRoute
   GiveRoute: typeof GiveRoute
   HelpRoute: typeof HelpRoute
@@ -649,6 +687,7 @@ export interface RootRouteChildren {
   NfcRoute: typeof NfcRoute
   PrivacyRoute: typeof PrivacyRoute
   SettingsRoute: typeof SettingsRoute
+  ShoppersRoute: typeof ShoppersRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   SsoRoute: typeof SsoRoute
   TermsRoute: typeof TermsRoute
@@ -696,6 +735,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/about': {
+      id: '/about'
+      path: '/about'
+      fullPath: '/about'
+      preLoaderRoute: typeof AboutRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/arcade': {
       id: '/arcade'
       path: '/arcade'
@@ -708,6 +754,13 @@ declare module '@tanstack/react-router' {
       path: '/bridge-return'
       fullPath: '/bridge-return'
       preLoaderRoute: typeof BridgeReturnRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/for-merchants': {
+      id: '/for-merchants'
+      path: '/for-merchants'
+      fullPath: '/for-merchants'
+      preLoaderRoute: typeof ForMerchantsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/get-tsd': {
@@ -799,6 +852,13 @@ declare module '@tanstack/react-router' {
       path: '/settings'
       fullPath: '/settings'
       preLoaderRoute: typeof SettingsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/shoppers': {
+      id: '/shoppers'
+      path: '/shoppers'
+      fullPath: '/shoppers'
+      preLoaderRoute: typeof ShoppersRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/sitemap.xml': {
@@ -1065,8 +1125,10 @@ const AuthenticatedRouteWithChildren = AuthenticatedRoute._addFileChildren(
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AuthenticatedRoute: AuthenticatedRouteWithChildren,
+  AboutRoute: AboutRoute,
   ArcadeRoute: ArcadeRoute,
   BridgeReturnRoute: BridgeReturnRoute,
+  ForMerchantsRoute: ForMerchantsRoute,
   GetTsdRoute: GetTsdRoute,
   GiveRoute: GiveRoute,
   HelpRoute: HelpRoute,
@@ -1080,6 +1142,7 @@ const rootRouteChildren: RootRouteChildren = {
   NfcRoute: NfcRoute,
   PrivacyRoute: PrivacyRoute,
   SettingsRoute: SettingsRoute,
+  ShoppersRoute: ShoppersRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
   SsoRoute: SsoRoute,
   TermsRoute: TermsRoute,

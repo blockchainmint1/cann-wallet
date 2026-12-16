@@ -28,7 +28,10 @@ export function SiteFooter() {
           Part of the{" "}
           <a href="https://honest.money" target="_blank" rel="noopener noreferrer" className="text-primary underline-offset-4 hover:underline">honest.money ecosystem</a>
         </p>
-        <nav aria-label="Legal" className="flex flex-wrap gap-x-5 gap-y-2">
+        <nav aria-label="Site" className="flex flex-wrap gap-x-5 gap-y-2">
+          <Link to="/about" className="hover:text-foreground">About</Link>
+          <Link to="/shoppers" className="hover:text-foreground">Shoppers</Link>
+          <Link to="/for-merchants" className="hover:text-foreground">Merchants</Link>
           <Link to="/events" className="hover:text-foreground">Events</Link>
           <Link to="/terms" className="hover:text-foreground">Terms</Link>
           <Link to="/privacy" className="hover:text-foreground">Privacy</Link>
