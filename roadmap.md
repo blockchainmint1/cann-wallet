@@ -5,7 +5,8 @@
 - [x] Wider check of every place a saved wallet could be lost: setup and restore now refuse to write over a wallet already saved (password change excepted), and a damaged saved wallet shows the unlock screen instead of fresh setup. Read and found fine: wallet page, homepage button, Settings, POP, Get TSD, Tap to Pay pages, both confirmed "remove wallet" actions, the update-reload step and the offline page. 430 tests across 57 files pass.
 - [x] Bobby confirmed it starts over every time he opens the icon, not just the first installation.
 - [x] Three page-close/reopen cycles retained a disposable encrypted vault and showed Unlock in Chromium with iPhone user agent and standalone flag. This does not test actual iOS storage or phone process termination.
-- [ ] Identify the actual reopened screen (fresh setup, unlock, or homepage); question sent to Bobby. Repeated data loss remains unresolved; do not claim the earlier durability request fixes it.
+- [x] Bobby confirmed the reopened screen is Create or restore, after completing setup inside the icon itself. First-install Safari/icon separation does not explain this report.
+- [ ] Repeated data loss remains unresolved; needs independent review and a real-iPhone check of the safeguard. Do not claim the earlier durability request fixes it.
 - [ ] Optional, needs auditor design first: a one-tap "move my wallet into the icon" transfer.
 
 ## TSD-only Send and repeat payments (Dec 16 2026)
@@ -436,6 +437,6 @@
 ## iPhone icon asks to set up again (Dec 16 2026, 17:45 UTC)
 - [x] Bobby: reopening the icon shows Create or restore. No code path erases the wallet; HME Wallet (f924db9e) has no fix for it; three reopenings in a test browser keep the wallet. Cause not confirmed.
 - [x] Safeguard in preview: second on-device copy of the encrypted wallet (IndexedDB), restored only into an empty slot, never after removal; 6 tests plus a browser check.
-- [ ] Waits on Bobby: was setup completed inside the icon, in Safari, or through Honest Money sign-in? Decides whether the cause is separate Safari/icon storage, the sign-in sheet, or the phone emptying storage.
+- [x] Dec 16, 17:55 UTC: Bobby confirmed setup was completed inside the icon, then closing and reopening offered Create or restore. This rules out a wallet made only in Safari as the explanation; it does not establish why the saved wallet becomes unavailable.
 - [ ] Waits on the auditor (storage change), then publish, then a real iPhone check. Live site is still `990337c`, without any of the iPhone changes.
 - [ ] Not built: one-tap Safari-to-icon wallet move (needs an audited design).
