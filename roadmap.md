@@ -379,3 +379,10 @@
 - [x] Seeds' public TSD seller list answers live (one seller) and our reader accepts it; Seeds' buy screen now reads `to` and `app` (Seeds commit `36ff95c`, read only).
 - [x] Found: live cannabiscoins.com (`55906e6`) still shows "list can't be shown" while the preview shows the seller. Likely cause: the server read used `redirect: "error"`, which the published runtime refuses. Changed to `"manual"` and added a warning log. Not confirmed until published.
 - [ ] After publish: confirm the seller shows on live /get-tsd; then one small real purchase with an unlocked wallet, confirming "Coins go to" shows the wallet's address.
+
+## Published `334ab68` (Dec 16 2026, 02:45 UTC)
+- [x] Auditor cleared `4cf218e` and `334ab68`; published. Live homepage carries `data-commit-sha="334ab68…"`.
+- [x] Live /get-tsd at phone width shows the Seeds seller (Cory); the redirect-mode fix was the cause.
+- [ ] Tell TSD Bridge the pop-perks-passport removal is live so it can switch `cannabiscoins` on; then re-run the signed check and the declared deposit.
+- [ ] One small real Seeds purchase from an unlocked wallet (confirm "Coins go to").
+- [ ] Optional, with a later change: limit the localhost return origin to development builds.
