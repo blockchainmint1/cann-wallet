@@ -26,6 +26,7 @@ describe("Bridge identity-check return address", () => {
   });
   it("accepts only our own lovable.app addresses, not anyone's", () => {
     expect(() => allowedReturnUrl("https://someone-else.lovable.app/bridge-return")).toThrow();
+    expect(() => allowedReturnUrl("https://pop-perks-passport.lovable.app/bridge-return")).toThrow();
     expect(allowedReturnUrl("https://id-preview--1bbff9b0-9fcd-4b46-8211-734c1738bc17.lovable.app/bridge-return")).toContain("/bridge-return");
   });
   it("refuses links that are not Bridge's", () => {

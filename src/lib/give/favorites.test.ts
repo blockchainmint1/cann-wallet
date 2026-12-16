@@ -63,6 +63,7 @@ describe("scanning a cause's code", () => {
   });
   it("ignores look-alike sites, other pages and non-https codes", () => {
     expect(causeTextFromScan("https://cannabiscoins.com.evil.com/#monsonchurch")).toBeNull();
+    expect(causeTextFromScan("https://pop-perks-passport.lovable.app/#monsonchurch")).toBeNull();
     expect(causeTextFromScan("http://cannabiscoins.com/#monsonchurch")).toBeNull();
     expect(causeTextFromScan("https://cannabiscoins.com/settings#monsonchurch")).toBeNull();
     expect(parseScan("https://attacker.com/#monsonchurch").kind).toBe("unknown");

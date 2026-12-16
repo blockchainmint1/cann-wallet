@@ -372,3 +372,5 @@
 - [x] Revised draft terms (`_1`) accepted: no receiving fee, 24-hour re-check window approved.
 - [ ] Waits on TSD Bridge: switch `cannabiscoins` on. Signed nonce check still answers `partner_auth`, same as an unknown name.
 - [ ] Then: re-run the check, one real address request, one declared small deposit.
+- [x] Removed `pop-perks-passport.lovable.app` (another project's address) from identity-check return origins and scanned cause-code hosts; tests refuse it. TSD Bridge requires this published before it switches receiving on.
+- [ ] Publish this correction (after our auditor), then tell TSD Bridge.

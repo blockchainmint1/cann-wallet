@@ -67,7 +67,7 @@ export function captureGiveLink(): boolean {
 }
 
 /** Hosts whose printed or shared cause codes the camera accepts. */
-const CAUSE_CODE_HOSTS = new Set(["cannabiscoins.com", "pop-perks-passport.lovable.app"]);
+const CAUSE_CODE_HOSTS = new Set(["cannabiscoins.com"]);
 export const GIVE_LINK_EVENT = "nectargive:give-link";
 
 /** The cause name in a scanned cause code (this wallet's own https link with a #name), else null. */
