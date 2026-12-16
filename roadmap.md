@@ -1,4 +1,9 @@
 # Roadmap
+## Incoming TSD waiting for confirmation (Dec 16 2026)
+- [x] Show unconfirmed incoming TSD near the wallet balance as a calm “TSD on the way” notice with the amount and a clear explanation; keep it separate from spendable balance so a P2P wait does not scare buyers. This directly covers Bobby's report that history says received but the top balance has not updated.
+- [x] Use the explorer's existing combined mempool/confirmed activity; refresh quietly every 30 seconds while visible (15 seconds while pending) and when returning to the wallet, so a confirmed receipt and the top balance cannot remain stale after a refresh race. The separate `/txs/mempool` path was checked and is not supported by this explorer, so it is not used.
+- [x] 417 tests across 54 files pass; controlled phone and desktop checks show +25 TSD pending with available balance 0.00, then automatic removal of the notice and balance 25.00 after confirmation. Feature guide v33 and auditor handoff prepared. Not published pending independent review.
+
 ## CannabisCoins Wallet remix (Dec 15)
 - [x] Owner chose the name CannabisCoins Wallet; cannabis look applied (colors, type, leaf logo, app icons, homepage, visible name across screens and emails). Payment, signing and Give logic untouched.
 - [x] Get TSD page (/get-tsd) and menu tab: USDC address entry plus Seeds TSD sellers list (display only, falls back to a link to Seeds). 404 tests across 52 files pass; phone and desktop checked.

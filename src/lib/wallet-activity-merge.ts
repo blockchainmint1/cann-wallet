@@ -26,3 +26,13 @@ export function mergeWalletActivity<T extends ActivityRow>(groups: readonly (rea
   }
   return [...unique.values()].sort((a, b) => (b.time ?? 0) - (a.time ?? 0));
 }
+
+/** Incoming TSD still waiting for network confirmation; never part of spendable balance. */
+export function pendingIncomingTsd(txs: readonly ActivityRow[]): number {
+  const total = txs.reduce((sum, tx) => (
+    !tx.confirmed && tx.direction === "in" && tx.token?.symbol === "TSD"
+      ? sum + tx.token.amount
+      : sum
+  ), 0);
+  return Math.round((total + Number.EPSILON) * 100) / 100;
+}

@@ -47,7 +47,7 @@ import {
   getBiometricStatus,
 } from "@/lib/native/biometric";
 import { getAddressChainSummary } from "@/lib/chain-public.functions";
-import { mergeWalletActivity } from "@/lib/wallet-activity-merge";
+import { mergeWalletActivity, pendingIncomingTsd } from "@/lib/wallet-activity-merge";
 import {
   getAddressActivity,
   getAddressRewards,
@@ -152,9 +152,9 @@ export function WalletDashboard() {
     setBackupChecked(true);
   }, []);
 
-  const refresh = useCallback(async () => {
+  const refresh = useCallback(async (quiet = false) => {
     if (!address) return;
-    setLoading(true);
+    if (!quiet) setLoading(true);
     // Older seeds hold funds on the pre-SLIP-44 path, so read both addresses
     // and show one combined balance.
     const addresses = legacyAddress ? [address, legacyAddress] : [address];
@@ -191,7 +191,7 @@ export function WalletDashboard() {
     } catch (e) {
       console.error("[wallet] refresh failed", e);
     } finally {
-      setLoading(false);
+      if (!quiet) setLoading(false);
     }
   }, [address, legacyAddress, fetchSummary, fetchActivity, fetchRewards]);
 
@@ -332,6 +332,26 @@ export function WalletDashboard() {
     }
   }
 
+  const pendingTsd = pendingIncomingTsd(txs);
+
+  // Returning from Seeds should reveal a newly released payment without a manual refresh.
+  useEffect(() => {
+    const onVisible = () => {
+      if (document.visibilityState === "visible") void refresh(true);
+    };
+    document.addEventListener("visibilitychange", onVisible);
+    return () => document.removeEventListener("visibilitychange", onVisible);
+  }, [refresh]);
+
+  // Catch the release and the later confirmation, including a balance read that raced a new block.
+  const refreshDelay = pendingTsd > 0 ? 15_000 : 30_000;
+  useEffect(() => {
+    const timer = window.setInterval(() => {
+      if (document.visibilityState === "visible") void refresh(true);
+    }, refreshDelay);
+    return () => window.clearInterval(timer);
+  }, [refreshDelay, refresh]);
+
   const shownTx = showAllTx ? txs : txs.slice(0, 5);
 
   return (
@@ -373,7 +393,7 @@ export function WalletDashboard() {
         <Card className="relative overflow-hidden border-white/12 bg-white/5 p-6 text-center backdrop-blur-xl">
           <button
             type="button"
-            onClick={refresh}
+            onClick={() => void refresh()}
             disabled={loading}
             aria-label="Refresh balance"
             className="absolute right-3 top-3 rounded-full p-2 text-muted-foreground transition hover:text-foreground"
@@ -382,7 +402,7 @@ export function WalletDashboard() {
           </button>
           <img src={logo} alt="" aria-hidden className="mx-auto h-12 w-12 object-contain" />
           <p className="mt-3 font-mono text-xs uppercase tracking-[0.3em] text-muted-foreground">
-            Total balance
+            Available balance
           </p>
           <p className="font-display text-6xl font-bold leading-none">
             {loading && tsd === null ? "—" : (tsd ?? 0).toFixed(2)}
@@ -390,6 +410,23 @@ export function WalletDashboard() {
           <p className="mt-1 font-mono text-[11px] uppercase tracking-widest text-muted-foreground">
             Texas Stable Dollar
           </p>
+          {pendingTsd > 0 && (
+            <div role="status" aria-live="polite" className="mt-5 rounded-2xl border border-primary/25 bg-primary/10 px-4 py-3 text-left">
+              <div className="flex items-start gap-3">
+                <span className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-primary/15 text-primary">
+                  <ArrowDownLeft className="h-4 w-4" />
+                </span>
+                <div className="min-w-0">
+                  <p className="font-display text-lg font-semibold text-primary">
+                    +{pendingTsd.toFixed(2)} TSD on the way
+                  </p>
+                  <p className="mt-1 text-xs leading-relaxed text-muted-foreground">
+                    The network is confirming your payment. You don’t need to do anything — it will move into your available balance when confirmed.
+                  </p>
+                </div>
+              </div>
+            </div>
+          )}
         </Card>
 
         {/* Send / receive */}

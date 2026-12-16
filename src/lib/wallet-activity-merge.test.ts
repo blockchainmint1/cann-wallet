@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { WalletTx } from "./wallet-activity.functions";
-import { mergeWalletActivity } from "./wallet-activity-merge";
+import { mergeWalletActivity, pendingIncomingTsd } from "./wallet-activity-merge";
 
 const received: WalletTx = {
   txid: "2d0aba0bf1" + "0".repeat(54), time: 100, confirmed: true,
@@ -47,5 +47,28 @@ describe("combined wallet activity", () => {
     const undated = { ...received, txid: "undated", time: null };
     expect(mergeWalletActivity([[undated, received], [newer, received]])).toEqual([newer, received, undated]);
     expect(mergeWalletActivity([])).toEqual([]);
+  });
+});
+
+describe("incoming TSD waiting for confirmation", () => {
+  it("counts an unconfirmed incoming TSD payment", () => {
+    const pending = { ...received, confirmed: false, time: null };
+    expect(pendingIncomingTsd([pending])).toBe(10);
+  });
+  it("does not count confirmed, outgoing, native-coin or other-token activity", () => {
+    const outgoing = { ...received, confirmed: false, direction: "out" as const };
+    const pop = { ...received, confirmed: false, token: { symbol: "POP", propertyId: 37, amount: 10 } };
+    const native = { ...received, confirmed: false, token: null };
+    expect(pendingIncomingTsd([received, outgoing, pop, native])).toBe(0);
+  });
+  it("adds separate pending payments and rounds their display total to cents", () => {
+    const first = { ...received, confirmed: false, time: null, token: { symbol: "TSD", propertyId: 39, amount: 10.01 } };
+    const second = { ...received, txid: "second", confirmed: false, time: null, token: { symbol: "TSD", propertyId: 39, amount: 0.02 } };
+    expect(pendingIncomingTsd([first, second])).toBe(10.03);
+  });
+  it("uses the merged shares when one pending transaction pays both wallet addresses", () => {
+    const main = { ...received, account: "Tmain", confirmed: false, token: { symbol: "TSD", propertyId: 39, amount: 9 } };
+    const legacy = { ...received, account: "Tlegacy", confirmed: false, token: { symbol: "TSD", propertyId: 39, amount: 1 } };
+    expect(pendingIncomingTsd(mergeWalletActivity([[main], [legacy]]))).toBe(10);
   });
 });
