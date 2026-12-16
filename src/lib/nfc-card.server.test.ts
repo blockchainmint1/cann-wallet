@@ -23,6 +23,14 @@ describe("NFC card service", () => {
     expect(pocketAddress(m, 0)).not.toBe(pocketAddress(m, 1));
   });
 
+  it("never passes internal error text to the terminal or Telegram", () => {
+    expect(s.cardFailReason(new Error("rpc sendrawtransaction: http://10.0.0.5:8332 refused"))).toBe("Payment couldn't be sent — try again");
+    expect(s.cardFailReason(new Error("utxo fetch http 502"))).toBe("Payment couldn't be sent — try again");
+    expect(s.cardFailReason("boom")).toBe("Payment couldn't be sent — try again");
+    expect(s.cardFailReason(new Error("This address has no TXC to pay the network fee."))).toBe("Card has no TXC for the network fee");
+    expect(s.cardFailReason(new Error("Not enough TSD"))).toBe("Card balance is too low");
+  });
+
   it("card id ignores separators and case", async () => {
     expect(await s.hashUid("04:a1:b2:c3")).toBe(await s.hashUid("04A1B2C3"));
   });

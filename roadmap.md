@@ -353,3 +353,10 @@
 - [ ] Waits on Seeds: accept `to` on its buy screen, show it, pass it as `buyerAddress` (request in Files). Do not publish our side's wording until Seeds honours it.
 - [ ] Waits on Seeds' auditor: public seller list (Seeds commit `165aa0a`) published.
 - [ ] After both: one small real purchase, confirm "Coins go to" shows the wallet address and TSD arrives; check the unlocked view on a phone.
+
+## Auditor re-check of `db5da6c` (Dec 16 2026)
+- [x] Failed card payments return a plain reason (`cardFailReason`); raw error stays in the server log.
+- [x] Live database evidence: row-level security on, zero policies on `nfc_wallet_telegram` and `game_plays`; all three `reward_ledger` triggers installed and enabled; no public table without row-level security.
+- [ ] Owner: check GitHub Actions run history for "Generate Android Keystore" in the CryptoPOP source repo (file existed Aug 1 – Oct 27 2026). Not visible from here.
+- [ ] Offered, not built: a written schema reference (tables, policies, triggers, functions) for the auditor, since this remix has no migration files.
+- [ ] Waits on NectarPay: timestamp on the rewards notice.

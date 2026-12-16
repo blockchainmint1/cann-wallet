@@ -223,8 +223,20 @@ export async function executePayment(
     return { status: "sent", txid };
   } catch (e) {
     console.error("[nfc pay]", e);
-    return fail(e instanceof Error ? e.message : "Payment failed");
+    return fail(cardFailReason(e));
   }
+}
+
+/**
+ * Plain reason for a failed tap. The raw error stays in the server log only:
+ * it can name internal services, and this text goes to the store's terminal,
+ * the owner's Telegram and the saved payment record.
+ */
+export function cardFailReason(e: unknown): string {
+  const m = e instanceof Error ? e.message : "";
+  if (/network fee/i.test(m)) return "Card has no TXC for the network fee";
+  if (/Insufficient|Not enough/i.test(m)) return "Card balance is too low";
+  return "Payment couldn't be sent — try again";
 }
 
 /**
