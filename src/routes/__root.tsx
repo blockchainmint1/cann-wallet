@@ -1,4 +1,5 @@
 import { useEffect } from "react";
+import { hmeRef } from "@/lib/hme";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import {
   Outlet,
@@ -136,6 +137,8 @@ function RootComponent() {
   useEcosystemSites();
 
   useEffect(() => {
+    // Remember an Honest Money referral code from whichever page the visitor lands on.
+    hmeRef();
     void initNativeShell();
     void import("@/lib/pwa-register").then((m) => m.registerOfflineSupport());
   }, []);

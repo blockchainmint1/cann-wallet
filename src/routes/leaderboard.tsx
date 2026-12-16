@@ -162,13 +162,8 @@ function PopPage() {
     };
   }, [address, fetchRewards]);
 
-  // Read the site address only after the page is live in the browser, so the
-  // server render never touches `window`.
-  const [origin, setOrigin] = useState("");
-  useEffect(() => setOrigin(window.location.origin), []);
-  const inviteLink = hasHme
-    ? affiliate.data?.links?.walletLink ?? ""
-    : address && origin ? `${origin}/?ref=${address}` : "";
+  // Only a verified Honest Money code is a referral link; a wallet address tracks nothing.
+  const inviteLink = hasHme ? affiliate.data?.links?.walletLink ?? "" : "";
 
   const copyInvite = async () => {
     if (!inviteLink) return;
@@ -477,7 +472,7 @@ function PopPage() {
                     ? "Checking your Honest Money affiliate link…"
                     : hasHme
                       ? "Your Honest Money affiliate link is temporarily unavailable."
-                      : "Your invite link appears once your wallet is set up."}
+                      : "Your invite link comes from your Honest Money account. Sign in to get it."}
                 </p>
               )}
               {hasHme && affiliate.data?.links ? (

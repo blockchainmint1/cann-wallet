@@ -386,3 +386,10 @@
 - [ ] Tell TSD Bridge the pop-perks-passport removal is live so it can switch `cannabiscoins` on; then re-run the signed check and the declared deposit.
 - [ ] One small real Seeds purchase from an unlocked wallet (confirm "Coins go to").
 - [ ] Optional, with a later change: limit the localhost return origin to development builds.
+
+## Referral links (Dec 16 2026, 03:20 UTC)
+- [x] Invite code is remembered from any landing page (own 30-day cookie, no remote script) and sent with the first Honest Money sign-in; wallet addresses refused as codes.
+- [x] Refer card shows a link to Honest Money members only (Bobby's choice); wallet-address link removed.
+- [ ] Waits on the auditor, then publish.
+- [ ] Waits on Honest Money: forward `?to=https://cannabiscoins.com/` (currently lands on the hub); allow site `cann` to look up a member's code (currently 401).
+- [ ] Then: one real member link end to end; view the Refer card with an unlocked wallet.

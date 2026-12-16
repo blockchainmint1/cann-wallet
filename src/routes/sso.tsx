@@ -4,6 +4,7 @@ import { Loader2 } from "lucide-react";
 import { useServerFn } from "@tanstack/react-start";
 import { supabase } from "@/integrations/supabase/client";
 import { exchangeHmeTicket } from "@/lib/hme.functions";
+import { hmeRef } from "@/lib/hme";
 
 export const Route = createFileRoute("/sso")({
   ssr: false,
@@ -39,7 +40,8 @@ function SsoPage() {
     let done = false;
     (async () => {
       try {
-        const res = await exchange({ data: { token } });
+        const ref = hmeRef();
+        const res = await exchange({ data: ref ? { token, ref } : { token } });
         const { error: e } = await supabase.auth.verifyOtp({ token_hash: res.tokenHash, type: "magiclink" });
         if (e) throw e;
         if (done) return;

@@ -17,7 +17,11 @@ export const getMyHmeAffiliate = createServerFn({ method: "POST" })
  * app. The browser then calls verifyOtp({ token_hash, type: "magiclink" }).
  */
 export const exchangeHmeTicket = createServerFn({ method: "POST" })
-  .inputValidator((d: unknown) => z.object({ token: z.string().min(10).max(4000) }).parse(d))
+  .inputValidator((d: unknown) => z.object({
+    token: z.string().min(10).max(4000),
+    // Attribution hint only: never used for identity, sign-in or rewards here.
+    ref: z.string().regex(/^[a-z0-9_-]{1,40}$/).optional(),
+  }).parse(d))
   .handler(async ({ data }) => {
     const { verifyHmeTicket, sendHubEvent } = await import("./hme.server");
     const ticket = await verifyHmeTicket(data.token);
@@ -73,7 +77,10 @@ export const exchangeHmeTicket = createServerFn({ method: "POST" })
       { app_metadata: { ...link.user.app_metadata, hme_member_id: ticket.minerId } });
     if (metadataError) throw new Error("sign_in_failed");
 
-    void sendHubEvent({ event: "service_used", member_id: ticket.minerId, metadata: { action: "sso_login" } });
+    const ref = data.ref ?? null;
+    // First time this member connects the wallet: tell Honest Money who sent them.
+    if (!identity) void sendHubEvent({ event: "wallet_download", member_id: ticket.minerId, ref, metadata: { platform: "web" } });
+    void sendHubEvent({ event: "service_used", member_id: ticket.minerId, ref, metadata: { action: "sso_login" } });
 
     return { tokenHash: link.properties.hashed_token, email, redirect: ticket.redirect ?? null };
   });

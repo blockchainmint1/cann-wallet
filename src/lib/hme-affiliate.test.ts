@@ -1,5 +1,6 @@
 import { afterEach, expect, it, vi } from "vitest";
 import { hmeAffiliateLinks } from "./hme-affiliate";
+import { cleanHmeRef } from "./hme";
 import { fetchHmeAffiliate } from "./hme-affiliate.server";
 
 const member = "11111111-1111-4111-8111-111111111111";
@@ -39,4 +40,8 @@ it("refuses unavailable partner lookups instead of inventing an HME link", async
   vi.stubEnv("HME_ECOSYSTEM", "test-only-key");
   vi.stubGlobal("fetch", vi.fn().mockResolvedValue(new Response(null, { status: 401 })));
   expect(await fetchHmeAffiliate(member)).toEqual({ status: "unavailable", links: null });
+});
+it("keeps only Honest Money codes as a visitor's referral, never a wallet address or URL", () => {
+  expect(cleanHmeRef("Member-Test")).toBe("member-test");
+  for (const bad of [null, "", "https://evil.test", "a b", "a".repeat(41), "TfxPG4QRPJQHLwhFVc7mZq3nK8sYt2Dab1"]) expect(cleanHmeRef(bad)).toBeNull();
 });
