@@ -25,6 +25,7 @@ import {
   deleteVault,
   hasVault,
   loadSession,
+  recoverVaultFromMirror,
   touchSession,
   unlockVault,
   vaultMeta,
@@ -74,9 +75,15 @@ export function WalletProvider({ children }: { children: ReactNode }) {
   }, []);
 
   useEffect(() => {
-    refresh();
-    // A saved wallet should not be treated as clearable website data.
-    if (hasVault()) void requestDurableStorage();
+    let live = true;
+    // If the phone emptied one of the two on-device stores, put the wallet back before choosing a screen.
+    void recoverVaultFromMirror().finally(() => {
+      if (!live) return;
+      refresh();
+      // A saved wallet should not be treated as clearable website data.
+      if (hasVault()) void requestDurableStorage();
+    });
+    return () => { live = false; };
   }, [refresh]);
 
   const unlock = useCallback(async (password: string) => {

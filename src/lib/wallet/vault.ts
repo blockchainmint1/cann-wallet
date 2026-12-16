@@ -8,6 +8,7 @@
 import { generateMnemonic, validateMnemonic } from "@scure/bip39";
 import { wordlist } from "@scure/bip39/wordlists/english.js";
 import { encryptJson, decryptJson, type EncryptedBlob } from "./crypto";
+import { vaultMirror } from "./vault-mirror";
 
 const VAULT_KEY = "cryptopop.wallet.vault.v1";
 const SESSION_KEY = "cryptopop.wallet.session.v1";
@@ -16,6 +17,55 @@ const BACKUP_KEY = "cryptopop.wallet.backed-up.v1";
 const LEGACY_MNEMONIC_KEY = "cryptopop:mnemonic";
 /** Face ID / fingerprint copy of the vault (see passkey-unlock.ts). */
 export const PASSKEY_KEY = "cryptopop.wallet.passkey.v1";
+/** Set when the owner removes the wallet, so the second copy can never bring it back. */
+const REMOVED_KEY = "cryptopop.wallet.removed.v1";
+
+function isStoredVault(raw: string): boolean {
+  try {
+    return typeof (JSON.parse(raw) as StoredVault)?.blob?.ct === "string";
+  } catch {
+    return false;
+  }
+}
+
+/** Save the encrypted wallet in both on-device stores. */
+async function writeVault(stored: StoredVault): Promise<void> {
+  const raw = JSON.stringify(stored);
+  localStorage.setItem(VAULT_KEY, raw);
+  localStorage.removeItem(REMOVED_KEY);
+  try { await vaultMirror().put(raw); } catch { /* second copy is best effort */ }
+}
+
+/**
+ * Run once before deciding "wallet or no wallet". If the phone emptied the
+ * main store but the second copy survived, put the same encrypted wallet back
+ * (it still needs the password). Never overwrites anything already saved, and
+ * never brings back a wallet the owner removed. True when a wallet was restored.
+ */
+export async function recoverVaultFromMirror(): Promise<boolean> {
+  if (typeof window === "undefined") return false;
+  try {
+    const m = vaultMirror();
+    if (localStorage.getItem(REMOVED_KEY) !== null) {
+      await m.remove();
+      return false;
+    }
+    const current = localStorage.getItem(VAULT_KEY);
+    if (current !== null) {
+      // Keep the second copy equal to the saved wallet (also covers wallets made before it existed).
+      if (isStoredVault(current) && (await m.get()) !== current) await m.put(current);
+      return false;
+    }
+    const copy = await m.get();
+    if (!copy || !isStoredVault(copy)) return false;
+    // Re-check: nothing may have been saved while we were reading.
+    if (localStorage.getItem(VAULT_KEY) !== null || localStorage.getItem(REMOVED_KEY) !== null) return false;
+    localStorage.setItem(VAULT_KEY, copy);
+    return true;
+  } catch {
+    return false;
+  }
+}
 
 /** Best effort: tell the phone's password manager to hide a passkey we no longer use. */
 export function signalForgottenPasskey(rpId: string, credentialId: string): void {
@@ -99,6 +149,8 @@ export function vaultMeta(): VaultMeta | null {
 export function deleteVault(): void {
   if (typeof window === "undefined") return;
   localStorage.removeItem(VAULT_KEY);
+  try { localStorage.setItem(REMOVED_KEY, new Date().toISOString()); } catch { /* storage unavailable */ }
+  void vaultMirror().remove().catch(() => undefined);
   localStorage.removeItem(BACKUP_KEY);
   localStorage.removeItem(LEGACY_MNEMONIC_KEY);
   clearPasskeyRecord();
@@ -165,10 +217,7 @@ export async function createVault(
   if (opts.approval === "passkey") payload.approval = "passkey";
   const blob = await encryptJson(payload, password);
   clearPasskeyRecord();
-  localStorage.setItem(
-    VAULT_KEY,
-    JSON.stringify({ blob, meta: { origin, createdAt: payload.createdAt } } satisfies StoredVault),
-  );
+  await writeVault({ blob, meta: { origin, createdAt: payload.createdAt } });
   localStorage.removeItem(LEGACY_MNEMONIC_KEY);
   // A coin-backed wallet is backed up by definition — the coin IS the backup.
   if (origin === "coin") markBackedUp();
@@ -215,7 +264,7 @@ export async function setVaultApproval(
   const payload: VaultPayload = { mnemonic: normalizeMnemonic(current.mnemonic), origin: current.origin, createdAt: current.createdAt };
   if (approval) payload.approval = approval;
   const blob = await encryptJson(payload, password);
-  localStorage.setItem(VAULT_KEY, JSON.stringify({ blob, meta: stored.meta } satisfies StoredVault));
+  await writeVault({ blob, meta: stored.meta });
   cacheSession(payload);
   return { payload, ct: blob.ct };
 }

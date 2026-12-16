@@ -432,3 +432,10 @@
 - [ ] Audit follow-ups (non-blocking): show the token network's own amount, sender and recipient for confirmed rows; watch node load from the extra lookups.
 - [ ] Not yet seen: a real waiting P2P payment end to end.
 - [ ] Keep the published site off the pending-TSD change until that fix is reviewed. `6609082` (header) and `8a17dc7` (referral) are cleared.
+
+## iPhone icon asks to set up again (Dec 16 2026, 17:45 UTC)
+- [x] Bobby: reopening the icon shows Create or restore. No code path erases the wallet; HME Wallet (f924db9e) has no fix for it; three reopenings in a test browser keep the wallet. Cause not confirmed.
+- [x] Safeguard in preview: second on-device copy of the encrypted wallet (IndexedDB), restored only into an empty slot, never after removal; 6 tests plus a browser check.
+- [ ] Waits on Bobby: was setup completed inside the icon, in Safari, or through Honest Money sign-in? Decides whether the cause is separate Safari/icon storage, the sign-in sheet, or the phone emptying storage.
+- [ ] Waits on the auditor (storage change), then publish, then a real iPhone check. Live site is still `990337c`, without any of the iPhone changes.
+- [ ] Not built: one-tap Safari-to-icon wallet move (needs an audited design).
