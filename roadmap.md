@@ -1,4 +1,11 @@
 # Roadmap
+## TSD-only Send and repeat payments (Dec 16 2026)
+- [x] Bobby reports real P2P, TSD sending, Bridge delivery/USDC deposits, and live balance updates working. These are owner-reported tests, not independently repeated here. Rewards and starter coin gift remain for Bobby to test; real card acceptance and NectarPay timestamp remain open.
+- [x] Remove the TXC payment choice; reject TXC requests instead of converting them to TSD. TXC still covers fees.
+- [x] Clear completed receipts and payment fields on Done, close, and fresh open.
+- [x] Two consecutive locally signed, simulated TSD payments, Done → Send, and Close → Send pass at 393×852 and 1280×1800; no real broadcast. All 424 tests across 55 files pass. Feature guide v35 and auditor handoff prepared. No publication without independent audit.
+- [x] Bobby confirmed he made the earlier 04:08 publication. New Send-only changes are preview-only.
+
 ## Incoming TSD waiting for confirmation (Dec 16 2026)
 - [x] Show unconfirmed incoming TSD near the wallet balance as a calm “TSD on the way” notice with the amount and a clear explanation; keep it separate from spendable balance so a P2P wait does not scare buyers. This directly covers Bobby's report that history says received but the top balance has not updated.
 - [x] Use the explorer's existing combined mempool/confirmed activity; refresh quietly every 30 seconds while visible (15 seconds while pending) and when returning to the wallet, so a confirmed receipt and the top balance cannot remain stale after a refresh race. The separate `/txs/mempool` path was checked and is not supported by this explorer, so it is not used.
@@ -7,8 +14,8 @@
 ## CannabisCoins Wallet remix (Dec 15)
 - [x] Owner chose the name CannabisCoins Wallet; cannabis look applied (colors, type, leaf logo, app icons, homepage, visible name across screens and emails). Payment, signing and Give logic untouched.
 - [x] Get TSD page (/get-tsd) and menu tab: USDC address entry plus Seeds TSD sellers list (display only, falls back to a link to Seeds). 404 tests across 52 files pass; phone and desktop checked.
-- [ ] Seeds list is not connected: Seeds has no public for-sale list (404 on Dec 15). Request written for the Seeds project: cannabiscoins-seeds-tsd-list-request.md. Waits on the owner asking in the Seeds chat.
-- [ ] USDC address for this wallet: code now signs to TSD Bridge as `cannabiscoins` (Bobby, Dec 16) with its own credential. Still open: TSD Bridge written limits for this partner and its answer on wallets shared with NectarGIVE; auditor review; one real address request and a small test deposit.
+- [x] Seeds list fix was closed by the auditor; Bobby reports a real P2P purchase working Dec 16. No claim that a waiting-payment banner was observed in that real test.
+- [x] Bobby reports TSD Bridge and real USDC deposits working Dec 16. The signed partner identity is `cannabiscoins`. This acceptance is owner-reported; not repeated by the agent. Written partner limits/shared-wallet policy remain separate follow-ups.
 - [x] Outside audit (Dec 16): replay gap closed (envelopeKey), card PIN tries claimed before checking and PINs mixed with the server secret, native build pieces removed, tidy-ups and plain card-payment failures done. Auditor closed the code-side audit at `da4cbab`; 412 tests across 54 files pass on both sides.
 - [x] Auditor: live database evidence accepted for `nfc_wallet_telegram`, `game_plays` and all three reward-ledger protections. Full schema reference delivered Dec 16 for comparison with recovered migrations.
 - [ ] NectarPay: add a timestamp to the signed rewards-program notice so an old notice cannot be replayed; then enforce it here.

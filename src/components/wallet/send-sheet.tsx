@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { useServerFn } from "@tanstack/react-start";
 import { toast } from "sonner";
-import { ArrowUpRight, Camera, ChevronDown, Loader2, ShieldCheck, Store } from "lucide-react";
+import { ArrowUpRight, Camera, Loader2, ShieldCheck, Store } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -20,11 +20,12 @@ import { approvePayment, notApprovedMessage } from "@/lib/wallet/payment-approva
 import { prepareSend, broadcastSignedTx } from "@/lib/send.functions";
 import { shopNameSize } from "@/lib/wallet/fireworks";
 import { reservedOutpoints, reserveOutpoints } from "@/lib/wallet/spent-outpoints";
-import { ASSETS, assetMeta, type AssetId } from "@/lib/wallet/assets";
+import { assetMeta, type AssetId } from "@/lib/wallet/assets";
 import { parseScan } from "@/lib/wallet/scan-parse";
 import { storeRequestFromScan, type StoreRequest } from "@/lib/nectarpay-checkout";
 import { saveTxLabel } from "@/lib/wallet/tx-labels";
 import { QrScanDialog } from "./qr-scan-dialog";
+import { supportsTsdSend } from "./send-request";
 
 export type SendPrefill = {
   to?: string;
@@ -46,9 +47,7 @@ export function SendSheet({
   address,
   sources,
   mnemonic,
-  popBalance,
   tsdBalance,
-  txcBalance,
   prefill,
   onSent,
   onStoreRequest,
@@ -69,16 +68,9 @@ export function SendSheet({
   const prepare = useServerFn(prepareSend);
   const broadcast = useServerFn(broadcastSignedTx);
 
-  // POP / phPOP are scoreboard points for now — not spendable/tradeable.
-  const SENDABLE_ASSETS = ASSETS.filter((a) => a.id !== "pop" && a.id !== "phpop");
-  // TSD is the native send asset for this wallet. Anything else (TXC) sits
-  // behind an "Advanced" disclosure so the screen reads as a TSD wallet first.
-  const PRIMARY_ASSETS = SENDABLE_ASSETS.filter((a) => a.id === "tsd");
-  const ADVANCED_ASSETS = SENDABLE_ASSETS.filter((a) => a.id !== "tsd");
-
-  const [asset, setAsset] = useState<"tsd" | "txc">("tsd");
-  const [advancedOpen, setAdvancedOpen] = useState(false);
-  const [review, setReview] = useState<{ built: Awaited<ReturnType<typeof prepare>>; from: string; to: string; amount: number; asset: "tsd" | "txc"; feeSats: number } | null>(null);
+  // TXC remains the fee coin, never a selectable payment asset here.
+  const asset = "tsd" as const;
+  const [review, setReview] = useState<{ built: Awaited<ReturnType<typeof prepare>>; from: string; to: string; amount: number; asset: "tsd"; feeSats: number } | null>(null);
   const [to, setTo] = useState("");
   const [amount, setAmount] = useState("");
   const [busy, setBusy] = useState(false);
@@ -87,23 +79,17 @@ export function SendSheet({
   const [txid, setTxid] = useState<string | null>(null);
   const [request, setRequest] = useState<SendPrefill | null>(null);
 
-  const balances: Record<AssetId, number | null> = {
-    pop: popBalance,
-    phpop: null,
-    tsd: tsdBalance,
-    txc: txcBalance,
-  };
-  const available = balances[asset];
-  const decimals = assetMeta(asset).decimals;
+  const available = tsdBalance;
 
-  // Apply a scanned merchant / payment request when the sheet opens.
+  // A parent-driven close and every fresh open must clear the previous receipt.
   useEffect(() => {
+    reset();
     if (!open || !prefill) return;
-    if (prefill.to) setTo(prefill.to);
-    if (prefill.asset && prefill.asset !== "pop" && prefill.asset !== "phpop") {
-      setAsset(prefill.asset);
-      if (prefill.asset !== "tsd") setAdvancedOpen(true);
+    if (!supportsTsdSend(prefill.asset)) {
+      toast.error("This wallet only sends TSD. That payment request was not loaded.");
+      return;
     }
+    if (prefill.to) setTo(prefill.to);
     if (prefill.amount != null) setAmount(String(prefill.amount));
     setRequest(prefill.merchant || prefill.memo || prefill.amount != null ? prefill : null);
   }, [open, prefill]);
@@ -114,6 +100,13 @@ export function SendSheet({
     setTxid(null);
     setReview(null);
     setRequest(null);
+    setScanOpen(false);
+    setProgress(null);
+  }
+
+  function changeOpen(next: boolean) {
+    if (!next) reset();
+    onOpenChange(next);
   }
 
   function applyScan(text: string) {
@@ -122,15 +115,14 @@ export function SendSheet({
     const store = storeRequestFromScan(intent);
     if (store) {
       reset();
-      onOpenChange(false);
+      changeOpen(false);
       onStoreRequest(store);
       return;
     }
     if (intent.kind === "payment") {
+      if (!supportsTsdSend(intent.asset)) return toast.error("This wallet only sends TSD. That payment request was not loaded.");
       setTo(intent.to);
-      if (intent.asset !== "tsd" && intent.asset !== "txc") return toast.error("POP rewards cannot be sent or spent");
-      setAsset(intent.asset);
-      if (intent.asset !== "tsd") setAdvancedOpen(true);
+      setReview(null);
       if (intent.amount != null) setAmount(String(intent.amount));
       setRequest(intent);
       toast.success(intent.merchant ? `Payment request from ${intent.merchant}` : "Payment request loaded");
@@ -157,7 +149,6 @@ export function SendSheet({
     }
     const value = Number(amount);
     if (!Number.isFinite(value) || value <= 0) return toast.error("Enter an amount");
-    if (asset !== "tsd" && asset !== "txc") return toast.error("POP rewards cannot be sent or spent");
     if (available !== null && value > available) {
       return toast.error(`You only have ${available} ${asset.toUpperCase()}`);
     }
@@ -219,10 +210,7 @@ export function SendSheet({
   return (
     <Sheet
       open={open}
-      onOpenChange={(v) => {
-        onOpenChange(v);
-        if (!v) reset();
-      }}
+      onOpenChange={changeOpen}
     >
       <SheetContent side="bottom" className="max-h-[92vh] overflow-y-auto rounded-t-3xl">
         <SheetHeader className="text-left">
@@ -239,13 +227,11 @@ export function SendSheet({
               <p className="mt-2 font-display text-lg font-semibold uppercase">Broadcast</p>
               <p className="mt-1 break-all font-mono text-[11px] text-muted-foreground">{txid}</p>
             </div>
-            {asset !== "txc" && (
-              <p className="text-center text-xs text-muted-foreground">
-                Token transfers show in balances once the network confirms them, usually within a few
-                minutes. Check back shortly rather than sending again.
-              </p>
-            )}
-            <Button className="w-full rounded-full" onClick={() => onOpenChange(false)}>
+            <p className="text-center text-xs text-muted-foreground">
+              Token transfers show in balances once the network confirms them, usually within a few
+              minutes. Check back shortly rather than sending again.
+            </p>
+            <Button className="w-full rounded-full" onClick={() => changeOpen(false)}>
               Done
             </Button>
           </div>
@@ -268,81 +254,11 @@ export function SendSheet({
               </div>
             )}
 
-            <div className="space-y-2">
-              <div className="grid grid-cols-1 gap-2">
-                {PRIMARY_ASSETS.map((a) => (
-                  <button
-                    key={a.id}
-                    type="button"
-                    onClick={() => setAsset(a.id)}
-                    className={`rounded-2xl border px-3 py-3 text-left transition ${
-                      asset === a.id
-                        ? "border-primary bg-primary/15"
-                        : "border-white/12 bg-white/5 hover:bg-white/10"
-                    }`}
-                  >
-                    <p className="font-display text-sm font-semibold uppercase">{a.name}</p>
-                    <p className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground">
-                      {balances[a.id] === null ? "—" : balances[a.id]?.toFixed(a.decimals)}
-                    </p>
-                  </button>
-                ))}
-              </div>
-
-              {ADVANCED_ASSETS.length > 0 && (
-                <>
-                  <button
-                    type="button"
-                    aria-expanded={advancedOpen}
-                    onClick={() => {
-                      const next = !advancedOpen;
-                      setAdvancedOpen(next);
-                      // Collapsing must not leave a hidden asset still selected.
-                      if (!next && asset !== "tsd") {
-                        setAsset("tsd");
-                        setReview(null);
-                      }
-                    }}
-                    className="flex w-full items-center justify-between rounded-xl border border-white/12 bg-white/5 px-3 py-2"
-                  >
-                    <span className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground">
-                      Advanced
-                    </span>
-                    <ChevronDown
-                      className={`h-4 w-4 text-muted-foreground transition-transform ${
-                        advancedOpen ? "rotate-180" : ""
-                      }`}
-                    />
-                  </button>
-
-                  {advancedOpen && (
-                    <div className="space-y-2 rounded-2xl border border-white/12 bg-white/5 p-2">
-                      <p className="px-1 text-xs text-muted-foreground">
-                        Send the base coin directly — usually only needed to fund another wallet.
-                      </p>
-                      <div className="grid grid-cols-1 gap-2">
-                        {ADVANCED_ASSETS.map((a) => (
-                          <button
-                            key={a.id}
-                            type="button"
-                            onClick={() => setAsset(a.id)}
-                            className={`rounded-xl border px-3 py-2 text-left transition ${
-                              asset === a.id
-                                ? "border-primary bg-primary/15"
-                                : "border-white/12 bg-white/5 hover:bg-white/10"
-                            }`}
-                          >
-                            <p className="font-display text-sm font-semibold uppercase">{a.name}</p>
-                            <p className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground">
-                              {balances[a.id] === null ? "—" : balances[a.id]?.toFixed(a.decimals)}
-                            </p>
-                          </button>
-                        ))}
-                      </div>
-                    </div>
-                  )}
-                </>
-              )}
+            <div className="rounded-2xl border border-primary bg-primary/15 px-3 py-3">
+              <p className="font-display text-sm font-semibold uppercase">{assetMeta(asset).label}</p>
+              <p className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground">
+                {available === null ? "—" : available.toFixed(2)} TSD available
+              </p>
             </div>
 
             <div className="space-y-2">
@@ -377,7 +293,7 @@ export function SendSheet({
                   inputMode="decimal"
                   value={amount}
                   onChange={(e) => setAmount(e.target.value)}
-                  placeholder={asset === "tsd" ? "0.00" : "0.00000000"}
+                  placeholder="0.00"
                   className="h-11 font-mono text-sm"
                 />
                 {available !== null && (
@@ -386,9 +302,7 @@ export function SendSheet({
                     className="h-11 shrink-0 rounded-xl"
                     onClick={() =>
                       setAmount(
-                        asset === "tsd"
-                            ? available.toFixed(2)
-                            : Math.max(available - 0.001, 0).toFixed(8),
+                        available.toFixed(2),
                       )
                     }
                   >
@@ -397,9 +311,7 @@ export function SendSheet({
                 )}
               </div>
               <p className="text-xs text-muted-foreground">
-                {asset === "txc"
-                  ? "Network fee is deducted from your TXC balance."
-                  : `${asset.toUpperCase()} transfers ride on TEXITcoin (Omni) — a small TXC balance covers the network fee.`}
+                TSD transfers ride on TEXITcoin (Omni) — a small TXC balance covers the network fee.
               </p>
             </div>
 
