@@ -1,18 +1,20 @@
 <div align="center">
 
-# NectarGIVE Wallet
+<img src="./src/assets/cryptopop-logo.png" alt="CannabisCoins logo: a green cannabis leaf inside a gold coin ring" width="140" />
 
-### Connect. Experience. Learn.
+# CannabisCoins Wallet
 
-**A non-custodial wallet for paying local NectarPay merchants in Texas Stable Dollars, earning POP rewards, and giving to good causes as you go.**
+### Cash that works for cannabis.
 
-[Open the wallet](https://cannabiscoins.com) · [Help center](https://cannabiscoins.com/help) · [Manifesto](https://cannabiscoins.com/manifesto) · Part of the [honest.money](https://honest.money) ecosystem
+**A non-custodial wallet for the cannabis industry. Hold Texas Stable Dollars on your own phone, pay NectarPay stores at the register, and skip the card networks.**
 
-![Web app](https://img.shields.io/badge/ships_as-installable_web_app-F6A21E?style=flat-square&labelColor=0D1B33)
-![Non-custodial](https://img.shields.io/badge/keys-stay_on_your_device-F9C33E?style=flat-square&labelColor=0D1B33)
-![Safety tests](https://img.shields.io/badge/safety_tests-run_on_every_push-1E9E6A?style=flat-square&labelColor=0D1B33)
-![Network](https://img.shields.io/badge/network-TEXITcoin_%2B_Omni-E8880C?style=flat-square&labelColor=0D1B33)
-![License](https://img.shields.io/badge/license-MIT-FAF8F3?style=flat-square&labelColor=0D1B33)
+[Open the wallet](https://cannabiscoins.com) · [Get TSD](https://cannabiscoins.com/get-tsd) · [For shoppers](https://cannabiscoins.com/shoppers) · [For merchants](https://cannabiscoins.com/for-merchants) · [About](https://cannabiscoins.com/about) · Part of the [honest.money](https://honest.money) ecosystem
+
+![Web app](https://img.shields.io/badge/ships_as-installable_web_app-4ADE80?style=flat-square&labelColor=06110B)
+![Non-custodial](https://img.shields.io/badge/keys-stay_on_your_device-E9B949?style=flat-square&labelColor=06110B)
+![Safety tests](https://img.shields.io/badge/safety_tests-run_on_every_push-22C55E?style=flat-square&labelColor=06110B)
+![Network](https://img.shields.io/badge/network-TEXITcoin_%2B_Omni-B48CF2?style=flat-square&labelColor=06110B)
+![License](https://img.shields.io/badge/license-MIT-BEF264?style=flat-square&labelColor=06110B)
 
 </div>
 
@@ -20,19 +22,31 @@
 
 ## What it is
 
-NectarGIVE Wallet is a phone-first wallet that lives on the web. You add it to your home screen from Chrome on Android or Safari on iPhone. There's no app store and no download.
+CannabisCoins Wallet is a phone-first wallet that lives on the web. You add it to your home screen from Chrome on Android or Safari on iPhone. There's no app store and no download.
 
-It does three things well:
+Cannabis businesses are still shut out of ordinary card payments. This wallet gives shoppers and stores a dollar that moves on its own network: **TSD**, the Texas Stable Dollar. There is no separate cannabis coin.
 
 | | |
 |---|---|
-| **Pay at the register** | Scan a NectarPay store sticker or register QR. The wallet looks up the store and its wallet address, you type or confirm the amount, and you pay in **TSD** (Texas Stable Dollar). |
-| **Earn POP** | Every confirmed purchase at a NectarPay merchant earns **1 POP per $1**, rounded up, with fireworks when it lands. POP is a reward and not a currency to trade. |
-| **Give while you shop** | If the store is in the Give program and you've picked a cause, one payment splits on the spot: **90% to the store, 8% to your cause, 2% to the Give program**. NectarPay still records the sale as paid in full. |
+| **Get TSD** | The part that matters most. Two routes, both ending in your own wallet (see below). |
+| **Pay at the register** | Scan a NectarPay store sticker or register QR. The wallet looks up the store and its wallet address, you confirm the amount, and you pay in TSD. |
+| **Earn POP** | Every confirmed purchase at a NectarPay merchant earns **1 POP per $1**, rounded up. POP is a reward and not a currency to trade. |
+| **Find stores** | A map and list of NectarPay merchants that take TSD. |
 
-On top of that: tap-to-pay NFC cards, Face ID or fingerprint unlock, a merchant map, an in-app Help center, and bank or stablecoin top-ups that land as TSD in your own wallet.
+Also inside: tap-to-pay NFC cards, Face ID or fingerprint unlock, an in-app Help center, and optional giving to a cause at stores in NectarPay's Give program.
 
 > **Your keys, your money.** The 12-word recovery phrase is created on your device and encrypted with your password. It never reaches our servers. Reloading the page locks the wallet.
+
+---
+
+## Two ways to get TSD
+
+| Route | How it works | Status |
+|---|---|---|
+| **Convert USDC** | The wallet asks the [TSD bridge](https://tsd.honest.money) for one permanent address. Native USDC sent there on Ethereum or Base arrives as TSD at the wallet's own address. The address is shown only after a fully validated reply; on any doubt the wallet says "Don't send funds". | Built. Waiting on the bridge to switch the `cannabiscoins` connection on, then a declared test deposit. |
+| **Buy from a person** | The Get TSD page lists people selling TSD on the [Seeds](https://seeds.honest.money) person-to-person marketplace, with price, fee, range and payment methods. Each button opens Seeds with the wallet's own TSD address, shown to you first. | Built. Waiting on Seeds to publish its seller list and accept the address. |
+
+Limits, fees and networks for USDC always come from the bridge's reply, never from fixed numbers in this code.
 
 ---
 
@@ -40,8 +54,8 @@ On top of that: tap-to-pay NFC cards, Face ID or fingerprint unlock, a merchant 
 
 | Token | What it's for |
 |---|---|
-| **TSD** (Texas Stable Dollar) | What you spend. A dollar-pegged token on the TEXITcoin Omni layer. |
-| **POP** | Proof-of-Participation rewards, earned by buying from merchants and joining in. Not spendable. |
+| **TSD** (Texas Stable Dollar) | What you hold and spend. A dollar-pegged token on the TEXITcoin Omni layer. |
+| **POP** | Proof-of-Participation rewards, earned by buying from merchants. Not spendable. |
 | **TXC** (TEXITcoin) | The base coin. It pays the small network fees. |
 
 TEXITcoin uses coin type `696969'` (SLIP-44). Learn more at [texitcoin.org/build](https://texitcoin.org/build).
@@ -54,7 +68,7 @@ TEXITcoin uses coin type `696969'` (SLIP-44). Learn more at [texitcoin.org/build
 sequenceDiagram
     autonumber
     actor Shopper
-    participant W as NectarGIVE Wallet (phone)
+    participant W as CannabisCoins Wallet (phone)
     participant S as Wallet server
     participant N as NectarPay
     participant C as TEXITcoin network
@@ -74,7 +88,7 @@ sequenceDiagram
     W-->>Shopper: 🎆 "+N POP earned"
 ```
 
-Give payments go out as **one** Omni Send-To-Many transaction, so the three shares arrive together and nobody in between can change them. Cause wallets come fresh from NectarPay's **signed** list before every Give payment. Church addresses are never typed into the code or saved.
+Giving is optional. If a store is in NectarPay's Give program and the shopper has picked a cause, the payment splits **90% to the store, 8% to the cause, 2% to the Give program**. It goes out as **one** Omni Send-To-Many transaction, so the three shares arrive together and nobody in between can change them. Cause wallets come fresh from NectarPay's **signed** list before every Give payment. Church addresses are never typed into the code or saved.
 
 ---
 
@@ -114,12 +128,16 @@ Architecture rules and the reasons behind them live in [`AGENTS.md`](./AGENTS.md
 ```text
 src/
 ├── routes/                 Pages and API endpoints (file-based routing)
-│   ├── index.tsx           Community home
+│   ├── index.tsx           Home: two ways to get TSD
+│   ├── get-tsd.tsx         Convert USDC, or buy from a person on Seeds
+│   ├── shoppers.tsx        For shoppers
+│   ├── for-merchants.tsx   For store owners
+│   ├── about.tsx           The CannabisCoins story
 │   ├── wallet.index.tsx    Wallet home
 │   ├── my-pop.tsx          POP balance, history, ways to earn
 │   ├── give.tsx            Pick a cause to support
 │   ├── nfc*.tsx            Tap-to-pay cards
-│   ├── merchants.tsx       Merchant map
+│   ├── merchants.tsx       Store map and list
 │   ├── help.tsx            Help center (shoppers, support, store owners)
 │   ├── settings.tsx        Security, backup, Face ID, legal
 │   └── api/public/         Partner webhooks: card pay, POP retry, Telegram, release feed
@@ -127,10 +145,11 @@ src/
 │   ├── wallet/             On-device engine: vault, signing, scan parsing,
 │   │                       transaction policy, passkeys, payment approval
 │   ├── give/               Give split rule and signed cause list
+│   ├── seeds-*.ts          Seeds seller list and buy links
 │   ├── nectarpay*.ts       Signed NectarPay proxy (stickers, QR lookup, claims)
 │   ├── pop-claim.server.ts POP reward claims and minting
 │   ├── nfc-card.server.ts  Card pocket keys and tap-to-pay
-│   └── bridge/             Bridge bank top-ups, receiving-only TSD delivery
+│   └── bridge/             USDC to TSD address, bank top-ups, receiving-only delivery
 ├── components/             UI, including wallet sheets and dialogs
 └── styles.css              Brand tokens (colors, fonts, effects)
 drizzle/migrations/         Database schema history
@@ -194,7 +213,7 @@ Found a security problem? Please report it privately to the maintainers rather t
 
 ## The Honest Money Ecosystem
 
-NectarGIVE is part of the **[Honest Money Ecosystem](https://honest.money)** (HME): the networks, coins, wallets and tools built around one idea, that money should be honest and stay in the hands of the people who earn it.
+CannabisCoins is part of the **[Honest Money Ecosystem](https://honest.money)** (HME): the networks, coins, wallets and tools built around one idea, that money should be honest and stay in the hands of the people who earn it.
 
 | Coin | Network | Notes |
 |---|---|---|
@@ -206,7 +225,8 @@ The family of tools this wallet works with:
 
 - **[honest.money](https://honest.money)**: ecosystem sign-in, the signed list of trusted sites, and the integration guide at [honest.money/api](https://honest.money/api)
 - **[NectarPay](https://app.nectar-pay.com)**: checkout for local merchants, and the Give program's signed list of causes
-- **[TSD bridge](https://tsd.honest.money)**: turns stablecoins into Texas Stable Dollars
+- **[TSD bridge](https://tsd.honest.money)**: turns USDC into Texas Stable Dollars
+- **[Seeds](https://seeds.honest.money)**: the person-to-person marketplace where people sell TSD
 - **TEXITcoin and Omni layer 2**: build docs at [texitcoin.org/build](https://texitcoin.org/build)
 
 ---
@@ -224,6 +244,6 @@ Part of the [honest.money](https://honest.money) ecosystem ·
 [Privacy](https://cannabiscoins.com/privacy) ·
 [Manifesto](https://cannabiscoins.com/manifesto)
 
-<sub>Built with care for real communities. Never financial advice. POP is a reward and not an investment.</sub>
+<sub>Built for a legal, honest cannabis trade. Never financial advice. POP is a reward and not an investment. Follow the law where you live.</sub>
 
 </div>
