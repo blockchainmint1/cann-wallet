@@ -410,6 +410,9 @@
 ## Balance stuck at 0 and auditor hold on pending TSD (Dec 16 2026, 04:10 UTC)
 - [x] Cause of the 0.00 balance: the TSD token setting held a placeholder, so the balance read was skipped. Bobby re-entered it as 39; the preview now shows 19.64 for his address, which the network confirms holds 19.64 TSD.
 - [x] Auditor did not clear `f1405c7`. Built with Bobby's go-ahead: pending TSD counts only when the sender's TSD covers it, confirmed amounts show only when the token network reports the transfer valid, wording softened, tests added (423 pass). Awaiting re-review.
-- [ ] Live site reads `f1405c7` (uncleared) and still showed 0.00 at 04:09 UTC; needs a publish after the auditor clears this fix.
+- [x] Auditor cleared `990337c`; published 04:18 UTC, live stamp reads `990337c` at 04:23 UTC with the new wording and verified history rows. The earlier 0.00 on the live site was the 04:08 publish still rolling out.
+- [ ] Bobby: who pressed Publish at 04:08 UTC (`f1405c7`, before clearance)? Not the developer agent.
+- [ ] Bobby: one small real TSD send from the live wallet; decide whether the starter TXC gift stays on before funding its wallet.
+- [ ] Audit follow-ups (non-blocking): show the token network's own amount, sender and recipient for confirmed rows; watch node load from the extra lookups.
 - [ ] Not yet seen: a real waiting P2P payment end to end.
 - [ ] Keep the published site off the pending-TSD change until that fix is reviewed. `6609082` (header) and `8a17dc7` (referral) are cleared.
