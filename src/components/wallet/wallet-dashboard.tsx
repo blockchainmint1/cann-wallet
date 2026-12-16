@@ -421,7 +421,7 @@ export function WalletDashboard() {
                     +{pendingTsd.toFixed(2)} TSD on the way
                   </p>
                   <p className="mt-1 text-xs leading-relaxed text-muted-foreground">
-                    The network is confirming your payment. You don’t need to do anything — it will move into your available balance when confirmed.
+                    The network is confirming this payment. It usually arrives in your available balance once confirmed — nothing for you to do.
                   </p>
                 </div>
               </div>

@@ -6,6 +6,8 @@
 import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 import { activityRow, decodeOmni, type ActivityRow, type MempoolTx } from "./wallet-activity-decode";
+import { verifyActivityTokens } from "./wallet-activity-verify";
+import { tokenReaders } from "./wallet-activity-verify.server";
 
 const MEMPOOL_BASE = "https://mempool.texitcoin.org/api";
 
@@ -70,10 +72,12 @@ export const getAddressActivity = createServerFn({ method: "POST" })
       const decoded = list.map(decodeOmni);
       const ids = [...new Set(decoded.filter(Boolean).map((o) => o!.propertyId))];
       const div = new Map(await Promise.all(ids.map(async (id) => [id, await isDivisible(id)] as const)));
-      const txs: WalletTx[] = list.map((tx, i) => {
+      const rows = list.map((tx, i) => {
         const o = decoded[i] ?? null;
-        return activityRow(tx, addr, o, !o || div.get(o.propertyId) !== false);
+        return { row: activityRow(tx, addr, o, !o || div.get(o.propertyId) !== false), omni: o };
       });
+      // An amount written in a transaction is only a claim until the token network backs it.
+      const txs: WalletTx[] = await verifyActivityTokens(rows, tokenReaders(isDivisible));
       return { txs };
     } catch (e) {
       console.error("[getAddressActivity]", e);
