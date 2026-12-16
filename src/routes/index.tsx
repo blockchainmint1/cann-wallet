@@ -77,8 +77,8 @@ function Home() {
               <Link to="/get-tsd" hash="usdc" className="grid outline-hidden focus-visible:ring-3 focus-visible:ring-ring min-h-20 grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-4 rounded-2xl bg-primary px-5 py-4 text-primary-foreground transition active:scale-[0.98]">
                 <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-primary-foreground/15"><Coins className="h-6 w-6" /></span>
                 <span className="min-w-0">
-                  <span className="block font-display text-xl font-semibold leading-tight">Send USDC</span>
-                  <span className="block text-sm opacity-80">Lands in your wallet as TSD</span>
+                  <span className="block font-display text-xl font-semibold leading-tight">Convert USDC</span>
+                  <span className="block text-sm opacity-80">Becomes TSD in your wallet</span>
                 </span>
                 <ArrowRight className="h-5 w-5 shrink-0" />
               </Link>
@@ -106,7 +106,7 @@ function Home() {
           <ol className="mt-6 grid gap-4 sm:grid-cols-3">
             {[
               { icon: Wallet, title: "Set up your wallet", body: "Create a new seed phrase and a password. It takes about a minute and nobody else holds your keys." },
-              { icon: Coins, title: "Get TSD", body: "Send USDC to your own address, or buy TSD from a seller on Seeds." },
+              { icon: Coins, title: "Get TSD", body: "Convert USDC into TSD, or buy TSD from a seller on Seeds." },
               { icon: ScanLine, title: "Scan and pay", body: "Scan the store's code at the counter and approve the payment on your phone." },
             ].map((step, i) => (
               <li key={step.title} className="rounded-2xl border border-border bg-card p-6">

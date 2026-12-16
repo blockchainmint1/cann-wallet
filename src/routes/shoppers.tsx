@@ -47,7 +47,7 @@ function Shoppers() {
           columns={3}
           steps={[
             ["01", "Set up your wallet", "Create a seed phrase and a password. It takes about a minute and nobody else holds your keys."],
-            ["02", "Load dollars", "Send USDC on Ethereum or Base to your wallet's own address, or buy TSD from a person on Seeds."],
+            ["02", "Load dollars", "Convert USDC on Ethereum or Base into TSD, or buy TSD from a person on Seeds."],
             ["03", "Scan and pay", "Scan the store's code at the counter and approve the payment on your phone."],
           ]}
         />

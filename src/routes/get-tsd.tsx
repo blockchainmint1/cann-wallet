@@ -14,7 +14,7 @@ import { seedsBuyUrl } from "@/lib/seeds-buy-link";
 
 const title = "Get TSD — CannabisCoins Wallet";
 const description =
-  "Two ways to fill your CannabisCoins Wallet: send USDC to your own address and receive TSD, or buy TSD from a person on the Seeds marketplace.";
+  "Two ways to fill your CannabisCoins Wallet: convert USDC into TSD, or buy TSD from a person on the Seeds marketplace.";
 
 export const Route = createFileRoute("/get-tsd")({
   head: () => ({
@@ -57,7 +57,7 @@ function GetTsd() {
             <div className="flex items-start gap-4">
               <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-primary/15 text-primary"><Coins className="h-5 w-5" /></span>
               <div className="min-w-0">
-                <h2 id="usdc-title" className="font-display text-2xl font-semibold">Send USDC, receive TSD</h2>
+                <h2 id="usdc-title" className="font-display text-2xl font-semibold">Convert USDC to TSD</h2>
                 <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
                   Your wallet gets one USDC address of its own, on Ethereum or Base. Anything you send there arrives in this wallet as TSD. The amounts allowed and any fee are shown with the address.
                 </p>
@@ -162,7 +162,7 @@ function SeedsSellers({ receiveAddress }: { receiveAddress: string | null }) {
   if (offers.data.offers.length === 0) {
     return (
       <div className="mt-5 space-y-3">
-        <p className="rounded-xl border border-border bg-muted p-3 text-sm">Nobody is selling TSD on Seeds at the moment. Check back soon, or send USDC instead.</p>
+        <p className="rounded-xl border border-border bg-muted p-3 text-sm">Nobody is selling TSD on Seeds at the moment. Check back soon, or convert USDC instead.</p>
         {openSeeds}
       </div>
     );

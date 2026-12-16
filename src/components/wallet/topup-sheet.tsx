@@ -167,7 +167,7 @@ export function TopUpSheet({
           </SheetTitle>
           <SheetDescription>
             {side === "buy"
-              ? "Send USDC and it lands in this wallet as TSD."
+              ? "Convert USDC into TSD in this wallet."
               : "Sell stablecoins back to your bank account."}
           </SheetDescription>
         </SheetHeader>
