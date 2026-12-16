@@ -4,8 +4,8 @@
 - [x] Get TSD page (/get-tsd) and menu tab: USDC address entry plus Seeds TSD sellers list (display only, falls back to a link to Seeds). 404 tests across 52 files pass; phone and desktop checked.
 - [ ] Seeds list is not connected: Seeds has no public for-sale list (404 on Dec 15). Request written for the Seeds project: cannabiscoins-seeds-tsd-list-request.md. Waits on the owner asking in the Seeds chat.
 - [ ] USDC address for this wallet: code now signs to TSD Bridge as `cannabiscoins` (Bobby, Dec 16) with its own credential. Still open: TSD Bridge written limits for this partner and its answer on wallets shared with NectarGIVE; auditor review; one real address request and a small test deposit.
-- [x] Outside audit (Dec 16): replay gap closed (envelopeKey), card PIN tries claimed before checking and PINs mixed with the server secret, native build pieces removed, tidy-ups done. 411 tests pass. Awaiting auditor review before publish.
-- [ ] Auditor: send the database rules (reward ledger trigger, card and starter functions) so finding 1 (rewards double-spend) can be closed as already covered.
+- [x] Outside audit (Dec 16): replay gap closed (envelopeKey), card PIN tries claimed before checking and PINs mixed with the server secret, native build pieces removed, tidy-ups and plain card-payment failures done. Auditor closed the code-side audit at `da4cbab`; 412 tests across 54 files pass on both sides.
+- [x] Auditor: live database evidence accepted for `nfc_wallet_telegram`, `game_plays` and all three reward-ledger protections. Full schema reference delivered Dec 16 for comparison with recovered migrations.
 - [ ] NectarPay: add a timestamp to the signed rewards-program notice so an old notice cannot be replayed; then enforce it here.
 - [x] Web address confirmed by Bobby: https://cannabiscoins.com responds. Preview code now uses it for the wallet origin, card and affiliate links, install link, Bridge and checkout returns, exact-host cause scanning, sitemap/robots and email website links. 405 tests pass; phone homepage/sitemap/robots checked.
 - [x] Honest Money site code is lowercase `cann` (Honest Money matches the code exactly; `CANN` was refused with 401). Read-only signed trusted-site request now accepted and signature verified. Old np-give tickets are rejected.
@@ -358,5 +358,5 @@
 - [x] Failed card payments return a plain reason (`cardFailReason`); raw error stays in the server log.
 - [x] Live database evidence: row-level security on, zero policies on `nfc_wallet_telegram` and `game_plays`; all three `reward_ledger` triggers installed and enabled; no public table without row-level security.
 - [ ] Owner: check GitHub Actions run history for "Generate Android Keystore" in the CryptoPOP source repo (file existed Aug 1 – Oct 27 2026). Not visible from here.
-- [ ] Offered, not built: a written schema reference (tables, policies, triggers, functions) for the auditor, since this remix has no migration files.
+- [x] Written schema reference delivered (`cannabiscoins-live-database-schema-reference-dec16.md`): read-only live catalog snapshot at code `da4cbab`, covering 63 tables, 583 columns, 171 constraints, 150 indexes, 84 policies, 27 triggers, 39 functions, 4 enums, extensions and effective role privileges. No application rows or secrets queried. Auditor to compare it with recovered migrations.
 - [ ] Waits on NectarPay: timestamp on the rewards notice.
