@@ -77,7 +77,7 @@ function HelpPage() {
       </header>
       <main className="mx-auto max-w-3xl px-4 py-8">
         <p className="font-mono text-xs uppercase tracking-widest text-muted-foreground">Help center</p>
-        <h1 className="mt-2 font-display text-5xl tracking-wide">How CannabisCoins works</h1>
+        <h1 className="mt-2 font-display text-4xl tracking-wide sm:text-5xl">How CannabisCoins works</h1>
         <p className="mt-2 text-sm text-muted-foreground">Short guides for paying stores, earning POP, giving, and tap-to-pay cards.</p>
         <Tabs defaultValue="shoppers" className="mt-6">
           <TabsList className="grid w-full grid-cols-3">

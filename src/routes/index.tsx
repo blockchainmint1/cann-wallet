@@ -62,46 +62,41 @@ function Home() {
         <section className="give-home-hero relative isolate flex items-end overflow-hidden">
           <img src={hero.url} alt="Cannabis plants under violet grow lights" width={1600} height={900} fetchPriority="high" className="absolute inset-0 -z-20 h-full w-full object-cover object-[70%_center]" />
           <div className="give-home-shade absolute inset-0 -z-10" />
-          <div className="mx-auto w-full max-w-6xl px-5 pb-10 pt-24 sm:px-8 sm:pb-16">
+          <div className="mx-auto w-full max-w-6xl px-5 pb-8 pt-6 sm:px-8 sm:pb-16 sm:pt-24">
             <p className="mb-4 inline-flex items-center gap-2 rounded-full border border-border bg-background/60 px-3 py-1 font-mono text-[11px] uppercase tracking-widest text-primary">
               <span aria-hidden className="h-1.5 w-1.5 rounded-full bg-primary" /> Dollar for dollar. On chain.
             </p>
-            <h1 className="max-w-2xl font-display text-5xl font-semibold leading-[1.05] sm:text-7xl">
+            <h1 className="max-w-2xl font-display text-[2.6rem] font-semibold leading-[1.05] sm:text-7xl">
               Cash that works for <span className="leaf-text">cannabis.</span>
             </h1>
-            <p className="mt-5 max-w-lg text-lg leading-relaxed text-foreground/85">
+            <p className="mt-4 max-w-lg text-base leading-relaxed text-foreground/85 sm:mt-5 sm:text-lg">
               CannabisCoins Wallet holds Texas Stable Dollar (TSD): a dollar you can spend at the counter without a card network deciding whether you may.
             </p>
-            <div className="mt-7 flex flex-wrap gap-3">
-              <Button asChild size="lg"><Link to="/get-tsd">Get TSD <ArrowRight /></Link></Button>
-              <Button asChild size="lg" variant="outline" className="bg-background/50"><Link to="/wallet"><Wallet /> {walletLabel}</Link></Button>
+            <h2 className="mt-7 font-mono text-xs uppercase tracking-widest text-primary">Two ways to get TSD</h2>
+            <div className="mt-3 grid max-w-2xl gap-3 sm:grid-cols-2">
+              <Link to="/get-tsd" hash="usdc" className="grid outline-hidden focus-visible:ring-3 focus-visible:ring-ring min-h-20 grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-4 rounded-2xl bg-primary px-5 py-4 text-primary-foreground transition active:scale-[0.98]">
+                <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-primary-foreground/15"><Coins className="h-6 w-6" /></span>
+                <span className="min-w-0">
+                  <span className="block font-display text-xl font-semibold leading-tight">Send USDC</span>
+                  <span className="block text-sm opacity-80">Lands in your wallet as TSD</span>
+                </span>
+                <ArrowRight className="h-5 w-5 shrink-0" />
+              </Link>
+              <Link to="/get-tsd" hash="people" className="grid outline-hidden focus-visible:ring-3 focus-visible:ring-ring min-h-20 grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-4 rounded-2xl bg-accent px-5 py-4 text-accent-foreground transition active:scale-[0.98]">
+                <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-accent-foreground/15"><Users className="h-6 w-6" /></span>
+                <span className="min-w-0">
+                  <span className="block font-display text-xl font-semibold leading-tight">Buy from a person</span>
+                  <span className="block text-sm opacity-80">P2P · Zelle, Venmo, cash</span>
+                </span>
+                <ArrowRight className="h-5 w-5 shrink-0" />
+              </Link>
             </div>
-            <ul className="mt-7 flex flex-wrap gap-x-6 gap-y-2 text-sm text-foreground/85">
+            <Button asChild size="lg" variant="outline" className="mt-3 h-12 w-full bg-background/50 sm:w-auto"><Link to="/wallet"><Wallet /> {walletLabel}</Link></Button>
+            <ul className="mt-6 flex flex-wrap gap-x-6 gap-y-2 text-sm text-foreground/85">
               <li className="flex items-center gap-2"><KeyRound className="h-4 w-4 text-primary" /> Your keys stay on your phone</li>
               <li className="flex items-center gap-2"><Coins className="h-4 w-4 text-primary" /> 1 USDC in, 1 TSD out</li>
               <li className="flex items-center gap-2"><Zap className="h-4 w-4 text-primary" /> No card networks</li>
             </ul>
-          </div>
-        </section>
-
-        <section className="haze-bg">
-          <div className="mx-auto max-w-6xl px-5 py-10 sm:px-8 sm:py-14">
-            <p className="font-mono text-xs uppercase tracking-widest text-primary">Fill your wallet</p>
-            <h2 className="mt-2 font-display text-3xl font-semibold sm:text-4xl">Two ways to get TSD.</h2>
-            <div className="mt-6 grid gap-4 sm:grid-cols-2">
-              <article className="flex flex-col rounded-2xl border border-border bg-card p-6">
-                <span className="flex h-11 w-11 items-center justify-center rounded-full bg-primary/15 text-primary"><Coins className="h-5 w-5" /></span>
-                <h3 className="mt-4 font-display text-2xl font-semibold">Send USDC</h3>
-                <p className="mt-2 flex-1 text-sm leading-relaxed text-muted-foreground">Your wallet gets its own USDC address on Ethereum or Base. Send USDC there from any exchange or app and it lands as TSD.</p>
-                <Button asChild variant="link" className="mt-4 justify-start px-0"><Link to="/get-tsd" hash="usdc">Get my USDC address <ArrowRight /></Link></Button>
-              </article>
-              <article className="flex flex-col rounded-2xl border border-border bg-card p-6">
-                <span className="flex h-11 w-11 items-center justify-center rounded-full bg-accent/15 text-accent"><Users className="h-5 w-5" /></span>
-                <h3 className="mt-4 font-display text-2xl font-semibold">Buy from a person</h3>
-                <p className="mt-2 flex-1 text-sm leading-relaxed text-muted-foreground">See people selling TSD on the Seeds marketplace and pay them with Zelle, Venmo, Cash App, a bank transfer or cash.</p>
-                <Button asChild variant="link" className="mt-4 justify-start px-0"><Link to="/get-tsd" hash="people">See TSD for sale <ArrowRight /></Link></Button>
-              </article>
-            </div>
           </div>
         </section>
 
