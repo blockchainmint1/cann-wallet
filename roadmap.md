@@ -1,8 +1,8 @@
 # Roadmap
 ## Approved Seeds publication and auditor handoff (Dec 18 2026, 23:29 UTC)
 - [x] Bobby approved publishing the auditor-cleared, switched-off buyer code; publication requested for `5461fea`. No buyer access is enabled.
-- [ ] Bobby approved updating the Seeds handoff with both switch-on requirements, challenge consumption, and the request-limit infrastructure gap; paperwork only.
-- [ ] Check the published version once deployment has had time to complete.
+- [x] Bobby approved updating the Seeds handoff: both-path origin checks, member state binding and immediate ticket cleanup, atomic challenge consumption, and the request-limit infrastructure gap are recorded. Paperwork only; revision `8743969`, v3 auditor attachment prepared.
+- [x] Published site and publication settings both confirm `5461fea18e53ca50742c9a6a0e9828ab4dbc96b2` on Dec 18 at 23:30 UTC. Buyer access remains switched off; the later documentation-only revision was not published.
 ## Seeds buying without a Seeds login (Dec 18 2026)
 - [x] Bobby: "i'm thinking use the wallet ID as the identity." Sender side prepared: on-device signed proof of the wallet's receiving address over a single-use Seeds challenge, with 7 tests; switched off and not wired to any screen. Contract for Seeds in `docs/seeds-buyer-access-contract.md`.
 - [ ] Waits on Seeds: confirm or rename the two proposed endpoints, build the receiver, issue this app its own partner credential.
