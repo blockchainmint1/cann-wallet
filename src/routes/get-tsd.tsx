@@ -188,8 +188,8 @@ function SellerRow({ offer, receiveAddress }: { offer: SeedsOffer; receiveAddres
         <div className="min-w-0">
           <p className="truncate font-semibold">{offer.seller.handle}</p>
           <p className="mt-0.5 font-mono text-[11px] uppercase tracking-widest text-muted-foreground">
-            <span className={offer.seller.online ? "text-primary" : undefined}>{offer.seller.online ? "Online" : "Offline"}</span>
-            {" · "}{offer.seller.trades} trades · score {Math.round(offer.seller.score)}
+            {offer.seller.online ? <><span className="text-primary">✓ Online</span>{" · "}</> : null}
+            {offer.seller.trades} trades · score {Math.round(offer.seller.score)}
           </p>
         </div>
         <p className="shrink-0 text-right font-mono text-lg">
