@@ -21,7 +21,7 @@ const challenge: SeedsBuyerChallenge = {
   address,
 };
 
-describe("Seeds buyer proof (wallet address as identity)", () => {
+describe("Seeds buyer proof (wallet-only buyer identity)", () => {
   it("stays switched off until both sides pass the audit", () => {
     expect(SEEDS_BUYER_ACCESS_ENABLED).toBe(false);
   });

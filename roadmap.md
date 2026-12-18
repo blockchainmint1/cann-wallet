@@ -507,3 +507,9 @@
 - Cause measured: Seeds answers in 3 to 11 seconds; our read gave up at 6. Raised to 20 s and added a Try again button. Nectar Give Wallet (read only) had done the same with 12 s.
 - Verified: three fresh phone-size visits each listed the seller; 440 tests pass. Preview only; waits on auditor, then publication.
 - [ ] Optional follow-up: port Nectar Give Wallet's stricter checks (UUID offer ids, USD only). Ask Seeds to answer faster.
+
+## Seeds buyer identity: Honest Money members plus wallet-only buyers (Dec 18 2026, 23:02 UTC)
+- [x] Bobby chose “Members use Honest Money”: a buyer with a verified HME session is identified by permanent member UUID; everyone else proves the full wallet receiving address. No separate Seeds login and no forced HME signup for wallet-only buyers.
+- [x] Updated the proposed Seeds contract, the wallet-proof comments/tests and the technical rule to describe both paths. No screen, network, payment, database or secret behavior changed.
+- [ ] Member path not built: waits on HME approval of the `cann` → `seeds` pair, P2P purpose, issue/verify permissions and exact callback, plus Seeds' receiver and both audits.
+- [x] Wallet-only sender remains switched off and unwired; all 449 tests across 59 files pass and the platform build is OK after this documentation-scoped revision. Nothing published.

@@ -1,8 +1,9 @@
-// Sender side of the proposed "no extra Seeds login" purchase: the wallet's own
-// TSD receiving address is the buyer's identity (Bobby, Dec 18 2026), proven by
-// a signature made on this device over a fresh, single-use challenge that Seeds
-// issues. Nothing here talks to Seeds, and nothing calls it yet: the receiver
-// does not exist and neither side has been audited. Contract and open points:
+// Wallet-only sender side of the proposed "no extra Seeds login" purchase.
+// Buyers with a verified Honest Money session use their membership instead;
+// everyone else proves the full TSD receiving address with a signature made on
+// this device over a fresh, single-use Seeds challenge (Bobby, Dec 18 2026).
+// Nothing here talks to Seeds, and nothing calls it yet: the receiver does not
+// exist and neither side has been audited. Contract and open points:
 // docs/seeds-buyer-access-contract.md.
 import { HME_SERVICE, WALLET_ORIGIN } from "./hme-config";
 import { SEEDS_ORIGIN } from "./seeds-offers";
