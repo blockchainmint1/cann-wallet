@@ -89,9 +89,21 @@ export function offerCause(text: string): boolean {
   return true;
 }
 
-/** Ask "who do you give to?" only once we know the wallet has no saved cause and there is a verified list to pick from. */
-export function shouldAskForCause(s: { unlocked: boolean; savedKnown: boolean; chosen: string | null; listReady: boolean; skipped: boolean }): boolean {
+/**
+ * The "who do you want to support?" popup is switched off.
+ * Bobby, Dec 18 2026: "we're not using that feature just yet."
+ * Flip this to true to bring the popup back; nothing else about Give changes.
+ */
+export const GIVE_CAUSE_PROMPT_ENABLED = false;
+
+/** The rules behind the popup: ask only once we know the wallet has no saved cause and there is a verified list to pick from. */
+export function causePromptRules(s: { unlocked: boolean; savedKnown: boolean; chosen: string | null; listReady: boolean; skipped: boolean }): boolean {
   return s.unlocked && s.savedKnown && !s.chosen && s.listReady && !s.skipped;
+}
+
+/** Whether the popup should open right now: the rules, and only while the feature is switched on. */
+export function shouldAskForCause(s: { unlocked: boolean; savedKnown: boolean; chosen: string | null; listReady: boolean; skipped: boolean }): boolean {
+  return GIVE_CAUSE_PROMPT_ENABLED && causePromptRules(s);
 }
 
 export function readPendingLink(): string | null {

@@ -43,17 +43,21 @@ describe("cause links", () => {
   });
 });
 
-import { causeTextFromScan, shouldAskForCause } from "./favorites";
+import { causePromptRules, causeTextFromScan, shouldAskForCause } from "./favorites";
 import { parseScan } from "@/lib/wallet/scan-parse";
 describe("choosing a cause at the start", () => {
   const base = { unlocked: true, savedKnown: true, chosen: null, listReady: true, skipped: false };
-  it("asks every wallet with no saved cause", () => expect(shouldAskForCause(base)).toBe(true));
-  it("does not ask once a cause is saved", () => expect(shouldAskForCause({ ...base, chosen: "MONSON" })).toBe(false));
-  it("does not ask after Not now, until the wallet is opened again", () => expect(shouldAskForCause({ ...base, skipped: true })).toBe(false));
-  it("does not ask before the saved choice is known or without a verified list", () => {
-    expect(shouldAskForCause({ ...base, savedKnown: false })).toBe(false);
-    expect(shouldAskForCause({ ...base, listReady: false })).toBe(false);
-    expect(shouldAskForCause({ ...base, unlocked: false })).toBe(false);
+  it("the rules ask every wallet with no saved cause", () => expect(causePromptRules(base)).toBe(true));
+  it("the rules do not ask once a cause is saved", () => expect(causePromptRules({ ...base, chosen: "MONSON" })).toBe(false));
+  it("the rules do not ask after Not now, until the wallet is opened again", () => expect(causePromptRules({ ...base, skipped: true })).toBe(false));
+  it("the rules do not ask before the saved choice is known or without a verified list", () => {
+    expect(causePromptRules({ ...base, savedKnown: false })).toBe(false);
+    expect(causePromptRules({ ...base, listReady: false })).toBe(false);
+    expect(causePromptRules({ ...base, unlocked: false })).toBe(false);
+  });
+  it("the popup stays off while the feature is switched off", () => {
+    expect(shouldAskForCause(base)).toBe(false);
+    expect(shouldAskForCause({ ...base, chosen: "MONSON" })).toBe(false);
   });
 });
 describe("scanning a cause's code", () => {

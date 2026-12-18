@@ -440,3 +440,9 @@
 - [x] Dec 16, 17:55 UTC: Bobby confirmed setup was completed inside the icon, then closing and reopening offered Create or restore. This rules out a wallet made only in Safari as the explanation; it does not establish why the saved wallet becomes unavailable.
 - [ ] Waits on the auditor (storage change), then publish, then a real iPhone check. Live site is still `990337c`, without any of the iPhone changes.
 - [ ] Not built: one-tap Safari-to-icon wallet move (needs an audited design).
+
+## Give cause popup switched off (Dec 18 2026, 13:11 UTC)
+- [x] Bobby: "can you please turn off the give popup? we're not using that feature just yet." Confirmed the Giving section stays visible.
+- [x] `GIVE_CAUSE_PROMPT_ENABLED = false` in src/lib/give/favorites.ts gates `shouldAskForCause`; `causePromptRules` keeps the underlying conditions tested. Giving section, cause links, scan-to-pay and /give unchanged.
+- [x] 437 tests across 58 files pass. Browser at 393×852: disposable wallet created through Import a phrase, wallet home reached — popup absent with the flag off, present with it flipped on, absent again after switching back; no page errors.
+- [ ] Preview only; not published. Live site is still `990337c`.
