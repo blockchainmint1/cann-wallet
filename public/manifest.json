@@ -1,6 +1,6 @@
 {
   "name": "CannabisCoins Wallet",
-  "short_name": "CannaCoins",
+  "short_name": "Cannabis Coins",
   "description": "The cannabis wallet for Texas Stable Dollar (TSD).",
   "start_url": "/wallet",
   "scope": "/",

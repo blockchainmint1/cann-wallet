@@ -91,7 +91,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { name: "apple-mobile-web-app-capable", content: "yes" },
       { name: "mobile-web-app-capable", content: "yes" },
       { name: "apple-mobile-web-app-status-bar-style", content: "black-translucent" },
-      { name: "apple-mobile-web-app-title", content: "CannabisCoins" },
+      { name: "apple-mobile-web-app-title", content: "Cannabis Coins" },
       { property: "og:title", content: "CannabisCoins Wallet — Cash that works for cannabis" },
       { property: "og:description", content: "The cannabis wallet for Texas Stable Dollar (TSD). Get TSD with USDC or from real people, and pay at the counter in minutes." },
       { property: "og:type", content: "website" },

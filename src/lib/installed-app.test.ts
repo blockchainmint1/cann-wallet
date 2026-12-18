@@ -12,6 +12,8 @@ import { installedWalletLaunch } from "./installed-app-launch";
 function manifest() {
   const raw = readFileSync(new URL("../../public/manifest.json", import.meta.url), "utf8");
   return JSON.parse(raw) as {
+    name: string;
+    short_name: string;
     start_url: string;
     scope: string;
     display: string;
@@ -39,6 +41,19 @@ describe("installed app manifest", () => {
     const m = manifest();
     expect(m.theme_color).toBe("#06110B");
     expect(m.background_color).toBe("#06110B");
+  });
+
+  it("labels the installed app Cannabis Coins under the Home Screen icon", () => {
+    const m = manifest();
+    expect(m.short_name).toBe("Cannabis Coins");
+    expect(m.name).not.toMatch(/CannaCoins/);
+  });
+});
+
+describe("iOS Home Screen title", () => {
+  it("shows Cannabis Coins under the installed icon", () => {
+    const raw = readFileSync(new URL("../routes/__root.tsx", import.meta.url), "utf8");
+    expect(raw).toMatch(/apple-mobile-web-app-title",\s*content:\s*"Cannabis Coins"/);
   });
 });
 
