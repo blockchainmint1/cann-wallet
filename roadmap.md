@@ -470,3 +470,4 @@
 - /get-tsd: the "Buy TSD from a person" section now comes before "Convert USDC to TSD".
 - Home page hero: the "Buy from a person" card now comes before "Convert USDC".
 - Preview only; nothing published.
+- Code commit: `11e82667e940d0697f31f586c5ae2ffdf53f6b73`. Auditor note: `cannabiscoins-onramp-order-audit-dec18.md`. Feature guide v39.
