@@ -2,7 +2,7 @@
 ## Seeds seller presence display (Dec 18 2026, 23:48 UTC)
 - [x] Show “✓ Online” only for sellers Seeds marks online; otherwise no status label or warning. Keep listing availability, order and existing Buy on Seeds buttons unchanged.
 - [x] Phone (393×852) and desktop (1280×1800) controlled checks retained both online and offline listings and verified the label and separators.
-- [ ] Save auditor handoff and updated feature guide; not published pending independent review.
+- [x] Auditor handoff and feature guide v45 prepared; 449 tests pass and build OK. Code commit `4c8b7ca`; not published pending independent review.
 ## Approved Seeds publication and auditor handoff (Dec 18 2026, 23:29 UTC)
 - [x] Bobby approved publishing the auditor-cleared, switched-off buyer code; publication requested for `5461fea`. No buyer access is enabled.
 - [x] Bobby approved updating the Seeds handoff: both-path origin checks, member state binding and immediate ticket cleanup, atomic challenge consumption, and the request-limit infrastructure gap are recorded. Paperwork only; revision `8743969`, v3 auditor attachment prepared.
