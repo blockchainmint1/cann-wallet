@@ -446,3 +446,9 @@
 - [x] `GIVE_CAUSE_PROMPT_ENABLED = false` in src/lib/give/favorites.ts gates `shouldAskForCause`; `causePromptRules` keeps the underlying conditions tested. Giving section, cause links, scan-to-pay and /give unchanged.
 - [x] 437 tests across 58 files pass. Browser at 393×852: disposable wallet created through Import a phrase, wallet home reached — popup absent with the flag off, present with it flipped on, absent again after switching back; no page errors.
 - [ ] Preview only; not published. Live site is still `990337c`.
+
+## Auditor verdict on the iPhone storage change (Dec 18 2026, 13:27 UTC)
+- [x] Auditor cleared `c1a7f38` (also reviewed `f8fca9c`, `3797424`, `ad8948b`). Not a confirmed fix for Bobby's iPhone; needs the real phone after publishing.
+- [ ] Not published yet: the preview also holds `b11df4a` (Give popup off) and `301959e` (email package 0.20.0), which the auditor has not seen. Waits on Bobby: publish with them, or send them for review first.
+- [ ] Auditor leftovers, not blocking, waiting on Bobby's yes: make Remove wallet wait for and confirm deletion of the second copy; retry the second copy after a password change so an old-password copy cannot come back. Passkey unlock not copied is by design.
+- [ ] Auditor never received the first iPhone note (`cannabiscoins-iphone-install-audit-dec16.md`); resend it.
