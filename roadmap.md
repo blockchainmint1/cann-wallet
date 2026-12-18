@@ -1,4 +1,9 @@
 # Roadmap
+## Installed app name (Dec 18 2026)
+- [x] Bobby: "the installed app name is CannaCoins - can you make it Cannabis Coins ?" The Home Screen label now reads "Cannabis Coins" in both the Android manifest short name and the iOS page title, with two new tests. 442 tests across 58 files pass; the running site serves the new name in /manifest.json and the page head. Preview only, commit `542ee12a2dd48755a76205e4e1bdd5bfebbaafb1`.
+- [ ] An icon already installed keeps the old label until it is removed and the site is added to the Home Screen again.
+- [ ] Offered, not built: `public/offline.html` still says "POP Wallet" in its title and body — leftover branding from the source wallet.
+
 ## Fun Seeds seller-list wait (Dec 18 2026)
 - [x] Bobby asked for a fun animation with a few rotating weed quotes while Seeds answers. Built a TSD coin-and-sprout garden with four short sourced Willie Nelson/Bob Marley quotes, a visible Pause/Play control, no automatic rotation for reduced-motion visitors, and the plain notice that Seeds can take up to 20 seconds.
 - [x] Controlled phone (393×852) and desktop (1280×1800) browser checks: first quote and animation visible, rotation occurs, Pause stops it, Play returns, reduced motion starts still, and a failed read reaches the existing Try again fallback. All 440 tests across 58 files pass.
