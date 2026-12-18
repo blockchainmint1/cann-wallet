@@ -74,19 +74,19 @@ function Home() {
             </p>
             <h2 className="mt-7 font-mono text-xs uppercase tracking-widest text-primary">Two ways to get TSD</h2>
             <div className="mt-3 grid max-w-2xl gap-3 sm:grid-cols-2">
-              <Link to="/get-tsd" hash="usdc" className="grid outline-hidden focus-visible:ring-3 focus-visible:ring-ring min-h-20 grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-4 rounded-2xl bg-primary px-5 py-4 text-primary-foreground transition active:scale-[0.98]">
-                <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-primary-foreground/15"><Coins className="h-6 w-6" /></span>
-                <span className="min-w-0">
-                  <span className="block font-display text-xl font-semibold leading-tight">Convert USDC</span>
-                  <span className="block text-sm opacity-80">Becomes TSD in your wallet</span>
-                </span>
-                <ArrowRight className="h-5 w-5 shrink-0" />
-              </Link>
               <Link to="/get-tsd" hash="people" className="grid outline-hidden focus-visible:ring-3 focus-visible:ring-ring min-h-20 grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-4 rounded-2xl bg-accent px-5 py-4 text-accent-foreground transition active:scale-[0.98]">
                 <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-accent-foreground/15"><Users className="h-6 w-6" /></span>
                 <span className="min-w-0">
                   <span className="block font-display text-xl font-semibold leading-tight">Buy from a person</span>
                   <span className="block text-sm opacity-80">P2P · Zelle, Venmo, cash</span>
+                </span>
+                <ArrowRight className="h-5 w-5 shrink-0" />
+              </Link>
+              <Link to="/get-tsd" hash="usdc" className="grid outline-hidden focus-visible:ring-3 focus-visible:ring-ring min-h-20 grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-4 rounded-2xl bg-primary px-5 py-4 text-primary-foreground transition active:scale-[0.98]">
+                <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-primary-foreground/15"><Coins className="h-6 w-6" /></span>
+                <span className="min-w-0">
+                  <span className="block font-display text-xl font-semibold leading-tight">Convert USDC</span>
+                  <span className="block text-sm opacity-80">Becomes TSD in your wallet</span>
                 </span>
                 <ArrowRight className="h-5 w-5 shrink-0" />
               </Link>

@@ -181,6 +181,11 @@ export function TopUpSheet({
 
           {step === "intro" && (
             <div className="space-y-4">
+              {side === "buy" && (
+                <Button asChild className="h-12 w-full rounded-full">
+                  <Link to="/get-tsd" hash="people" onClick={() => onOpenChange(false)}>Buy TSD from a person</Link>
+                </Button>
+              )}
               {side === "buy" && open && <UsdcDepositPanel address={address} />}
               {side !== "buy" && (
                 <ul className="space-y-2 text-sm text-muted-foreground">
@@ -199,11 +204,6 @@ export function TopUpSheet({
                   }}
                 >
                   <Landmark className="h-4 w-4" /> Bridge Topup
-                </Button>
-              )}
-              {side === "buy" && (
-                <Button asChild variant="outline" className="h-12 w-full rounded-full">
-                  <Link to="/get-tsd" hash="people" onClick={() => onOpenChange(false)}>Buy TSD from a person</Link>
                 </Button>
               )}
               {side === "buy" && (

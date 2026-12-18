@@ -53,7 +53,25 @@ function GetTsd() {
             Texas Stable Dollar is the dollar your wallet spends. Pick the way that suits you.
           </p>
 
-          <section id="usdc" aria-labelledby="usdc-title" className="mt-8 scroll-mt-6 rounded-2xl border border-border bg-card p-6">
+          <section id="people" aria-labelledby="people-title" className="mt-8 scroll-mt-6 rounded-2xl border border-border bg-card p-6">
+            <div className="flex items-start gap-4">
+              <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-accent/15 text-accent"><Users className="h-5 w-5" /></span>
+              <div className="min-w-0">
+                <h2 id="people-title" className="font-display text-2xl font-semibold">Buy TSD from a person</h2>
+                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+                  Sellers on the Seeds marketplace take Zelle, Venmo, Cash App, bank transfers or cash. The trade itself happens on Seeds, which is part of the honest.money ecosystem.
+                </p>
+              </div>
+            </div>
+            <SeedsDestination status={status} address={address} />
+            <SeedsSellers receiveAddress={status === "unlocked" ? address : null} />
+            <p className="mt-4 flex items-start gap-2 text-xs text-muted-foreground">
+              <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-primary" />
+              Only pay a seller inside the Seeds trade room. CannabisCoins Wallet never asks you to pay anyone.
+            </p>
+          </section>
+
+          <section id="usdc" aria-labelledby="usdc-title" className="mt-5 scroll-mt-6 rounded-2xl border border-border bg-card p-6">
             <div className="flex items-start gap-4">
               <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-primary/15 text-primary"><Coins className="h-5 w-5" /></span>
               <div className="min-w-0">
@@ -81,24 +99,6 @@ function GetTsd() {
                 </div>
               )}
             </div>
-          </section>
-
-          <section id="people" aria-labelledby="people-title" className="mt-5 scroll-mt-6 rounded-2xl border border-border bg-card p-6">
-            <div className="flex items-start gap-4">
-              <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-accent/15 text-accent"><Users className="h-5 w-5" /></span>
-              <div className="min-w-0">
-                <h2 id="people-title" className="font-display text-2xl font-semibold">Buy TSD from a person</h2>
-                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-                  Sellers on the Seeds marketplace take Zelle, Venmo, Cash App, bank transfers or cash. The trade itself happens on Seeds, which is part of the honest.money ecosystem.
-                </p>
-              </div>
-            </div>
-            <SeedsDestination status={status} address={address} />
-            <SeedsSellers receiveAddress={status === "unlocked" ? address : null} />
-            <p className="mt-4 flex items-start gap-2 text-xs text-muted-foreground">
-              <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-primary" />
-              Only pay a seller inside the Seeds trade room. CannabisCoins Wallet never asks you to pay anyone.
-            </p>
           </section>
         </div>
       </main>
