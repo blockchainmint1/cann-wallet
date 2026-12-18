@@ -463,3 +463,10 @@
 - Auditor cleared live `d115878` and leftover fixes `cd839b5` (verdict received 14:08 UTC); Bobby chose "Publish now".
 - Published 14:09 UTC; live stamp read `141405f` at 14:09:50 UTC.
 - Still open, waiting on Bobby: real iPhone reopening test, one small real TSD send, real card tap before tap-to-pay launch.
+
+## Buy TSD from a person leads the onramp (Dec 18 2026, 15:51 UTC)
+- Bobby: "can you put the buy tsd from a person option first? it's going to be our top path for onramping", then chose "First and highlighted".
+- Top up sheet: "Buy TSD from a person" is now the first option and the main filled button; the USDC address panel and the step-by-step guides sit below it.
+- /get-tsd: the "Buy TSD from a person" section now comes before "Convert USDC to TSD".
+- Home page hero: the "Buy from a person" card now comes before "Convert USDC".
+- Preview only; nothing published.
