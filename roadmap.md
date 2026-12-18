@@ -478,3 +478,10 @@
 - Updated the home-page history teaser and the About browser/share descriptions so they no longer claim a 2014 CANN origin.
 - Verified at 393×852 and 1280×1800: new story and disclaimer visible, home teaser corrected, no horizontal overflow or browser errors. All 440 tests across 58 files pass; build OK.
 - Preview only; not published. Live `d8f2dad` still contains the old CANN lineage. Waits on independent auditor review, then publication.
+
+## About page: non-affiliation disclaimer removed (Dec 18 2026, 16:12 UTC)
+- Bobby: "get rid of the 'not CANN' part - no one needs to know that."
+- Removed from /about: the "CANN is not us. Neither are the others." section, the "Acknowledgment is not affiliation" line, the "It did not come from CANN" sentence, the "CANN and other cannabis cryptocurrencies" entry in The names plainly, and every "not CANN" / "not us" phrase in the page title, description and share tags.
+- Kept: the physical silver-coin origin story, the respectful nod naming CannabisCoin (CANN), PotCoin (POT) and HempCoin (THC), the TSD explanation, and the honest.money link. The home-page history teaser already had no CANN wording and was not changed.
+- Verified at 393×852 and 1280×1800: no disclaimer wording anywhere on the page, silver story and nod present, no browser errors. All 440 tests across 58 files pass.
+- Preview only; nothing published. Live still `d8f2dad`. Waits on independent auditor review, then publication.

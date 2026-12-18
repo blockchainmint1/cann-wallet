@@ -3,17 +3,17 @@ import { ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { StoryPage } from "@/components/story-page";
 
-const title = "Our history — silver coins, not CANN | CannabisCoins Wallet";
+const title = "Our history — silver coins, then a stable-dollar wallet | CannabisCoins Wallet";
 const description =
-  "CannabisCoins began with physical silver cannabis coins, not cryptocurrency. We are not CannabisCoin (CANN) and have no affiliation with CANN or other independent cannabis-crypto projects.";
+  "CannabisCoins began with physical silver cannabis coins, not cryptocurrency. Today the name belongs to an independent wallet for Texas Stable Dollar (TSD).";
 
 export const Route = createFileRoute("/about")({
   head: () => ({
     meta: [
       { title },
       { name: "description", content: description },
-      { property: "og:title", content: "CannabisCoins began with silver, not CANN" },
-      { property: "og:description", content: "Our roots are physical silver cannabis coins. Earlier cannabis cryptocurrencies deserve a nod, but they are separate projects and they are not us." },
+      { property: "og:title", content: "CannabisCoins began with silver" },
+      { property: "og:description", content: "Our roots are physical silver cannabis coins. The early cannabis crypto projects deserve a nod for seeing the problem first." },
       { property: "og:type", content: "article" },
       { name: "twitter:card", content: "summary" },
     ],
@@ -27,7 +27,7 @@ function About() {
       wide={false}
       eyebrow="Our history"
       title="Silver coins first. A stable-dollar wallet today."
-      intro="CannabisCoins began with real, physical silver cannabis coins—not CANN, and not a cryptocurrency. Today, the name belongs to an independent wallet for Texas Stable Dollar (TSD)."
+      intro="CannabisCoins began with real, physical silver cannabis coins—not a cryptocurrency. Today, the name belongs to an independent wallet for Texas Stable Dollar (TSD)."
     >
       <section className="mt-10 rounded-2xl border border-border bg-card p-6 sm:p-8">
         <p className="font-mono text-xs uppercase tracking-widest text-resin">Where the name comes from</p>
@@ -36,7 +36,7 @@ function About() {
           Back in the day, these sites were built around making silver cannabis coins: physical pieces you could hold, not digital tokens. That is the history behind the CannabisCoins name, and it is where our story starts.
         </p>
         <p className="mt-4 text-sm leading-relaxed text-muted-foreground">
-          The move into digital payments came much later. It did not come from CANN or any other cannabis cryptocurrency project.
+          The move into digital payments came much later, with the same aim: a dependable way for cannabis businesses to move money.
         </p>
       </section>
 
@@ -47,17 +47,7 @@ function About() {
           CannabisCoin (CANN), PotCoin (POT), HempCoin (THC), and others recognized a real problem: cannabis businesses needed better ways to move money. They experimented with their own cryptocurrencies and communities. Those early efforts deserve acknowledgment.
         </p>
         <p className="mt-4 text-sm leading-relaxed text-muted-foreground">
-          Acknowledgment is not affiliation. Their work is part of the wider history of cannabis and crypto, not part of our company&rsquo;s history.
-        </p>
-      </section>
-
-      <section className="mt-6 rounded-2xl border border-resin/40 bg-card p-6 sm:p-8">
-        <h2 className="font-display text-2xl font-semibold">CANN is not us. Neither are the others.</h2>
-        <p className="mt-4 text-sm leading-relaxed text-muted-foreground">
-          <strong className="text-foreground">Neither CannabisCoins nor the people behind it have any affiliation with CANN, PotCoin, HempCoin, or any other independent cannabis-coin crypto project.</strong> We did not create those coins, do not issue them, and do not share their technology, wallets, teams, communities, or obligations.
-        </p>
-        <p className="mt-4 text-sm leading-relaxed text-muted-foreground">
-          A similar name or theme does not mean a shared project. If you hold CANN or another cannabis-themed token, it is not a CannabisCoins product, it is not TSD, and it does not convert into TSD here.
+          They saw the problem early. We build on it with a different instrument.
         </p>
       </section>
 
@@ -78,10 +68,6 @@ function About() {
           <div>
             <dt className="font-semibold text-foreground">CannabisCoins</dt>
             <dd className="mt-1 text-muted-foreground">Our name, rooted in physical silver cannabis coins and now used for this wallet.</dd>
-          </div>
-          <div>
-            <dt className="font-semibold text-foreground">CANN and other cannabis cryptocurrencies</dt>
-            <dd className="mt-1 text-muted-foreground">Separate projects by other people. Not our coins, not our wallet, not us.</dd>
           </div>
           <div>
             <dt className="font-semibold text-foreground">TSD</dt>
