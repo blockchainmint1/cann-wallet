@@ -458,3 +458,8 @@
 - [x] Leftovers fixed in preview only: removal reports confirmed/unconfirmed and tells the person; an unconfirmable second-copy update drops the stale copy. 440 tests pass; browser check covered confirmed removal, refused delete, and clean-up on reopening.
 - [ ] Leftover fixes wait on the auditor (`cannabiscoins-wallet-removal-audit-dec18.md`), then publish.
 - [ ] Bobby: reopen the iPhone icon on the live version and report whether the wallet holds.
+
+## Wallet-removal fixes published (Dec 18 2026, 14:09 UTC)
+- Auditor cleared live `d115878` and leftover fixes `cd839b5` (verdict received 14:08 UTC); Bobby chose "Publish now".
+- Published 14:09 UTC; live stamp read `141405f` at 14:09:50 UTC.
+- Still open, waiting on Bobby: real iPhone reopening test, one small real TSD send, real card tap before tap-to-pay launch.
