@@ -14,12 +14,14 @@ function memoryStorage() {
   };
 }
 
-function memoryMirror(): VaultMirror & { value: string | null } {
+function memoryMirror(): VaultMirror & { value: string | null; failPut: boolean; failRemove: number } {
   const self = {
     value: null as string | null,
     get: async () => self.value,
-    put: async (v: string) => { self.value = v; },
-    remove: async () => { self.value = null; },
+    failPut: false,
+    failRemove: 0,
+    put: async (v: string) => { if (self.failPut) return false; self.value = v; return true; },
+    remove: async () => { if (self.failRemove > 0) { self.failRemove--; return false; } self.value = null; return true; },
   };
   return self;
 }
@@ -52,7 +54,7 @@ describe("the wallet survives the phone emptying one store", () => {
 
   it("never brings back a wallet the owner removed", async () => {
     await createVault(createMnemonic(), "password-one", "generated");
-    deleteVault();
+    expect(await deleteVault()).toBe(true);
     mirror.value = JSON.stringify({ blob: { ct: "stale" }, meta: {} });
     expect(await recoverVaultFromMirror()).toBe(false);
     expect(hasVault()).toBe(false);
@@ -74,6 +76,37 @@ describe("the wallet survives the phone emptying one store", () => {
     expect(await recoverVaultFromMirror()).toBe(true);
     expect(await unlockVault("password-one")).toBeNull();
     expect((await unlockVault("password-two"))?.mnemonic).toBe(words);
+  });
+
+  it("reports removal as unconfirmed until the second copy is really gone", async () => {
+    await createVault(createMnemonic(), "password-one", "generated");
+    mirror.failRemove = 5;
+    expect(await deleteVault()).toBe(false);
+    expect(hasVault()).toBe(false);
+    expect(mirror.value).not.toBeNull();
+    // The next open finishes the job and never restores it.
+    mirror.failRemove = 0;
+    expect(await recoverVaultFromMirror()).toBe(false);
+    expect(mirror.value).toBeNull();
+    expect(hasVault()).toBe(false);
+  });
+
+  it("confirms removal when the second copy goes on the second try", async () => {
+    await createVault(createMnemonic(), "password-one", "generated");
+    mirror.failRemove = 1;
+    expect(await deleteVault()).toBe(true);
+    expect(mirror.value).toBeNull();
+  });
+
+  it("drops the second copy rather than keep the old password's when it can't be updated", async () => {
+    const words = createMnemonic();
+    await createVault(words, "password-one", "generated");
+    mirror.failPut = true;
+    await changeVaultPassword("password-one", "password-two");
+    expect(mirror.value).toBeNull();
+    storage.clear();
+    expect(await recoverVaultFromMirror()).toBe(false);
+    expect(await unlockVault("password-one")).toBeNull();
   });
 
   it("copies a wallet made before the second copy existed", async () => {

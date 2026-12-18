@@ -452,3 +452,9 @@
 - [ ] Not published yet: the preview also holds `b11df4a` (Give popup off) and `301959e` (email package 0.20.0), which the auditor has not seen. Waits on Bobby: publish with them, or send them for review first.
 - [ ] Auditor leftovers, not blocking, waiting on Bobby's yes: make Remove wallet wait for and confirm deletion of the second copy; retry the second copy after a password change so an old-password copy cannot come back. Passkey unlock not copied is by design.
 - [ ] Auditor never received the first iPhone note (`cannabiscoins-iphone-install-audit-dec16.md`); resend it.
+- [x] Dec 18, 13:28 UTC: Bobby chose "Publish everything now" (includes `b11df4a` and `301959e`, unreviewed) and "Fix both" for the auditor leftovers.
+- [x] Fix both leftovers in the preview after the publish (removal waits for and confirms the second copy is gone; password change retries the second copy); needs one more auditor look before going live.
+- [x] Published at 13:29 UTC from `d115878` (cleared `c1a7f38` plus `b11df4a`, `301959e`). Live stamp to be re-read; see latest note below.
+- [x] Leftovers fixed in preview only: removal reports confirmed/unconfirmed and tells the person; an unconfirmable second-copy update drops the stale copy. 440 tests pass; browser check covered confirmed removal, refused delete, and clean-up on reopening.
+- [ ] Leftover fixes wait on the auditor (`cannabiscoins-wallet-removal-audit-dec18.md`), then publish.
+- [ ] Bobby: reopen the iPhone icon on the live version and report whether the wallet holds.

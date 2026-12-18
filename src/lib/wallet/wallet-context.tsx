@@ -51,7 +51,8 @@ interface WalletContextValue {
   unlockPasskey: () => Promise<boolean>;
   create: (mnemonic: string, password: string, origin: VaultOrigin) => Promise<void>;
   lock: () => void;
-  forget: () => void;
+  /** Removes the wallet; false when the phone has not yet confirmed its second locked copy is gone. */
+  forget: () => Promise<boolean>;
   refresh: () => void;
 }
 
@@ -126,10 +127,11 @@ export function WalletProvider({ children }: { children: ReactNode }) {
   }, []);
 
   const forget = useCallback(() => {
-    deleteVault();
+    const cleared = deleteVault();
     resetBackupOfferSkip();
     setPayload(null);
     setStatus("none");
+    return cleared;
   }, []);
 
   // A payment check that found the session already expired sends us to unlock.

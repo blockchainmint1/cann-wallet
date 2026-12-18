@@ -33,7 +33,16 @@ async function writeVault(stored: StoredVault): Promise<void> {
   const raw = JSON.stringify(stored);
   localStorage.setItem(VAULT_KEY, raw);
   localStorage.removeItem(REMOVED_KEY);
-  try { await vaultMirror().put(raw); } catch { /* second copy is best effort */ }
+  // If the second copy can't be updated, drop it: an older copy (old password) must never come back.
+  if (!(await mirrorTwice((m) => m.put(raw)))) await mirrorTwice((m) => m.remove());
+}
+
+/** Two tries at a second-copy change; true only when the phone confirmed it. Never throws. */
+async function mirrorTwice(change: (m: ReturnType<typeof vaultMirror>) => Promise<boolean>): Promise<boolean> {
+  for (let i = 0; i < 2; i++) {
+    try { if (await change(vaultMirror())) return true; } catch { /* try again */ }
+  }
+  return false;
 }
 
 /**
@@ -146,15 +155,20 @@ export function vaultMeta(): VaultMeta | null {
   return loadVault()?.meta ?? null;
 }
 
-export function deleteVault(): void {
-  if (typeof window === "undefined") return;
+/**
+ * Remove the wallet from this phone. The main copy and unlock records go at
+ * once; the result is true only when the second copy is confirmed gone too.
+ * When false, the removal marker stops it returning and the next open deletes it.
+ */
+export async function deleteVault(): Promise<boolean> {
+  if (typeof window === "undefined") return false;
   localStorage.removeItem(VAULT_KEY);
   try { localStorage.setItem(REMOVED_KEY, new Date().toISOString()); } catch { /* storage unavailable */ }
-  void vaultMirror().remove().catch(() => undefined);
   localStorage.removeItem(BACKUP_KEY);
   localStorage.removeItem(LEGACY_MNEMONIC_KEY);
   clearPasskeyRecord();
   clearSession();
+  return mirrorTwice((m) => m.remove());
 }
 
 /** True when a pre-vault plaintext mnemonic is still sitting in localStorage. */
@@ -283,6 +297,10 @@ export async function changeVaultPassword(current: string, next: string): Promis
   await createVault(payload.mnemonic, next, payload.origin, keep ? { approval: "passkey", replace: true } : { replace: true });
   return { faceIdNeedsSetup: keep };
 }
+
+export const WALLET_REMOVED_NOTE = "Wallet removed from this device";
+export const WALLET_REMOVED_PENDING_NOTE =
+  "Wallet removed. This phone hasn't confirmed its spare locked copy is cleared yet — open CannabisCoins once more to finish.";
 
 /** Fired when a payment check finds the wallet already auto-locked. */
 export const WALLET_LOCKED_EVENT = "cryptopop:wallet-locked";

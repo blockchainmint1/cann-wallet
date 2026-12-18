@@ -1,6 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { useCallback, useEffect, useState } from "react";
 import { toast } from "sonner";
+import { WALLET_REMOVED_NOTE, WALLET_REMOVED_PENDING_NOTE } from "@/lib/wallet/vault";
 import { Fingerprint, Loader2, Lock } from "lucide-react";
 import { PasswordInput } from "@/components/ui/password-input";
 import { Button } from "@/components/ui/button";
@@ -113,8 +114,7 @@ export function UnlockScreen() {
                 "Remove this wallet from this device? You can only get it back with your Cold Storage Coin or recovery phrase.",
               )
             ) {
-              forget();
-              toast.success("Wallet removed from this device");
+              void forget().then((cleared) => (cleared ? toast.success(WALLET_REMOVED_NOTE) : toast.warning(WALLET_REMOVED_PENDING_NOTE, { duration: 12000 })));
             }
           }}
           className="mt-6 text-center text-xs text-muted-foreground underline underline-offset-4"

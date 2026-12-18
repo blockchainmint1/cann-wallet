@@ -7,8 +7,10 @@
  */
 export interface VaultMirror {
   get(): Promise<string | null>;
-  put(value: string): Promise<void>;
-  remove(): Promise<void>;
+  /** True only when the phone confirmed the copy was saved. */
+  put(value: string): Promise<boolean>;
+  /** True only when the phone confirmed the copy is gone. */
+  remove(): Promise<boolean>;
 }
 
 const DB_NAME = "cannabiscoins.wallet";
@@ -34,7 +36,7 @@ function openDb(): Promise<IDBDatabase | null> {
   });
 }
 
-function run<T>(mode: IDBTransactionMode, work: (s: IDBObjectStore) => IDBRequest, fallback: T): Promise<T> {
+function run<T>(mode: IDBTransactionMode, work: (s: IDBObjectStore) => IDBRequest, fallback: T, done: T = fallback): Promise<T> {
   const job = (async () => {
     const db = await openDb();
     if (!db) return fallback;
@@ -42,7 +44,7 @@ function run<T>(mode: IDBTransactionMode, work: (s: IDBObjectStore) => IDBReques
       return await new Promise<T>((resolve) => {
         const tx = db.transaction(STORE, mode);
         const req = work(tx.objectStore(STORE));
-        let value = fallback;
+        let value = done;
         req.onsuccess = () => { if (mode === "readonly") value = req.result as T; };
         tx.oncomplete = () => resolve(value);
         tx.onerror = () => resolve(fallback);
@@ -62,8 +64,8 @@ const browserMirror: VaultMirror = {
     const v = await run<unknown>("readonly", (s) => s.get(RECORD), null);
     return typeof v === "string" ? v : null;
   },
-  async put(value) { await run<void>("readwrite", (s) => s.put(value, RECORD), undefined); },
-  async remove() { await run<void>("readwrite", (s) => s.delete(RECORD), undefined); },
+  put: (value) => run<boolean>("readwrite", (s) => s.put(value, RECORD), false, true),
+  remove: () => run<boolean>("readwrite", (s) => s.delete(RECORD), false, true),
 };
 
 let mirror: VaultMirror = browserMirror;

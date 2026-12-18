@@ -1,3 +1,5 @@
+import { toast } from "sonner";
+import { WALLET_REMOVED_NOTE, WALLET_REMOVED_PENDING_NOTE } from "@/lib/wallet/vault";
 import { PageHeader } from "@/components/page-header";
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
@@ -62,7 +64,7 @@ function SettingsPage() {
               void navigate({ to: "/wallet" });
             }}
             onForget={() => {
-              forget();
+              void forget().then((cleared) => (cleared ? toast.success(WALLET_REMOVED_NOTE) : toast.warning(WALLET_REMOVED_PENDING_NOTE, { duration: 12000 })));
               void navigate({ to: "/wallet", replace: true });
             }}
           />
