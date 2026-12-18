@@ -485,3 +485,9 @@
 - Kept: the physical silver-coin origin story, the respectful nod naming CannabisCoin (CANN), PotCoin (POT) and HempCoin (THC), the TSD explanation, and the honest.money link. The home-page history teaser already had no CANN wording and was not changed.
 - Verified at 393×852 and 1280×1800: no disclaimer wording anywhere on the page, silver story and nod present, no browser errors. All 440 tests across 58 files pass.
 - Preview only; nothing published. Live still `d8f2dad`. Waits on independent auditor review, then publication.
+
+## Seeds seller list not showing on Get TSD (Dec 18 2026, 18:55 UTC)
+- Bobby: wants sellers listed on Get TSD; the page showed "can't be shown here right now".
+- Cause measured: Seeds answers in 3 to 11 seconds; our read gave up at 6. Raised to 20 s and added a Try again button. Nectar Give Wallet (read only) had done the same with 12 s.
+- Verified: three fresh phone-size visits each listed the seller; 440 tests pass. Preview only; waits on auditor, then publication.
+- [ ] Optional follow-up: port Nectar Give Wallet's stricter checks (UUID offer ids, USD only). Ask Seeds to answer faster.

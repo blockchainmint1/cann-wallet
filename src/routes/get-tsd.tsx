@@ -155,7 +155,12 @@ function SeedsSellers({ receiveAddress }: { receiveAddress: string | null }) {
     return (
       <div className="mt-5 space-y-3">
         <p className="rounded-xl border border-border bg-muted p-3 text-sm">The live seller list can't be shown here right now. You can still see who is selling TSD on Seeds.</p>
-        {openSeeds}
+        <div className="flex flex-wrap gap-2">
+          <Button onClick={() => void offers.refetch()} disabled={offers.isFetching} className="w-full sm:w-auto">
+            {offers.isFetching ? <Loader2 className="animate-spin" /> : null} Try again
+          </Button>
+          {openSeeds}
+        </div>
       </div>
     );
   }

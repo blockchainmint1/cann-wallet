@@ -8,9 +8,13 @@ export const listSeedsTsdOffers = createServerFn({ method: "GET" }).handler(asyn
       headers: { Accept: "application/json" },
       // "manual", not "error": the published runtime rejects "error" outright. A redirect is then a non-OK reply.
       redirect: "manual",
-      signal: AbortSignal.timeout(6000),
+      // Seeds was measured answering in 3 to 11 seconds (Dec 18 2026); 6 cut most replies off.
+      signal: AbortSignal.timeout(20_000),
     });
-    if (!res.ok) return { status: "unavailable" };
+    if (!res.ok) {
+      console.warn("[seeds offers] read refused", res.status);
+      return { status: "unavailable" };
+    }
     return { status: "ok", offers: parseSeedsOffers(await res.json()) };
   } catch (e) {
     console.warn("[seeds offers] read failed", e instanceof Error ? e.name : "");
