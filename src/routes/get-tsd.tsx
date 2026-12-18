@@ -11,6 +11,7 @@ import { useWallet } from "@/lib/wallet/wallet-context";
 import { listSeedsTsdOffers } from "@/lib/seeds-offers.functions";
 import { type SeedsOffer } from "@/lib/seeds-offers";
 import { seedsBuyUrl } from "@/lib/seeds-buy-link";
+import { SeedsWaiting } from "@/components/seeds-waiting";
 
 const title = "Get TSD — CannabisCoins Wallet";
 const description =
@@ -148,9 +149,7 @@ function SeedsSellers({ receiveAddress }: { receiveAddress: string | null }) {
     </Button>
   );
 
-  if (offers.isPending) {
-    return <p className="mt-5 flex items-center gap-2 text-sm text-muted-foreground"><Loader2 className="h-4 w-4 animate-spin" /> Looking for sellers…</p>;
-  }
+  if (offers.isPending) return <SeedsWaiting />;
   if (offers.isError || offers.data.status === "unavailable") {
     return (
       <div className="mt-5 space-y-3">

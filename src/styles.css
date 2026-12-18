@@ -237,6 +237,124 @@
   }
 }
 
+/* Seeds seller garden: a playful wait with no invented progress. */
+.seeds-garden {
+  position: relative;
+  height: 9rem;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 50% 70%, color-mix(in oklab, var(--primary) 16%, transparent), transparent 46%),
+    linear-gradient(180deg, color-mix(in oklab, var(--accent) 8%, var(--background)), var(--background));
+}
+.seeds-garden-glow {
+  position: absolute;
+  left: 50%;
+  bottom: 0.75rem;
+  width: 8rem;
+  height: 8rem;
+  border-radius: 9999px;
+  background: color-mix(in oklab, var(--primary) 12%, transparent);
+  transform: translateX(-50%);
+  animation: seeds-garden-glow 4.2s ease-in-out infinite;
+}
+.seeds-coin {
+  position: absolute;
+  z-index: 2;
+  top: 1.25rem;
+  left: 50%;
+  display: grid;
+  width: 3.5rem;
+  height: 3.5rem;
+  place-items: center;
+  border: 2px solid color-mix(in oklab, var(--bone) 55%, var(--resin));
+  border-radius: 9999px;
+  background: var(--resin);
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  animation: seeds-coin-drop 4.2s ease-in-out infinite;
+}
+.seeds-sprout {
+  position: absolute;
+  z-index: 3;
+  bottom: 1.25rem;
+  left: 50%;
+  color: var(--primary);
+  transform-origin: 50% 100%;
+  animation: seeds-sprout-grow 4.2s ease-in-out infinite;
+}
+.seeds-sprout svg { width: 3.5rem; height: 3.5rem; stroke-width: 1.8; }
+.seeds-soil {
+  position: absolute;
+  z-index: 4;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  display: flex;
+  height: 1.75rem;
+  align-items: center;
+  justify-content: center;
+  gap: 1.25rem;
+  border-top: 1px solid color-mix(in oklab, var(--primary) 24%, transparent);
+  background: linear-gradient(180deg, color-mix(in oklab, var(--secondary) 90%, var(--ink)), var(--ink));
+}
+.seeds-soil span {
+  width: 0.25rem;
+  height: 0.25rem;
+  border-radius: 9999px;
+  background: color-mix(in oklab, var(--resin) 60%, var(--secondary));
+}
+.seeds-sparkle {
+  position: absolute;
+  width: 1rem;
+  height: 1rem;
+  color: var(--accent);
+  animation: seeds-sparkle 4.2s ease-in-out infinite;
+}
+.seeds-sparkle-one { top: 1.5rem; left: 24%; }
+.seeds-sparkle-two { top: 3.75rem; right: 22%; animation-delay: 0.8s; }
+.seeds-sparkle-three { top: 1rem; right: 34%; width: 0.75rem; height: 0.75rem; animation-delay: 1.6s; }
+.seeds-garden-paused *,
+.seeds-garden-paused *::before,
+.seeds-garden-paused *::after { animation-play-state: paused !important; }
+.seeds-quote { animation: seeds-quote-in 0.35s ease-out both; }
+
+@keyframes seeds-quote-in {
+  from { opacity: 0; transform: translateY(0.35rem); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes seeds-coin-drop {
+  0% { opacity: 1; transform: translate(-50%, -0.75rem) rotate(-18deg); }
+  16% { opacity: 1; }
+  42% { opacity: 1; transform: translate(-50%, 2.25rem) rotate(8deg); }
+  54% { transform: translate(-50%, 1.75rem) rotate(0deg); }
+  76% { opacity: 1; transform: translate(-50%, 1.75rem) scale(0.85); }
+  100% { opacity: 0; transform: translate(-50%, 1.75rem) scale(0.2); }
+}
+@keyframes seeds-sprout-grow {
+  0%, 38% { opacity: 0; transform: translateX(-50%) scale(0.15); }
+  52% { opacity: 1; }
+  76%, 100% { opacity: 1; transform: translateX(-50%) scale(1); }
+}
+@keyframes seeds-sparkle {
+  0%, 100% { opacity: 0.2; transform: scale(0.7) rotate(0deg); }
+  50% { opacity: 1; transform: scale(1.15) rotate(18deg); }
+}
+@keyframes seeds-garden-glow {
+  0%, 100% { opacity: 0.45; transform: translateX(-50%) scale(0.85); }
+  50% { opacity: 0.9; transform: translateX(-50%) scale(1.1); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .seeds-garden *,
+  .seeds-garden *::before,
+  .seeds-garden *::after,
+  .seeds-quote { animation: none !important; }
+  .seeds-coin { opacity: 1; transform: translate(-50%, -1rem); }
+  .seeds-sprout { opacity: 1; transform: translateX(-50%); }
+}
+
 /* ---- Native shell (Capacitor) ------------------------------------------
    `html.native` is set at runtime by src/lib/native/shell.ts.
 

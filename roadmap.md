@@ -1,4 +1,9 @@
 # Roadmap
+## Fun Seeds seller-list wait (Dec 18 2026)
+- [x] Bobby asked for a fun animation with a few rotating weed quotes while Seeds answers. Built a TSD coin-and-sprout garden with four short sourced Willie Nelson/Bob Marley quotes, a visible Pause/Play control, no automatic rotation for reduced-motion visitors, and the plain notice that Seeds can take up to 20 seconds.
+- [x] Controlled phone (393×852) and desktop (1280×1800) browser checks: first quote and animation visible, rotation occurs, Pause stops it, Play returns, reduced motion starts still, and a failed read reaches the existing Try again fallback. All 440 tests across 58 files pass.
+- [ ] Previous Seeds timeout/retry change `153bdbb` is auditor-cleared; the new loading presentation is preview-only until its own review and publication.
+
 ## iPhone install keeps the wallet (Dec 16 2026)
 - [x] Read code and HME Wallet: saved wallets use origin-local browser storage. Safari-to-icon separation explains first-install setup, but does NOT establish the cause of Bobby's repeated-reopening report.
 - [x] Ask the browser to keep the saved wallet (durable storage request on load with a wallet, on unlock and on create); iPhone Safari setup now says "add the icon first" with install steps. 427 tests pass; checked as an iPhone at 393×852. Preview only, awaits auditor.
