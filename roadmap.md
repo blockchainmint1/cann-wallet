@@ -1,9 +1,13 @@
 # Roadmap
+## Approved Seeds publication and auditor handoff (Dec 18 2026, 23:29 UTC)
+- [x] Bobby approved publishing the auditor-cleared, switched-off buyer code; publication requested for `5461fea`. No buyer access is enabled.
+- [ ] Bobby approved updating the Seeds handoff with both switch-on requirements, challenge consumption, and the request-limit infrastructure gap; paperwork only.
+- [ ] Check the published version once deployment has had time to complete.
 ## Seeds buying without a Seeds login (Dec 18 2026)
 - [x] Bobby: "i'm thinking use the wallet ID as the identity." Sender side prepared: on-device signed proof of the wallet's receiving address over a single-use Seeds challenge, with 7 tests; switched off and not wired to any screen. Contract for Seeds in `docs/seeds-buyer-access-contract.md`.
 - [ ] Waits on Seeds: confirm or rename the two proposed endpoints, build the receiver, issue this app its own partner credential.
 - [ ] Waits on the auditor: review the contract (planted-session point first) and both sides before anything is switched on; then one small real purchase with Bobby's approval.
-- [ ] Asked Bobby: wallet for every buyer (assumed), or Honest Money members identified by membership.
+- [x] Bobby chose Honest Money membership for verified members, wallet proof for everyone else.
 
 ## Installed app name (Dec 18 2026)
 - [x] Bobby: "the installed app name is CannaCoins - can you make it Cannabis Coins ?" The Home Screen label now reads "Cannabis Coins" in both the Android manifest short name and the iOS page title, with two new tests. 442 tests across 58 files pass; the running site serves the new name in /manifest.json and the page head. Preview only, commit `542ee12a2dd48755a76205e4e1bdd5bfebbaafb1`.
