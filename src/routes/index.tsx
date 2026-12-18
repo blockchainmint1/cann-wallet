@@ -134,7 +134,7 @@ function Home() {
             {([
               { to: "/shoppers", title: "Shoppers", body: "Pay at the counter without the ATM detour, and earn POP as you spend.", cta: "How shopping works" },
               { to: "/for-merchants", title: "Merchants", body: "Take TSD at the register: predictable cost, no chargebacks, less cash on site.", cta: "Accept TSD" },
-              { to: "/about", title: "Our history", body: "From the original 2014 CannabisCoin to a wallet on a stable dollar.", cta: "Read the story" },
+              { to: "/about", title: "Our history", body: "From physical silver cannabis coins to a wallet on a stable dollar.", cta: "Read the story" },
             ] as const).map((c) => (
               <article key={c.to} className="flex flex-col rounded-2xl border border-border bg-card p-6">
                 <h3 className="font-display text-2xl font-semibold">{c.title}</h3>

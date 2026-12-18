@@ -471,3 +471,10 @@
 - Home page hero: the "Buy from a person" card now comes before "Convert USDC".
 - Preview only; nothing published.
 - Code commit: `11e82667e940d0697f31f586c5ae2ffdf53f6b73`. Auditor note: `cannabiscoins-onramp-order-audit-dec18.md`. Feature guide v39.
+
+## About history: silver roots and no CANN affiliation (Dec 18 2026, 16:12 UTC)
+- Bobby clarified that CannabisCoins began with physical silver cannabis coins, not crypto, and that neither he nor CannabisCoins has anything to do with CANN or other independent cannabis-coin crypto projects.
+- Rewrote /about around those silver-coin roots, with a respectful nod to CannabisCoin (CANN), PotCoin (POT), HempCoin (THC) and other early efforts, plus an explicit non-affiliation and no-conversion notice. Removed the old CANN lineage, CANNdy, price and preservation claims.
+- Updated the home-page history teaser and the About browser/share descriptions so they no longer claim a 2014 CANN origin.
+- Verified at 393×852 and 1280×1800: new story and disclaimer visible, home teaser corrected, no horizontal overflow or browser errors. All 440 tests across 58 files pass; build OK.
+- Preview only; not published. Live `d8f2dad` still contains the old CANN lineage. Waits on independent auditor review, then publication.
